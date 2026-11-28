@@ -3873,5 +3873,213 @@
       "email": null,
       "instagram": null
     }
+  },
+  {
+    "slug": "jangsu-trail-race-spring-2027",
+    "name": "2027 장수트레일레이스 Spring",
+    "description": "2027년 4월 2일부터 4일까지 전북특별자치도 장수군에서 개최되는 제9회 장수트레일레이스입니다. 노스페이스와 함께하는 봄 시즌 트레일러닝 대회로 JTR 70, 38P, 20, 5, KIDS 등 5개 종목이 운영됩니다. 팔공산과 장안산을 비롯한 장수의 산과 숲길을 달리며, 종목에 따라 ITRA 포인트와 UTMB Index를 획득할 수 있습니다.",
+    "info": {
+      "type": "트레일러닝",
+      "scale": null,
+      "park": "대회장 인근 한누리전당 및 실내테니스장 등 무료 주차장 이용 가능",
+      "souvenir": "노스페이스 티셔츠, 배번호, 타투스티커, 장수트레일 바우처 8,000원, 아미노바이탈 레이스팩, 완주메달, 완주타올, 파워에이드, JTR 70 완주자 노스페이스 울트라 제트 백팩",
+      "program": null,
+      "memo": "JTR 70 참가자는 최근 2년 이내 ITRA 2 이상 또는 UTMB Index 50K 이상 대회 완주 기록이 필요합니다. JTR 5는 만 7세 이상 참가 가능하며 반려견 동반이 허용됩니다. KIDS는 만 2~12세 대상입니다. 레이스팩은 신분증 및 필수장비 확인 후 현장에서 본인에게 지급하며 대리 수령은 불가합니다. 참가권 양도, 종목 변경, 다음 대회 이월은 불가합니다. 참가접수 완료 후 티셔츠 사이즈 변경이 불가합니다. JTR 70·38P·20은 종목별 필수장비를 준비해야 합니다."
+    },
+    "event": {
+      "startDate": "2027-04-02",
+      "endDate": "2027-04-04",
+      "startTime": "17:00",
+      "endTime": "12:00",
+      "site": "https://rocknrun.kr/JTR",
+      "schedule": {
+        "2027-04-02": {
+          "15:00": "JTR 70·38P·20 배번호 및 레이스팩",
+          "16:00": "JTR KIDS 배번호 및 레이스팩 수령",
+          "17:00": "JTR KIDS 300m 출발 (2~4세)",
+          "17:15": "JTR KIDS 650m 출발 (5~7세)",
+          "17:30": "JTR KIDS 850m 출발 (8~12세)"
+        },
+        "2027-04-03": {
+          "05:00": "JTR 70·38P 배번호 및 레이스팩 수령",
+          "07:00": "JTR 70·38P 출발 (웨이브별 5분 간격)",
+          "09:30": "JTR 20 출발지 이동 셔틀버스 출발",
+          "11:00": "JTR 20 출발 (무룡고개)",
+          "14:00": "JTR 38P·20 시상식",
+          "18:00": "JTR 70 시상식"
+        },
+        "2027-04-04": {
+          "02:15": "JTR 70 제한시간 종료",
+          "08:00": "JTR 5 배번호 및 레이스팩 수령",
+          "10:00": "JTR 5 출발",
+          "11:00": "JTR 5 시상식",
+          "12:00": "JTR 5 제한시간 종료"
+        }
+      }
+    },
+    "registration": {
+      "startDate": "2026-12-02",
+      "endDate": null,
+      "startTime": "10:00",
+      "endTime": null,
+      "site": "https://rocknrun.kr/JTR_registration",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "JTR 70": null,
+        "JTR 38P": null,
+        "JTR 20": null,
+        "JTR 5": null,
+        "JTR KIDS": null
+      },
+      "refund": {
+        "endDate": "2027-02-21",
+        "policy": "결제 후 7일 이내에는 전액 환불이 가능하나 2027년 1월 31일 이후에는 적용되지 않습니다. 2027년 1월 31일 23:59까지는 취소수수료 10,000원을 공제한 후 환불합니다. 2027년 2월 1일부터 2월 21일 23:59까지는 참가비의 50%를 환불하며, 2월 22일부터는 개인 사정에 의한 환불이 불가합니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "전북",
+      "area": "장수군",
+      "venue": "장수종합경기장",
+      "naver": "장수종합경기장",
+      "address": "전북특별자치도 장수군 장수읍 한누리로 378",
+      "latitude": 35.6402366,
+      "longitude": 127.5198191
+    },
+    "hosts": {
+      "organizer": "락앤런",
+      "manager": "락앤런",
+      "sponsor": "노스페이스",
+      "phone": null,
+      "email": null,
+      "instagram": null
+    }
+  },
+  {
+    "slug": "pohang-steel-marathon-2027",
+    "name": "제11회 포항철강마라톤",
+    "description": "2027년 3월 20일 토요일 경상북도 포항시 송도해수욕장 일원에서 개최되는 제11회 포항철강마라톤대회입니다. 오전 8시 집결, 오전 9시 출발 예정이며 포항에서 펼쳐지는 봄철 마라톤 행사입니다. 참가 종목과 참가비, 접수 일정은 공식 홈페이지를 통해 추후 안내될 예정입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null,
+      "memo": "대회 당일 오전 8시 집결, 오전 9시 출발 예정입니다. 2027년 대회 종목, 참가비 및 신청기간은 추후 안내 예정입니다."
+    },
+    "event": {
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-20",
+      "startTime": "09:00",
+      "endTime": null,
+      "site": "http://phsteelrun.com/home/main.ubs",
+      "schedule": {
+        "08:00": "참가자 집결",
+        "09:00": "대회 출발"
+      }
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "http://phsteelrun.com/home/main.ubs",
+      "status": null,
+      "currency": "KRW",
+      "price": {},
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경북",
+      "area": "포항시",
+      "venue": "송도해수욕장 일원",
+      "naver": "포항 송도해수욕장",
+      "address": "경상북도 포항시 남구 희망대로 1240",
+      "latitude": 36.0359782,
+      "longitude": 129.3797072
+    },
+    "hosts": {
+      "organizer": null,
+      "manager": null,
+      "sponsor": null,
+      "phone": "1600-3949",
+      "email": null,
+      "instagram": null
+    }
+  },
+  {
+    "slug": "geoje-100k-2027",
+    "name": "제14회 파노라마 거제100K 트레일러닝대회",
+    "description": "2027년 5월 22일부터 23일까지 경상남도 거제시에서 개최되는 제14회 파노라마 거제100K 트레일러닝대회입니다. 거제 파노라마케이블카를 출발 및 도착 장소로 하며 P100, P64, P37, P27, P15, P5 총 6개 종목이 운영됩니다. 거제의 산악 지형과 해안 자연경관을 따라 달리는 트레일러닝 대회로, 종목별 참가 자격과 제한시간이 적용됩니다.",
+    "info": {
+      "type": "트레일러닝",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null,
+      "memo": "P100은 UTMB Index 50K 이상 대회 완주자, P64는 UTMB Index 20K 이상 대회 완주자만 참가할 수 있습니다. P37·P27·P15는 만 15세 이상, P5는 만 7세 이상 참가 가능합니다. P100·P64 참가 자격 증빙은 2027년 4월 30일까지 충족해야 합니다. 모든 참가자는 종목별 필수장비를 휴대해야 하며, 개인 컵 지참이 필수입니다. 배번호와 기념품은 신분증 확인 후 현장에서 본인에게만 지급합니다. 참가권 양도, 종목 변경 및 다음 대회 이월은 불가합니다. 종목별 제한시간은 P100 29시간, P64 15시간, P37 11시간, P27 8시간, P15 4시간, P5 2시간입니다."
+    },
+    "event": {
+      "startDate": "2027-05-22",
+      "endDate": "2027-05-23",
+      "startTime": "04:00",
+      "endTime": null,
+      "site": "https://www.geoje100k.kr/",
+      "schedule": {
+        "2027-05-22": {
+          "04:00": "P100 출발",
+          "07:00": "P64 출발"
+        },
+        "2027-05-23": {
+          "07:00": "P37 출발",
+          "08:00": "P27·P15 출발",
+          "09:00": "P5 출발"
+        }
+      }
+    },
+    "registration": {
+      "startDate": "2027-02-01",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.geoje100k.kr/",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "P100": null,
+        "P64": null,
+        "P37": null,
+        "P27": null,
+        "P15": null,
+        "P5": null
+      },
+      "refund": {
+        "endDate": "2027-03-20",
+        "policy": "2027년 3월 20일까지 결제한 참가자는 결제 후 24시간 이내 취소 시 전액 환불됩니다. 2027년 3월 20일 23:59까지는 취소수수료 10,000원을 공제하고 환불하며, 3월 21일부터는 취소 및 환불이 불가합니다. 환불 신청은 geoje100k@naver.com으로 이름, 연락처, 신청종목을 기재하여 이메일로 접수합니다. 참가 자격 미충족으로 신청이 거부되는 P100·P64 참가자는 참가비의 50%가 환불됩니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경남",
+      "area": "거제시",
+      "venue": "거제 파노라마케이블카",
+      "naver": "거제 파노라마케이블카",
+      "address": "경상남도 거제시 동부면 거제중앙로 288",
+      "latitude": 34.7843041,
+      "longitude": 128.632987
+    },
+    "hosts": {
+      "organizer": "블루트레일",
+      "manager": "거제100K 사무국",
+      "sponsor": "거제파노라마케이블카, iGPSPORT",
+      "phone": null,
+      "email": "geoje100k@naver.com",
+      "instagram": null
+    }
   }
 ]
