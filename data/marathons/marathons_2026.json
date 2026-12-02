@@ -13198,7 +13198,7 @@
       "startTime": null,
       "endTime": null,
       "site": "https://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb",
-      "status": null,
+      "status": "접수마감",
       "price": {
         "HALF": 45000,
         "10KM": 45000,
@@ -17748,7 +17748,7 @@
       "startTime": "14:00",
       "endTime": null,
       "site": "https://cltoo.com/ko/product/341",
-      "status": null,
+      "status": "접수마감",
       "price": {
         "HALF": 79000,
         "10KM": 69000,
@@ -21225,7 +21225,7 @@
       "startTime": "14:00",
       "endTime": null,
       "site": "https://www.hugrun.kr/entry",
-      "status": null,
+      "status": "접수마감",
       "price": {
         "10KM": 60000,
         "5KM": 50000
@@ -22272,7 +22272,7 @@
       "startTime": "10:00",
       "endTime": null,
       "site": "https://yhitf.co.kr/",
-      "status": null,
+      "status": "접수마감",
       "currency": "KRW",
       "price": {
         "5KM": 30000,
@@ -24014,7 +24014,7 @@
       "startTime": "10:00",
       "endTime": null,
       "site": "https://charun.co.kr/",
-      "status": null,
+      "status": "접수마감",
       "currency": "KRW",
       "price": {
         "10KM": 50000,
@@ -24730,6 +24730,70 @@
       "phone": "010-5605-9059",
       "email": null,
       "instagram": null
+    }
+  },
+  {
+    "slug": "bts-the-city-arirang-run-singapore-2026",
+    "name": "2026 BTS 더 시티 아리랑런",
+    "description": "BTS의 음악과 함께 싱가포르 센토사섬을 달리는 특별한 3KM 펀런 이벤트입니다. 팔라완 그린을 출발해 센토사의 해변 풍경을 즐기며 달리는 비경쟁 러닝 행사로, 약 5,000명의 참가자가 함께합니다. 공식 참가 기념품과 완주 선물이 제공되며 러닝 종료 후에는 DJ 애프터 파티도 진행됩니다. BTS 팬과 러닝 애호가 모두가 음악과 달리기를 함께 즐길 수 있는 특별한 이벤트입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 5000,
+      "park": null,
+      "souvenir": "공식 티셔츠, 배번호, 가방, 산타 모자, 완주 선물",
+      "program": "DJ RAW 애프터 파티",
+      "memo": "비경쟁 3KM 펀런 행사입니다. 모든 일정은 싱가포르 현지 시간(SGT, UTC+8) 기준입니다. 만 13~17세 참가자는 보호자 동의서가 필요합니다. 레이스팩은 12월 9~11일 Palawan Green에서 수령할 수 있습니다. 완주 선물은 19:30까지 코스를 완주한 참가자에게 제공됩니다. Visa 카드 결제 시 5% 할인 혜택이 안내되어 있습니다."
+    },
+    "event": {
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "startTime": "17:45",
+      "endTime": "22:30",
+      "site": "https://www.sentosa.com.sg/en/things-to-do/events/btsthecityarirangsg-run/",
+      "schedule": {
+        "15:30": "행사장 입장 시작",
+        "17:05": "단체 준비운동",
+        "17:15": "출발 구역 개방",
+        "17:45": "3KM 펀런 순차 출발",
+        "18:10": "마지막 웨이브 출발",
+        "18:40": "러닝 종료",
+        "19:30": "DJ RAW 애프터 파티 시작",
+        "22:30": "행사 종료"
+      }
+    },
+    "registration": {
+      "startDate": "2026-11-13",
+      "endDate": "2026-12-11",
+      "startTime": null,
+      "endTime": null,
+      "site": "https://btsarirangrun.com",
+      "status": null,
+      "currency": "SGD",
+      "price": {
+        "3KM": 77
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "싱가포르",
+      "region": "싱가포르",
+      "area": "센토사",
+      "venue": "Palawan Green",
+      "naver": "Palawan Green Sentosa",
+      "address": "Palawan Green, Sentosa, Singapore",
+      "latitude": null,
+      "longitude": null
+    },
+    "hosts": {
+      "organizer": "Sentosa Development Corporation",
+      "manager": null,
+      "sponsor": null,
+      "phone": null,
+      "email": null,
+      "instagram": "sentosa_island"
     }
   }
 ]

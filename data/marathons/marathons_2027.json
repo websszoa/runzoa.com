@@ -75,7 +75,7 @@
       "startTime": "10:00",
       "endTime": "23:59",
       "site": "https://daegumarathon.daegu.go.kr",
-      "status": null,
+      "status": "접수마감",
       "price": {
         "풀코스": 90000,
         "10km": 60000,
@@ -2517,7 +2517,7 @@
       "sponsor": null,
       "phone": null,
       "email": "samsamis@naver.com",
-      "instagram": null
+      "instagram": "33trailrun"
     }
   },
   {
@@ -3558,7 +3558,7 @@
       }
     },
     "registration": {
-      "startDate": "2026-11-24",
+      "startDate": "2026-12-02",
       "endDate": "2027-02-12",
       "startTime": "08:00",
       "endTime": "18:00",
@@ -3731,7 +3731,7 @@
     "registration": {
       "startDate": "2026-12-03",
       "endDate": null,
-      "startTime": null,
+      "startTime": "18:00",
       "endTime": null,
       "site": "https://hyrox.com/event/hyrox-incheon/",
       "status": null,
@@ -4014,7 +4014,7 @@
   },
   {
     "slug": "geoje-100k-2027",
-    "name": "제14회 파노라마 거제100K 트레일러닝대회",
+    "name": "거제 100K",
     "description": "2027년 5월 22일부터 23일까지 경상남도 거제시에서 개최되는 제14회 파노라마 거제100K 트레일러닝대회입니다. 거제 파노라마케이블카를 출발 및 도착 장소로 하며 P100, P64, P37, P27, P15, P5 총 6개 종목이 운영됩니다. 거제의 산악 지형과 해안 자연경관을 따라 달리는 트레일러닝 대회로, 종목별 참가 자격과 제한시간이 적용됩니다.",
     "info": {
       "type": "트레일러닝",
@@ -4045,7 +4045,7 @@
     "registration": {
       "startDate": "2027-02-01",
       "endDate": null,
-      "startTime": null,
+      "startTime": "10:00",
       "endTime": null,
       "site": "https://www.geoje100k.kr/",
       "status": null,
@@ -4079,6 +4079,489 @@
       "sponsor": "거제파노라마케이블카, iGPSPORT",
       "phone": null,
       "email": "geoje100k@naver.com",
+      "instagram": null
+    }
+  },
+  {
+    "slug": "kim-dae-jung-peace-marathon-2027",
+    "name": "제12회 김대중 평화 마라톤대회",
+    "description": "2027년 3월 27일 서울 뚝섬한강공원 수변무대에서 개최되는 제12회 김대중 평화 마라톤대회입니다. 평화와 민주주의, 화합의 가치를 되새기며 한강을 달리는 대회로 하프, 10km, 5km 세 종목이 진행됩니다. 오전 8시 출발하며 참가자에게 기념 티셔츠와 완주메달, 간식 등이 제공됩니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": "메쉬쿨론 기념 티셔츠, 완주메달, 기록증, 간식",
+      "program": null,
+      "memo": "오전 7시까지 집결해야 합니다. 2027년 3월 7일까지 입금 완료한 참가자는 배번호와 기념 티셔츠를 택배로 수령하며, 3월 8일부터 21일까지 입금 완료한 참가자는 대회 당일 현장에서 수령합니다. 참가권 양도 및 배번호 재발급은 불가합니다."
+    },
+    "event": {
+      "startDate": "2027-03-27",
+      "endDate": "2027-03-27",
+      "startTime": "08:00",
+      "endTime": null,
+      "site": "https://kdjrun.kr/",
+      "schedule": {
+        "07:00": "참가자 집결",
+        "08:00": "대회 출발"
+      }
+    },
+    "registration": {
+      "startDate": "2026-11-10",
+      "endDate": "2027-03-21",
+      "startTime": null,
+      "endTime": null,
+      "site": "https://kdjrun.kr/join/register.asp",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": 50000,
+        "10KM": 50000,
+        "5KM": 50000
+      },
+      "refund": {
+        "endDate": "2027-03-07",
+        "policy": "2027년 3월 7일까지 환불 신청이 가능하며, 환불수수료 500원을 제외하고 환불됩니다. 이후에는 참가 취소 및 환불이 불가합니다. 공식 홈페이지의 환불신청 게시판을 통해 신청해야 합니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "서울",
+      "area": "광진구",
+      "venue": "뚝섬한강공원 수변무대",
+      "naver": "뚝섬한강공원 수변무대",
+      "address": "서울특별시 광진구 자양동 427-6",
+      "latitude": 37.5288979,
+      "longitude": 127.0692203
+    },
+    "hosts": {
+      "organizer": "김대중재단",
+      "manager": "김대중평화마라톤대회 조직위원회",
+      "sponsor": "한국중소자영업총연합회, 한국탄소중립실천국민운동본부",
+      "phone": "02-569-5551",
+      "email": "peace@kdjrun.kr",
+      "instagram": null
+    }
+  },
+  {
+    "slug": "korea-open-race-2027",
+    "name": "제5회 코리아오픈레이스",
+    "description": "2027년 3월 13일 토요일 서울 뚝섬한강공원 수변광장에서 개최되는 제4회 코리아오픈레이스입니다. 하프, 10KM, 5KM 세 종목으로 진행되며 한강을 따라 달리는 마라톤대회입니다. 일반 참가와 공식 기념품이 제외되는 마니아 참가를 선택할 수 있으며, 20명 이상 단체 신청 시 부스와 현수막이 지원됩니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null,
+      "memo": "신체 건강한 남녀 누구나 참가할 수 있습니다. 단체 신청은 2인 이상부터 가능하며, 20인 이상 단체에는 부스와 현수막이 지원됩니다. 마니아 참가자는 공식 기념품이 제외됩니다."
+    },
+    "event": {
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "startTime": "09:00",
+      "endTime": null,
+      "site": "http://koreaopenrace.com/dorun/info.php",
+      "schedule": {
+        "08:00": "참가자 집결",
+        "09:00": "하프코스 출발",
+        "09:10": "10KM 코스 출발",
+        "09:20": "5KM 코스 출발"
+      }
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "http://koreaopenrace.com/dorun/",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": 65000,
+        "10KM": 60000,
+        "5KM": 45000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "서울",
+      "area": "광진구",
+      "venue": "뚝섬한강공원 수변광장",
+      "naver": "뚝섬한강공원 수변광장",
+      "address": "서울특별시 광진구 자양동 427-6",
+      "latitude": 37.5288979,
+      "longitude": 127.0692203
+    },
+    "hosts": {
+      "organizer": null,
+      "manager": null,
+      "sponsor": null,
+      "phone": "02-3210-1666",
+      "email": "runct@naver.com",
+      "instagram": null
+    }
+  },
+  {
+    "slug": "geumgang-ultra-marathon-2027",
+    "name": "2027 금강울트라마라톤",
+    "description": "2027년 5월 22일 세종 금강보행교 이응다리에서 출발하는 금강울트라마라톤입니다. 충청권 4개 시도를 잇는 금강변 야간 울트라마라톤으로 100KM와 50KM 두 종목이 진행됩니다. 오후 5시 동시 출발하며 스마트칩 구간 계측과 대한울트라마라톤연맹 공인 기록을 제공합니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": "세종시청 외부주차장 및 금강보행교 북단 하천주차장 무료 이용 안내",
+      "souvenir": "참가자 전원 공식 반팔 티셔츠, 얼리버드 접수자 액티브 더플백, 완주자 피니셔 재킷(100K 네이비·50K 블루) 및 완주 메달",
+      "program": "공식 식전 행사, 스트레칭, 기념 촬영",
+      "memo": "만 19세 이상 참가 가능. 100K는 풀코스 이상, 50K는 하프코스 이상 완주 경험이 필요합니다. 100K 제한시간은 16시간, 50K는 8시간입니다. 배번·휴대폰·배낭 또는 러닝벨트·1L 이상 물병·헤드랜턴·후면 점멸등·에너지젤·방수방풍 재킷은 필수입니다. 차량 지원과 차량 내 휴식, 대리 출전은 금지됩니다. 2027년에는 3인 1조 릴레이 종목을 운영하지 않습니다."
+    },
+    "event": {
+      "startDate": "2027-05-22",
+      "endDate": "2027-05-23",
+      "startTime": "17:00",
+      "endTime": "09:00",
+      "site": "https://gultra100k.kr/",
+      "schedule": {
+        "14:00": "선수 등록, 배번 수령 및 물품 보관",
+        "16:30": "공식 식전 행사 및 스트레칭",
+        "16:40": "기념 촬영",
+        "16:55": "출발 라인 집결",
+        "17:00": "100K·50K 동시 출발"
+      }
+    },
+    "registration": {
+      "startDate": "2026-12-15",
+      "endDate": "2027-04-30",
+      "startTime": null,
+      "endTime": null,
+      "add_start": "2026-12-01",
+      "add_end": "2026-12-14",
+      "site": "https://gultra100k.kr/entry1",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "100KM": 120000,
+        "50KM": 80000
+      },
+      "refund": {
+        "endDate": "2027-04-30",
+        "policy": "결제 후 7일 이내 전액 환불. 이후 2027년 1월 31일까지는 결제금액의 10%를 공제하고, 2027년 2월 1일부터 4월 30일까지는 20%를 공제한 후 환불합니다. 2027년 5월 1일부터 환불이 불가합니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "세종",
+      "area": "세종시",
+      "venue": "금강보행교(이응다리) 남측수변광장",
+      "naver": "금강보행교 남측수변광장",
+      "address": "세종특별자치시 시청대로 311",
+      "latitude": null,
+      "longitude": null
+    },
+    "hosts": {
+      "organizer": "금강울트라마라톤 운영본부",
+      "manager": "금강울트라마라톤 운영본부",
+      "sponsor": null,
+      "phone": "042-544-3809",
+      "email": null,
+      "instagram": null
+    }
+  },
+  {
+    "slug": "hwaseong-gungpyeonghang-winter-marathon-2027",
+    "name": "2027 화성 궁평항 동계훈련마라톤대회",
+    "description": "2027년 1월 30일 경기도 화성시 궁평항 에코팜테마파크에서 개최되는 동계훈련마라톤대회입니다. 32KM, 하프, 10KM 세 종목으로 진행되며 선착순 3,000명을 모집합니다. 국민마라토너 이봉주 선수가 32KM 코스에 함께 참가하며, 풀코스 완주를 준비하는 러너들에게 겨울철 장거리 훈련 기회를 제공합니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 3000,
+      "park": "행사장 제1·제2·제3주차장 이용 안내. 대회 당일 혼잡 예상. 티머니GO 유료버스 운행 준비 중.",
+      "souvenir": "기모 후드티(아이보리·그레이 중 택 1), 배번호, 완주메달, RTAA 영상기록증, 온라인기록증, 완주간식",
+      "program": null,
+      "memo": "32KM와 하프코스는 만 18세 이상 참가 가능하며, 10KM는 나이 제한이 없습니다. 단, 14세 미만은 법정대리인 동의가 필요합니다. 32KM 제한시간 4시간, 하프 2시간 30분, 10KM 1시간 30분입니다. 참가권 양도·판매·대여 및 명의 변경은 불가합니다. 배번호는 기념품과 함께 발송되며 분실 시 재교부되지 않습니다. 기념품 색상 및 사이즈는 결제완료 순으로 배정되며 조기 품절될 수 있습니다."
+    },
+    "event": {
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-30",
+      "startTime": "09:30",
+      "endTime": null,
+      "site": "https://www.kihogprun.co.kr/",
+      "schedule": {
+        "08:30": "참가자 집결",
+        "09:30": "코스별 출발 시작"
+      }
+    },
+    "registration": {
+      "startDate": "2026-11-30",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.kihogprun.co.kr/apply",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "32KM": 60000,
+        "HALF": 60000,
+        "10KM": 60000
+      },
+      "refund": {
+        "endDate": "2027-01-15",
+        "endTime": "15:00",
+        "policy": "2027년 1월 15일(금) 오후 3시까지 공식 홈페이지에서 환불 신청 가능. 카드결제는 승인 취소, 가상계좌 결제는 전액 환불 처리됩니다. 환불 신청기간 이후에는 취소 및 환불이 불가합니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경기",
+      "area": "화성시",
+      "venue": "궁평항 에코팜테마파크",
+      "naver": "화성 에코팜테마파크",
+      "address": "경기도 화성시 만세구 서신면 영종로안길 24",
+      "latitude": 37.1197261,
+      "longitude": 126.6940867
+    },
+    "hosts": {
+      "organizer": "기호일보",
+      "manager": "로드스포츠",
+      "sponsor": null,
+      "phone": "1600-3962",
+      "email": "road42195@naver.com",
+      "instagram": null
+    }
+  },
+  {
+    "slug": "taehwagang-international-marathon-2027",
+    "name": "제24회 태화강 국제마라톤대회",
+    "description": "2027년 3월 27일 울산 태화강국가정원 야외공연장에서 개최되는 제24회 태화강 국제마라톤대회입니다. 태화강을 따라 달리는 울산의 대표적인 봄 마라톤으로 풀코스, 하프, 10KM, 5KM 네 종목이 진행됩니다. 오전 8시 20분 풀코스부터 순차 출발하며 울산매일신문사가 주최·주관합니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": "식전공연, 개막식, 종목별 시상식, 폐막식",
+      "memo": "종목별 출발시간은 운영진 사정에 따라 변경될 수 있습니다. 풀코스는 오전 8시 20분, 하프는 오전 8시 30분, 10KM는 오전 8시 40분, 5KM는 오전 8시 50분 출발합니다."
+    },
+    "event": {
+      "startDate": "2027-03-27",
+      "endDate": "2027-03-27",
+      "startTime": "08:20",
+      "endTime": "15:00",
+      "site": "https://www.ulsanmaeilmara.com/html/00_main/main.php",
+      "schedule": {
+        "07:30": "식전공연",
+        "08:00": "개막식",
+        "08:20": "풀코스 출발",
+        "08:30": "하프코스 출발",
+        "08:40": "10KM 출발",
+        "08:50": "5KM 출발",
+        "09:30": "5KM 시상식",
+        "10:00": "10KM 시상식",
+        "11:00": "하프코스 시상식",
+        "11:30": "풀코스 시상식",
+        "15:00": "폐막식"
+      }
+    },
+    "registration": {
+      "startDate": "2027-01-01",
+      "endDate": "2027-02-21",
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.ulsanmaeilmara.com/html/00_main/main.php",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "FULL": 45000,
+        "HALF": 40000,
+        "10KM": 40000,
+        "5KM": 20000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "울산",
+      "area": "중구",
+      "venue": "태화강국가정원 야외공연장",
+      "naver": "태화강국가정원 야외공연장",
+      "address": "울산광역시 중구 샛강남길 122",
+      "latitude": 35.5483379,
+      "longitude": 129.3021603
+    },
+    "hosts": {
+      "organizer": "울산매일신문사",
+      "manager": "울산매일신문사",
+      "sponsor": "울산광역시",
+      "phone": "052-271-8701",
+      "email": null,
+      "instagram": null
+    }
+  },
+  {
+    "slug": "youth-race-2027",
+    "name": "2027 제2회 청춘레이스",
+    "description": "2027년 3월 14일 서울 성북구 우이천 다목적광장에서 개최되는 제2회 청춘레이스입니다. 하프, 10KM, 5KM 세 종목으로 진행되며 전 종목 참가비는 50,000원입니다. 오전 9시부터 하프, 10KM, 5KM 순서로 출발하며 전 종목 기록칩을 사용해 기록을 측정합니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": "별도 주차장이 없으므로 대중교통 이용 권장",
+      "souvenir": "기념 티셔츠, 완주 메달, 완주 간식, 모바일 기록증",
+      "program": "현장 경품 행사(선글라스, 이브자리, 에너지젤, 러닝벨트)",
+      "memo": "오전 8시까지 집결해야 하며 하프, 10KM, 5KM 순서로 출발합니다. 전 종목 기록칩을 사용합니다. 2027년 2월 21일까지 접수한 참가자는 배번호를 택배로 받고, 2월 22일 이후 접수자는 현장에서 수령합니다. 참가권 양도 및 차명 참가가 불가합니다. 석계역 4번 출구에서 약 450m 거리입니다."
+    },
+    "event": {
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "startTime": "09:00",
+      "endTime": null,
+      "site": "https://youngrace.kr/",
+      "schedule": {
+        "08:00": "참가자 집결",
+        "09:00": "하프, 10KM, 5KM 순차 출발"
+      }
+    },
+    "registration": {
+      "startDate": "2026-12-01",
+      "endDate": "2027-03-07",
+      "startTime": null,
+      "endTime": null,
+      "site": "https://youngrace.kr/join/register.asp",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": 50000,
+        "10KM": 50000,
+        "5KM": 50000
+      },
+      "refund": {
+        "endDate": "2027-02-21",
+        "policy": "2027년 2월 21일까지 환불 신청 가능하며 수수료 500원을 제외하고 환불합니다. 이후 신청자 및 입금자도 환불이 불가합니다. 천재지변·자연재해로 인한 대회 중지 시 환불되지 않으며, 국가 행사 등 관할기관의 중지 요구 시 환불 안내 페이지에는 전액 환불로 기재되어 있습니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "서울",
+      "area": "성북구",
+      "venue": "우이천 다목적광장",
+      "naver": "우이천 다목적광장",
+      "address": "서울특별시 성북구 석관동 376",
+      "latitude": 37.6136331,
+      "longitude": 127.0703982
+    },
+    "hosts": {
+      "organizer": "행복한가게",
+      "manager": "행복한가게",
+      "sponsor": "성북구육상연맹",
+      "phone": "02-877-3335",
+      "email": "run@youngrace.kr",
+      "instagram": null
+    }
+  },
+  {
+    "slug": "gunsan-saemangeum-marathon-2027",
+    "name": "2027 군산새만금 마라톤대회",
+    "description": "2027년 4월 4일 일요일 전북특별자치도 군산시에서 개최되는 군산새만금마라톤대회입니다. 봄철 군산에서 펼쳐지는 마라톤 행사로 2027년 1월 중 온라인 참가 접수가 시작될 예정입니다. 세부 대회 일정과 참가 종목, 참가비 및 접수 방법은 추후 공식 홈페이지를 통해 안내됩니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null,
+      "memo": "2027년 1월 중 온라인 참가 접수가 시작될 예정입니다. 정확한 접수 시작일과 참가 종목, 참가비, 출발시간 및 참가 방법은 추후 공식 홈페이지를 통해 안내됩니다."
+    },
+    "event": {
+      "startDate": "2027-04-04",
+      "endDate": "2027-04-04",
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.gunsanmarathon.com/",
+      "schedule": null
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": null,
+      "status": null,
+      "currency": "KRW",
+      "price": {},
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "전북",
+      "area": "군산시",
+      "venue": "군산 월명종합운동장",
+      "naver": "군산월명종합운동장",
+      "address": "전북특별자치도 군산시 번영로 281 월명종합경기장",
+      "latitude": 35.9641929,
+      "longitude": 126.7464749
+    },
+    "hosts": {
+      "organizer": null,
+      "manager": null,
+      "sponsor": null,
+      "phone": null,
+      "email": null,
+      "instagram": null
+    }
+  },
+  {
+    "slug": "seongju-melon-marathon-2027",
+    "name": "2027 성주참외 전국마라톤대회",
+    "description": "2027년 3월 14일 경북 성주군에서 개최되는 성주참외 전국마라톤대회입니다. 오전 9시 출발하며 2026년과 동일한 30KM, 하프, 10KM, 5KM 종목으로 운영될 예정입니다. 참가 접수는 2026년 12월 중 시작될 예정이며 정확한 접수일과 참가비는 추후 발표됩니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null,
+      "memo": "2027년 참가 종목은 전년과 동일하게 운영될 예정이나 변경될 수 있습니다. 2026년 대회는 선착순 6,000명 모집 후 조기 마감되었습니다. 2027년 참가비와 세부 접수 일정은 아직 공개되지 않았습니다."
+    },
+    "event": {
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "startTime": "09:00",
+      "endTime": null,
+      "site": "https://sjmelon.kr/",
+      "schedule": null
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://sjmelon.kr/sub3_1.php",
+      "status": null,
+      "currency": "KRW",
+      "price": {},
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경북",
+      "area": "성주군",
+      "venue": "성주별고을운동장",
+      "naver": "성주별고을운동장",
+      "address": "경상북도 성주군 성주읍 참별로 2530",
+      "latitude": 35.9130123,
+      "longitude": 128.2567841
+    },
+    "hosts": {
+      "organizer": "성주군체육회",
+      "manager": "성주군체육회, 매일신문, 성주군육상연맹",
+      "sponsor": "성주군, 성주군의회, 경상북도성주교육지원청, 성주경찰서, 성주소방서, 성주보건소",
+      "phone": "054-931-1414",
+      "email": null,
       "instagram": null
     }
   }
