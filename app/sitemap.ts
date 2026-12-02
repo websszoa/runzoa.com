@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { APP_SITE_URL, getMarathonCoverUrl } from "@/lib/constants";
+import { CONTACT_ITEMS } from "@/lib/contact";
 import {
   MONTH_INDEX_MIN_COUNT,
   getMonthSummaries,
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/marathon/closed",
     "/about",
     "/notice",
+    ...CONTACT_ITEMS.map((item) => item.href),
     "/terms",
     "/privacy",
     "/policy",

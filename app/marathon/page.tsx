@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { MarathonListPage } from "@/components/marathon/marathon-list-page";
-import { APP_NAME } from "@/lib/constants";
+import { APP_NAME, APP_OG_IMAGE } from "@/lib/constants";
 import {
   type MarathonListPageData,
   formatTopRegions,
@@ -38,6 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: "/marathon",
       title,
       description,
+      images: [APP_OG_IMAGE],
     },
   };
 }

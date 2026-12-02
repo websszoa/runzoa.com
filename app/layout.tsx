@@ -3,6 +3,7 @@ import { preload } from "react-dom";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthStatusToast } from "@/components/auth/auth-status-toast";
 import { PageHeader } from "@/components/page/page-header";
 import { PageFooter } from "@/components/page/page-footer";
 import {
@@ -11,6 +12,7 @@ import {
   APP_INSTAGRAM_URL,
   APP_KEYWORDS,
   APP_NAME,
+  APP_OG_IMAGE,
   APP_SITE_URL,
   APP_SLOGAN,
   APP_THREADS_URL,
@@ -38,11 +40,20 @@ export const metadata: Metadata = {
     siteName: APP_NAME,
     title: SITE_TITLE,
     description: APP_DESCRIPTION,
+    images: [APP_OG_IMAGE],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary", // 기본 공유 이미지가 정사각형이라 작은 카드를 써요 (대회 상세는 큰 카드)
     title: SITE_TITLE,
     description: APP_DESCRIPTION,
+    images: [APP_OG_IMAGE],
+  },
+  icons: {
+    icon: [
+      { url: "/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/icons/icon192.png", sizes: "192x192" }],
   },
   robots: {
     index: true,
@@ -130,7 +141,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PageHeader />
           {children}
           <PageFooter />
-          <Toaster />
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              classNames: {
+                title: "nanum-bold",
+                description: "nanum-bold",
+              },
+              style: { boxShadow: "none" },
+            }}
+          />
+          {/* Toaster 뒤에 있어야 로그인 결과 알림이 떠요 */}
+          <AuthStatusToast />
         </ThemeProvider>
       </body>
     </html>

@@ -5,6 +5,7 @@ export const APP_COPYRIGHT = "© 2026 Runzoa. All rights reserved.";
 
 export const APP_SITE_URL = "https://runzoa.com";
 export const APP_EMAIL = "helpzoa@naver.com"; // 문의·대회 등록 요청 (정책 문서에 표시)
+export const APP_PHONE = "010-8022-8105"; // 대표번호 (푸터에 표시)
 export const APP_INSTAGRAM_URL = "https://www.instagram.com/runzoa_official";
 export const APP_TOSS_URL = "https://tossminiapp.com/s/ZeWGJPQx";
 export const APP_THREADS_URL = "https://www.threads.com/@runzoa_official";
@@ -15,6 +16,15 @@ export const APP_SHORT_DESCRIPTION =
   "필터를 활용해 전국 마라톤 빠르게 찾아보세요.";
 export const APP_KEYWORDS =
   "런조아, runzoa, 마라톤 일정, 전국 마라톤 대회, 마라톤 접수, 하프마라톤 일정, 러닝 대회, 2026 마라톤 일정, 트레일런 대회, 해외 마라톤, 마라톤 참가 신청, 초보 마라톤 준비, 전국 마라톤 캘린더, 접수 중 마라톤 대회, 마라톤 대회 정보, 마라톤 코스 안내, 마라톤 참가비, 마라톤 대회 후기, 마라톤 대회 추천";
+
+// 기본 공유 이미지 (카카오톡·SNS에 링크를 보낼 때)
+// 페이지에서 openGraph를 따로 지정하면 layout 값이 통째로 사라지므로 images에 이 값을 다시 넣어주세요.
+export const APP_OG_IMAGE = {
+  url: "/icons/icon512.png",
+  width: 512,
+  height: 512,
+  alt: `${APP_NAME} 로고`,
+};
 
 // 대회 포스터(커버) 이미지: runzoa.com 저장소(GitHub Pages)에 있는 파일을 그대로 써요.
 export const MARATHON_COVER_BASE_URL =

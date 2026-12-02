@@ -39,24 +39,48 @@ npx shadcn@latest add tabs
 npx shadcn@latest add field
 ```
 
+## Vercel · Supabase CLI
+
+터미널에서 배포와 데이터베이스를 관리하는 도구예요. 설치하지 않고 `npx`로 실행해요.
+(`npm i -g`로 전역 설치하면 Mac에서 권한 오류(EACCES)가 날 수 있어요.)
+
+```bash
+# Vercel (배포 · 환경 변수)
+npx vercel login      # 로그인 (브라우저가 열려요)
+npx vercel whoami     # 로그인 확인
+npx vercel logout     # 로그아웃
+
+# Supabase (데이터베이스 · 회원)
+npx supabase login          # 로그인 (브라우저에 나온 인증 코드를 터미널에 입력)
+npx supabase projects list  # 로그인 확인
+npx supabase logout         # 로그아웃
+```
+
+- **로그인은 컴퓨터마다 한 번만 하면 돼요.** 로그인 정보는 프로젝트 폴더가 아니라 컴퓨터에 저장돼요.
+- **인증 코드와 액세스 토큰은 git에 올리거나 다른 사람에게 보내지 않아요.** 계정의 모든 프로젝트를 관리할 수 있는 권한이에요.
+- **⚠️ `npx vercel --prod`는 실제 사이트에 바로 배포돼요.** 테스트할 때는 `--prod` 없이 `npx vercel`로 미리보기 배포를 해요.
+- **⚠️ `npx supabase config push`는 쓰지 않아요.** 운영 중인 로그인 설정을 덮어쓸 수 있어요. Redirect URLs 등은 대시보드에서 바꿔요.
+
 ## 주소(URL) 구조
 
 > 기존 runzoa.com의 주소(`/marathon-list`, `/marathon-calendar`, `?status=` 등)는 사용하지 않고 새로 시작합니다. (리디렉션 없음)
 
-| 페이지 | 주소 | 파일 위치 | 색인 |
-| --- | --- | --- | --- |
-| 홈 | `/` | `app/page.tsx` | O |
-| 대회일정 | `/marathon` | `app/marathon/page.tsx` | O |
-| 접수중 | `/marathon/open` | `app/marathon/open/page.tsx` | O |
-| 곧 접수 시작 | `/marathon/upcoming` | `app/marathon/upcoming/page.tsx` | O |
-| 접수 미정 | `/marathon/tba` | `app/marathon/tba/page.tsx` | O |
-| 접수 마감 | `/marathon/closed` | `app/marathon/closed/page.tsx` | O |
-| 월별 | `/marathon/month/2026-12` | `app/marathon/month/[month]/page.tsx` | O |
-| 대회 상세 | `/marathon/gyeongju-cherry-marathon-2026` | `app/marathon/[slug]/page.tsx` | O |
-| 런조아 소개 | `/about` | `app/about/page.tsx` | O |
-| 공지사항 | `/notice` | `app/notice/page.tsx` (내용: `lib/document.ts`) | O |
-| 이용약관 · 개인정보처리방침 · 운영정책 | `/terms` · `/privacy` · `/policy` | `app/terms` 등 (내용: `lib/document.ts`) | O |
-| 검색 | `/marathon/search?q=` | `app/marathon/search/page.tsx` | **X (noindex)** |
+| 페이지                                 | 주소                                      | 파일 위치                                       | 색인            |
+| -------------------------------------- | ----------------------------------------- | ----------------------------------------------- | --------------- |
+| 홈                                     | `/`                                       | `app/page.tsx`                                  | O               |
+| 대회일정                               | `/marathon`                               | `app/marathon/page.tsx`                         | O               |
+| 접수중                                 | `/marathon/open`                          | `app/marathon/open/page.tsx`                    | O               |
+| 곧 접수 시작                           | `/marathon/upcoming`                      | `app/marathon/upcoming/page.tsx`                | O               |
+| 접수 미정                              | `/marathon/tba`                           | `app/marathon/tba/page.tsx`                     | O               |
+| 접수 마감                              | `/marathon/closed`                        | `app/marathon/closed/page.tsx`                  | O               |
+| 월별                                   | `/marathon/month/2026-12`                 | `app/marathon/month/[month]/page.tsx`           | O               |
+| 대회 상세                              | `/marathon/gyeongju-cherry-marathon-2026` | `app/marathon/[slug]/page.tsx`                  | O               |
+| 런조아 소개                            | `/about`                                  | `app/about/page.tsx`                            | O               |
+| 공지사항                               | `/notice`                                 | `app/notice/page.tsx` (내용: `lib/document.ts`) | O               |
+| 이용약관 · 개인정보처리방침 · 운영정책 | `/terms` · `/privacy` · `/policy`         | `app/terms` 등 (내용: `lib/document.ts`)        | O               |
+| 문의하기 (등록문의) | `/contact` | `app/contact/page.tsx` (문구: `lib/contact.ts`) | O |
+| 문의사항 · 불편신고 · 수정요청 | `/contact/inquiry` · `/contact/complaint` · `/contact/correction` | `app/contact/inquiry` 등 | O |
+| 검색                                   | `/marathon/search?q=`                     | `app/marathon/search/page.tsx`                  | **X (noindex)** |
 
 ### 규칙
 
@@ -70,11 +94,11 @@ npx shadcn@latest add field
 
 ### 월별 페이지 규칙 (`/marathon/month/2026-10`)
 
-| 그 달의 대회 수 | 처리 | 이유 |
-| --- | --- | --- |
-| 0개 | **404** (페이지 없음) | 빈 페이지는 만들지 않아요. |
-| 1~4개 | 페이지는 보여주되 **noindex, follow** | 내용이 빈약한 페이지(thin content)가 많으면 사이트 전체 평가가 떨어져요. 링크는 따라가게 둬요. |
-| 5개 이상 | **색인** | 데이터가 채워지면 자동으로 색인돼요. |
+| 그 달의 대회 수 | 처리                                  | 이유                                                                                           |
+| --------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 0개             | **404** (페이지 없음)                 | 빈 페이지는 만들지 않아요.                                                                     |
+| 1~4개           | 페이지는 보여주되 **noindex, follow** | 내용이 빈약한 페이지(thin content)가 많으면 사이트 전체 평가가 떨어져요. 링크는 따라가게 둬요. |
+| 5개 이상        | **색인**                              | 데이터가 채워지면 자동으로 색인돼요.                                                           |
 
 - 기준 숫자는 `lib/marathons.ts`의 `MONTH_INDEX_MIN_COUNT`(현재 `5`)에서 바꿔요.
 - **종목은 마라톤 + 트레일러닝만** 보여줘요. 자전거, 철인3종, 하이록스 등은 제외해요. 설정은 `lib/marathons.ts`의 `RUNNING_TYPES`에 있어요.
@@ -97,6 +121,41 @@ npx shadcn@latest add field
 - **`app/error.tsx`**: 오류 페이지 (`retry()`로 다시 시도).
 - **⚠️ `loading.tsx`를 `app/` 루트에 두지 않습니다.** 루트에 두면 모든 페이지의 본문이 "로딩 화면 → 숨겨둔 본문으로 바꿔치기" 구조가 되어 SEO에 불리해요. 로딩 화면은 요청 때 만드는 `app/marathon/search/loading.tsx`에만 있어요.
 
+## 로그인 (구글 · 카카오 · 네이버)
+
+기존 사이트와 같은 Supabase 프로젝트를 써서, 기존 회원이 그대로 로그인할 수 있어요.
+
+| 역할                | 파일                                                                      |
+| ------------------- | ------------------------------------------------------------------------- |
+| 로그인 창           | `components/auth/login-dialog.tsx`                                        |
+| 로그인 상태 (헤더)  | `components/auth/auth-provider.tsx`, `components/auth/header-account.tsx` |
+| 로그인 결과 알림    | `components/auth/auth-status-toast.tsx`                                   |
+| 구글 · 카카오 콜백  | `app/auth/callback/google`, `app/auth/callback/kakao`                     |
+| 네이버 시작 · 콜백  | `app/auth/naver/start`, `app/auth/callback/naver`                         |
+| 로그인 후 공통 처리 | `lib/auth/complete-login.ts` (탈퇴 확인, 방문 횟수)                       |
+
+- **로그인 상태는 브라우저에서만 읽어요.** layout이나 공개 페이지에서 서버용 Supabase(`lib/supabase/server.ts`)를 쓰면 정적 페이지가 깨져요.
+- **서버에서 로그인 상태를 읽는 페이지(마이페이지 등)를 만들 때는** `proxy.ts`에 세션 갱신을 추가해야 해요. 지금은 브라우저가 갱신해요.
+- **새 주소에 배포하면 콜백 주소를 등록해야 해요.**
+  - Supabase → Authentication → URL Configuration → Redirect URLs: `https://주소/auth/callback/**`
+  - 네이버 개발자센터 → Callback URL: `https://주소/auth/callback/naver`
+- **필요한 환경 변수:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`
+
+## 문의하기 (`/contact`)
+
+입력값 검사 → Supabase `contacts` 테이블에 저장(`submit_contact` 함수) → 메일 2통 발송(관리자 알림, 작성자 접수 확인) 순서로 처리해요. 로그인하지 않아도 보낼 수 있어요.
+
+| 역할 | 파일 |
+| --- | --- |
+| 유형별 문구 | `lib/contact.ts` (`label`은 DB에 저장되는 값이라 바꾸지 않아요) |
+| 화면 · 입력 폼 | `components/contact/` |
+| 접수 처리 | `app/contact/actions.ts` |
+| 입력값 검사 | `lib/contact-schema.ts` |
+| 메일 내용 | `lib/email/contact-emails.ts` |
+
+- **받는 메일 주소**는 `lib/constants.ts`의 `APP_EMAIL`이에요. 관리자 알림 메일에 답장하면 작성자에게 바로 가요.
+- **필요한 환경 변수:** `RESEND_API_KEY` (선택: `RESEND_FROM_EMAIL`, 기본값 `noreply@runzoa.com`). 없으면 문의는 저장되지만 메일이 가지 않아요.
+
 ## 지난 대회 후기 (`data/reviews.json`)
 
 대회 상세 페이지의 "지난 대회 후기" 섹션 데이터예요. 대회 **시리즈 단위**로 저장해서, 해가 바뀌어도 후기가 다음 회차 페이지로 이어져요.
@@ -104,9 +163,9 @@ npx shadcn@latest add field
 ```json
 [
   {
-    "series": "changnyeong-bugok-hot-spring-marathon",          // 시리즈 이름 (영어, 자유)
-    "races": ["changnyeong-bugok-hot-spring-marathon-2027"],   // 후기를 보여줄 대회 slug (새 회차가 생기면 추가)
-    "searchKeyword": "창녕부곡온천 마라톤 후기",                    // "네이버 블로그 후기 더 보기" 검색어
+    "series": "changnyeong-bugok-hot-spring-marathon", // 시리즈 이름 (영어, 자유)
+    "races": ["changnyeong-bugok-hot-spring-marathon-2027"], // 후기를 보여줄 대회 slug (새 회차가 생기면 추가)
+    "searchKeyword": "창녕부곡온천 마라톤 후기", // "네이버 블로그 후기 더 보기" 검색어
     "reviews": [
       {
         "edition": "제20회",

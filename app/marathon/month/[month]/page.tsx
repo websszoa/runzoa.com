@@ -9,7 +9,7 @@ import {
   MarathonListItem,
   MarathonRowList,
 } from "@/components/marathon/marathon-list-item";
-import { APP_NAME, APP_SITE_URL } from "@/lib/constants";
+import { APP_NAME, APP_OG_IMAGE, APP_SITE_URL } from "@/lib/constants";
 import {
   MONTH_INDEX_MIN_COUNT,
   formatDateLabel,
@@ -64,6 +64,7 @@ export async function generateMetadata({
       url,
       title,
       description,
+      images: [APP_OG_IMAGE],
     },
   };
 }
