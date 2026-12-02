@@ -4,16 +4,13 @@ import { APP_EMAIL, APP_SITE_URL } from "@/lib/constants";
 import type { ContactLabel } from "@/lib/contact";
 import type { ContactFormValues } from "@/lib/contact-schema";
 import { emailButton, emailLayout, infoTable, messageBox } from "@/lib/email/email-layout";
+import { formatKoreanDateTime } from "@/lib/email/format-date";
 import { sendEmail } from "@/lib/email/send-email";
 
 // 문의 접수 메일 2통: 관리자 알림 + 작성자 접수 확인
 // 문의는 이미 DB에 저장된 뒤라서, 메일이 실패해도 기록만 남겨요.
 export async function sendContactEmails(label: ContactLabel, data: ContactFormValues) {
-  const submittedAt = new Intl.DateTimeFormat("ko-KR", {
-    dateStyle: "long",
-    timeStyle: "medium",
-    timeZone: "Asia/Seoul",
-  }).format(new Date());
+  const submittedAt = formatKoreanDateTime();
 
   const results = await Promise.allSettled([
     sendEmail({

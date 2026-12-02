@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { MainHero } from "@/components/main/main-hero";
+import { MainNewsletter } from "@/components/main/main-newsletter";
 import { MainOpenRegistration } from "@/components/main/main-open-registration";
 import { MainRegistrationSoon } from "@/components/main/main-registration-soon";
 import { MainThisMonth } from "@/components/main/main-this-month";
@@ -23,6 +24,7 @@ export default function Home() {
         <MainRegistrationSoon />
         <MainRegistrationTba />
         <MainThisMonth />
+        <MainNewsletter />
       </main>
     </>
   );

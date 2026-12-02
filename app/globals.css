@@ -500,3 +500,94 @@
     animation: none;
   }
 }
+
+/* 메인 뉴스레터 섹션의 러너들 (components/main/main-newsletter.tsx) */
+@keyframes newsletter-runner-jump {
+  0%,
+  32%,
+  68%,
+  100% {
+    transform: translateY(0) rotate(4deg) scaleX(-1);
+  }
+  42% {
+    transform: translateY(-15px) rotate(-7deg) scaleX(-1);
+  }
+  50% {
+    transform: translateY(-28px) rotate(-2deg) scaleX(-1.04);
+  }
+  58% {
+    transform: translateY(-15px) rotate(7deg) scaleX(-1);
+  }
+}
+
+.newsletter-runner-jump {
+  transform-origin: center bottom;
+  animation: newsletter-runner-jump 2.8s ease-in-out infinite;
+}
+
+.newsletter-runner-rabbit {
+  transform-origin: center bottom;
+  animation: newsletter-runner-jump 1.15s ease-in-out infinite;
+}
+
+.newsletter-runner-turtle {
+  transform: scaleX(-1);
+  animation: detail-title-runner-step 0.9s ease-in-out infinite;
+}
+
+/* 러너 말풍선 */
+@keyframes promo-runner-message {
+  0%,
+  12%,
+  38%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 5px) scale(0.9);
+  }
+  18%,
+  32% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.promo-runner-message {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 120px;
+  border-radius: 9999px;
+  background: white;
+  padding: 4px 8px;
+  color: #3f3f46;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 15%);
+  opacity: 0;
+  animation: promo-runner-message 18s ease-in-out infinite;
+}
+
+.promo-runner-message::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border-width: 4px 4px 0;
+  border-style: solid;
+  border-color: white transparent transparent;
+  content: "";
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-runner-jump,
+  .newsletter-runner-rabbit,
+  .newsletter-runner-turtle {
+    animation: none;
+  }
+  .promo-runner-message {
+    display: none;
+  }
+}

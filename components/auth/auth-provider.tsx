@@ -4,6 +4,8 @@ import { createContext, use, useCallback, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { toast } from "sonner";
 
+import { hasLoginCookie } from "@/lib/auth/login-cookie";
+
 // 로그인 상태 (헤더에서 사용)
 // - 브라우저에서만 읽어요. 서버에서 쿠키를 읽으면 모든 페이지가 정적 페이지가 아니게 돼요.
 // - 로그인 쿠키가 있을 때만 Supabase를 불러와서, 비회원에게는 추가 용량이 없어요.
@@ -26,7 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<AuthProfile | null>(null);
 
   useEffect(() => {
-    if (!/(?:^|;\s*)sb-[^=]+-auth-token/.test(document.cookie)) return;
+    if (!hasLoginCookie()) return;
 
     let active = true;
     let unsubscribe: (() => void) | undefined;

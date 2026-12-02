@@ -85,7 +85,11 @@ async function startLogin(provider: Provider) {
       redirectTo: redirectTo.toString(),
       ...(provider === "google"
         ? { scopes: "openid email profile", queryParams: { prompt: "consent select_account" } }
-        : { scopes: "profile_nickname profile_image account_email" }),
+        : {
+            scopes: "profile_nickname profile_image account_email",
+            // 이전에 로그인한 기록이 있어도 카카오 로그인 화면을 항상 보여줘요.
+            queryParams: { prompt: "login" },
+          }),
     },
   });
   if (error) throw error;

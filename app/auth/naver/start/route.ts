@@ -20,6 +20,8 @@ export async function GET(request: NextRequest) {
   authorizeUrl.searchParams.set("client_id", clientId);
   authorizeUrl.searchParams.set("redirect_uri", `${origin}/auth/callback/naver`);
   authorizeUrl.searchParams.set("state", state);
+  // 이전에 로그인한 기록이 있어도 네이버 로그인 화면을 항상 보여줘요.
+  authorizeUrl.searchParams.set("auth_type", "reauthenticate");
 
   const response = NextResponse.redirect(authorizeUrl);
   const cookieOptions = {

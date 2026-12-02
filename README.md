@@ -133,6 +133,7 @@ npx supabase logout         # 로그아웃
 | 구글 · 카카오 콜백  | `app/auth/callback/google`, `app/auth/callback/kakao`                     |
 | 네이버 시작 · 콜백  | `app/auth/naver/start`, `app/auth/callback/naver`                         |
 | 로그인 후 공통 처리 | `lib/auth/complete-login.ts` (탈퇴 확인, 방문 횟수)                       |
+| 회원가입 메일 (처음 한 번) | `lib/email/member-emails.ts` (관리자 알림은 `APP_EMAIL`로, 환영 메일은 회원에게 · `RESEND_API_KEY` 필요) |
 
 - **로그인 상태는 브라우저에서만 읽어요.** layout이나 공개 페이지에서 서버용 Supabase(`lib/supabase/server.ts`)를 쓰면 정적 페이지가 깨져요.
 - **서버에서 로그인 상태를 읽는 페이지(마이페이지 등)를 만들 때는** `proxy.ts`에 세션 갱신을 추가해야 해요. 지금은 브라우저가 갱신해요.
@@ -155,6 +156,19 @@ npx supabase logout         # 로그아웃
 
 - **받는 메일 주소**는 `lib/constants.ts`의 `APP_EMAIL`이에요. 관리자 알림 메일에 답장하면 작성자에게 바로 가요.
 - **필요한 환경 변수:** `RESEND_API_KEY` (선택: `RESEND_FROM_EMAIL`, 기본값 `noreply@runzoa.com`). 없으면 문의는 저장되지만 메일이 가지 않아요.
+
+## 뉴스레터 구독 (메인 맨 아래)
+
+입력값 검사 → Supabase `newsletters` 테이블에 저장(`subscribe_newsletter` 함수) → 메일 2통 발송(관리자 알림은 `APP_EMAIL`로, 환영 메일은 구독자에게) 순서로 처리해요.
+
+| 역할 | 파일 |
+| --- | --- |
+| 메인 섹션 | `components/main/main-newsletter.tsx` |
+| 구독 창 · 접수 처리 | `components/newsletter/` |
+| 선택지 · 입력값 검사 | `lib/newsletter.ts` (선택지는 DB에 저장되는 값이라 바꾸지 않아요) |
+| 메일 내용 | `lib/email/newsletter-emails.ts` |
+
+- **구독 취소**는 환영 메일의 "구독 취소 요청"을 누르면 `APP_EMAIL`로 메일이 와요. Supabase의 `newsletters` 테이블에서 `status`를 `구독취소`로 바꾸고 `unsubscribed_at`에 날짜를 넣어요. (둘 중 하나만 바꾸면 저장이 안 돼요)
 
 ## 지난 대회 후기 (`data/reviews.json`)
 
