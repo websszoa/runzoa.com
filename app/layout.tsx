@@ -1,0 +1,138 @@
+import type { Metadata, Viewport } from "next";
+import { preload } from "react-dom";
+import "./globals.css";
+import { ThemeProvider } from "next-themes";
+import { Toaster } from "@/components/ui/sonner";
+import { PageHeader } from "@/components/page/page-header";
+import { PageFooter } from "@/components/page/page-footer";
+import {
+  APP_DESCRIPTION,
+  APP_ENG_NAME,
+  APP_INSTAGRAM_URL,
+  APP_KEYWORDS,
+  APP_NAME,
+  APP_SITE_URL,
+  APP_SLOGAN,
+  APP_THREADS_URL,
+} from "@/lib/constants";
+
+const SITE_TITLE = `${APP_NAME} - ${APP_SLOGAN}`;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(APP_SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${APP_NAME}`,
+  },
+  description: APP_DESCRIPTION,
+  keywords: APP_KEYWORDS.split(",").map((k) => k.trim()),
+  applicationName: APP_NAME,
+  category: "sports",
+  // canonical은 여기(루트)에 두지 않습니다.
+  // 루트에 두면 모든 하위 페이지가 홈을 canonical로 상속해 색인에서 빠질 수 있어요.
+  // 각 page.tsx에서 alternates.canonical을 따로 지정하세요.
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    url: "/",
+    siteName: APP_NAME,
+    title: SITE_TITLE,
+    description: APP_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: APP_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.NAVER_SITE_VERIFICATION
+      ? { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION }
+      : undefined,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
+
+// 구조화 데이터: 사이트 이름과 운영 주체(SNS 계정)를 검색엔진에 알려줍니다.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${APP_SITE_URL}/#website`,
+      url: APP_SITE_URL,
+      name: APP_NAME,
+      alternateName: APP_ENG_NAME,
+      description: APP_DESCRIPTION,
+      inLanguage: "ko-KR",
+      publisher: { "@id": `${APP_SITE_URL}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${APP_SITE_URL}/#organization`,
+      name: APP_NAME,
+      alternateName: APP_ENG_NAME,
+      url: APP_SITE_URL,
+      sameAs: [APP_INSTAGRAM_URL, APP_THREADS_URL],
+    },
+  ],
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  // 폰트는 globals.css의 @font-face로 불러옵니다.
+  // 첫 화면 본문에 쓰이는 Regular만 미리 받아서 글꼴 깜빡임(FOUT)과 레이아웃 흔들림(CLS)을 줄여요.
+  preload("/fonts/nanum-regular.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+
+  return (
+    <html lang="ko" suppressHydrationWarning className="h-full">
+      <body className="min-h-full flex flex-col font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {/* 헤더·푸터는 여기서 한 번만. 각 page.tsx에는 넣지 마세요 */}
+          <PageHeader />
+          {children}
+          <PageFooter />
+          <Toaster />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

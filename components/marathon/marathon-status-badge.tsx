@@ -1,0 +1,31 @@
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
+// 접수 상태별 배지 색 (사이트 전체에서 같은 상태는 같은 색)
+// 데이터 파일을 불러오지 않아서 브라우저 컴포넌트에서도 써도 돼요.
+const BADGE_COLORS: Record<string, string> = {
+  접수중: "bg-brand text-brand-foreground",
+  접수예정: "bg-blue-500 text-white", // runzoa.com과 동일
+  접수미정: "bg-emerald-600 text-white", // runzoa.com과 동일
+  접수마감: "bg-gray-400 text-white", // runzoa.com과 동일
+  대회취소: "bg-muted text-muted-foreground",
+};
+
+/** 표에 없는 글자("12월" 등)는 브랜드 색 */
+export function getBadgeColor(label: string): string {
+  return BADGE_COLORS[label] ?? "bg-brand text-brand-foreground";
+}
+
+export function StatusBadge({
+  label,
+  className,
+}: {
+  label: string;
+  className?: string;
+}) {
+  return (
+    <Badge className={cn("shrink-0 nanum-bold", getBadgeColor(label), className)}>
+      {label}
+    </Badge>
+  );
+}

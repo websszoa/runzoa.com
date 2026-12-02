@@ -1,0 +1,374 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================
+   Fonts (public/fonts)
+   - NanumSquareNeo: 본문 (font-sans 기본값)
+   - Paperlogy: 제목 (font-heading)
+   - 클래스로 바로 사용: <p className="nanum-light">
+   ========================================================== */
+@font-face {
+  font-family: "NanumSquareNeo";
+  src: url("/fonts/nanum-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumSquareNeo";
+  src: url("/fonts/nanum-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumSquareNeo";
+  src: url("/fonts/nanum-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumSquareNeo";
+  src: url("/fonts/nanum-extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumSquareNeo";
+  src: url("/fonts/nanum-heavy.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-thin.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-extralight.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paperlogy";
+  src: url("/fonts/paperlogy-black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 폰트 클래스: nanum-{light|regular|bold|extrabold|heavy} */
+@utility nanum-light {
+  font-family: "NanumSquareNeo", sans-serif;
+  font-weight: 300;
+}
+@utility nanum-regular {
+  font-family: "NanumSquareNeo", sans-serif;
+  font-weight: 400;
+}
+@utility nanum-bold {
+  font-family: "NanumSquareNeo", sans-serif;
+  font-weight: 700;
+}
+@utility nanum-extrabold {
+  font-family: "NanumSquareNeo", sans-serif;
+  font-weight: 800;
+}
+@utility nanum-heavy {
+  font-family: "NanumSquareNeo", sans-serif;
+  font-weight: 900;
+}
+
+/* 폰트 클래스: paperlogy-{thin|extralight|light|regular|medium|semibold|bold|extrabold|black} */
+@utility paperlogy-thin {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 100;
+}
+@utility paperlogy-extralight {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 200;
+}
+@utility paperlogy-light {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 300;
+}
+@utility paperlogy-regular {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 400;
+}
+@utility paperlogy-medium {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 500;
+}
+@utility paperlogy-semibold {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 600;
+}
+@utility paperlogy-bold {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 700;
+}
+@utility paperlogy-extrabold {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 800;
+}
+@utility paperlogy-black {
+  font-family: "Paperlogy", sans-serif;
+  font-weight: 900;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "NanumSquareNeo", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: "Paperlogy", "NanumSquareNeo", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --brand: #e50914;
+  --brand-foreground: #ffffff;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --brand: #f6121d;
+  --brand-foreground: #ffffff;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* ==========================================================
+   대회 상세 제목 영역: 아래쪽을 달리는 러너 애니메이션 (runzoa.com과 동일)
+   ========================================================== */
+@keyframes detail-title-run {
+  from {
+    transform: translateX(-32px);
+  }
+  to {
+    transform: translateX(calc(100vw + 32px));
+  }
+}
+
+@keyframes detail-title-runner-step {
+  0%,
+  100% {
+    transform: translateY(0) rotate(5deg) scaleX(-1);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-5deg) scaleX(-1.04);
+  }
+}
+
+.detail-title-runner {
+  animation: detail-title-run 30s linear infinite;
+}
+.detail-title-runner--one {
+  animation-duration: 22s;
+  animation-delay: -4s;
+}
+.detail-title-runner--two {
+  animation-duration: 32s;
+  animation-delay: -22s;
+}
+.detail-title-runner--three {
+  animation-duration: 15s;
+  animation-delay: -13s;
+}
+.detail-title-runner-icon {
+  animation: detail-title-runner-step 0.28s ease-in-out infinite;
+}
+.detail-title-runner-icon--two {
+  animation-duration: 0.34s;
+}
+.detail-title-runner-icon--three {
+  animation-duration: 0.24s;
+}
+
+@keyframes detail-title-track-move {
+  to {
+    background-position-x: -22px;
+  }
+}
+
+/* 러너가 달리는 점선 트랙 */
+.detail-title-track {
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--brand) 60%, transparent) 0 12px,
+    transparent 12px 22px
+  );
+  background-position: 0 0;
+  background-size: 22px 1px;
+  animation: detail-title-track-move 0.9s linear infinite;
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 애니메이션을 멈춰요 */
+@media (prefers-reduced-motion: reduce) {
+  .detail-title-track,
+  .detail-title-runner,
+  .detail-title-runner-icon {
+    animation: none;
+  }
+}

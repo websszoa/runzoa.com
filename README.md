@@ -1,0 +1,127 @@
+```bash
+# 1. Next.js 프로젝트 생성
+npx create-next-app@latest ./
+
+# 2. shadcn/ui 초기화
+npx shadcn@latest init
+
+# 3. 폼 처리 & 유효성 검사
+npm install react-hook-form zod @hookform/resolvers
+
+# 4. Supabase (데이터베이스 & 인증)
+npm install @supabase/supabase-js @supabase/ssr
+
+# 5. 이메일 발송
+npm install resend
+```
+
+```bash
+# 컴포넌트 추가
+npx shadcn@latest add button
+npx shadcn@latest add sonner
+npx shadcn@latest add sheet
+npx shadcn@latest add scroll-area
+npx shadcn@latest add separator
+npx shadcn@latest add textarea
+npx shadcn@latest add input
+npx shadcn@latest add badge
+npx shadcn@latest add dialog
+npx shadcn@latest add checkbox
+npx shadcn@latest add sidebar
+npx shadcn@latest add input-otp
+npx shadcn@latest add table
+npx shadcn@latest add avatar
+npx shadcn@latest add dropdown-menu
+npx shadcn@latest add select
+npx shadcn@latest add card
+npx shadcn@latest add popover
+npx shadcn@latest add tabs
+npx shadcn@latest add field
+```
+
+## 주소(URL) 구조
+
+> 기존 runzoa.com의 주소(`/marathon-list`, `/marathon-calendar`, `?status=` 등)는 사용하지 않고 새로 시작합니다. (리디렉션 없음)
+
+| 페이지 | 주소 | 파일 위치 | 색인 |
+| --- | --- | --- | --- |
+| 홈 | `/` | `app/page.tsx` | O |
+| 대회일정 | `/marathon` | `app/marathon/page.tsx` | O |
+| 접수중 | `/marathon/open` | `app/marathon/open/page.tsx` | O |
+| 곧 접수 시작 | `/marathon/upcoming` | `app/marathon/upcoming/page.tsx` | O |
+| 접수 미정 | `/marathon/tba` | `app/marathon/tba/page.tsx` | O |
+| 접수 마감 | `/marathon/closed` | `app/marathon/closed/page.tsx` | O |
+| 월별 | `/marathon/month/2026-12` | `app/marathon/month/[month]/page.tsx` | O |
+| 대회 상세 | `/marathon/gyeongju-cherry-marathon-2026` | `app/marathon/[slug]/page.tsx` | O |
+| 런조아 소개 | `/about` | `app/about/page.tsx` | O |
+| 공지사항 | `/notice` | `app/notice/page.tsx` (내용: `lib/document.ts`) | O |
+| 이용약관 · 개인정보처리방침 · 운영정책 | `/terms` · `/privacy` · `/policy` | `app/terms` 등 (내용: `lib/document.ts`) | O |
+| 검색 | `/marathon/search?q=` | `app/marathon/search/page.tsx` | **X (noindex)** |
+
+### 규칙
+
+- **필터는 쿼리(`?status=open`)가 아니라 경로(`/marathon/open`)로 나눕니다.** 검색엔진은 쿼리 주소를 같은 페이지의 변형으로 보고 하나로 합쳐버리는 경우가 많아요.
+- **월별 페이지는 `/marathon/month/` 아래에 둡니다.** `/marathon/2026/12`처럼 쓰면 대회 상세(`/marathon/[slug]`)와 충돌해서 빌드 에러가 나요.
+- **대회 slug에 예약어를 쓰지 않습니다.** `open`, `upcoming`, `tba`, `closed`, `month`, `search`는 고정 주소라서 slug로 쓸 수 없어요. slug는 `대회이름-연도` 형식으로 만들어요. (예: `gyeongju-cherry-marathon-2026`)
+- **주소는 영어 소문자와 하이픈(`-`)만 씁니다.** 한글 주소는 공유할 때 `%EC%A0%91...`처럼 깨져 보여요.
+- **페이지마다 title, description, canonical을 따로 지정합니다.** canonical은 루트 `layout.tsx`에 넣지 않아요. 넣으면 모든 페이지가 홈을 가리키게 돼요.
+- **검색 결과 페이지는 `robots: { index: false }`로 색인을 막습니다.** 검색어마다 비슷한 페이지가 끝없이 색인되면 사이트 품질 평가가 떨어져요.
+- 메뉴 링크는 `lib/navigation.ts`에서 관리합니다.
+
+### 월별 페이지 규칙 (`/marathon/month/2026-10`)
+
+| 그 달의 대회 수 | 처리 | 이유 |
+| --- | --- | --- |
+| 0개 | **404** (페이지 없음) | 빈 페이지는 만들지 않아요. |
+| 1~4개 | 페이지는 보여주되 **noindex, follow** | 내용이 빈약한 페이지(thin content)가 많으면 사이트 전체 평가가 떨어져요. 링크는 따라가게 둬요. |
+| 5개 이상 | **색인** | 데이터가 채워지면 자동으로 색인돼요. |
+
+- 기준 숫자는 `lib/marathons.ts`의 `MONTH_INDEX_MIN_COUNT`(현재 `5`)에서 바꿔요.
+- **종목은 마라톤 + 트레일러닝만** 보여줘요. 자전거, 철인3종, 하이록스 등은 제외해요. 설정은 `lib/marathons.ts`의 `RUNNING_TYPES`에 있어요.
+- **소개 문구는 데이터로 자동 생성해요.** 총 대회 수, 종목 수, 지역 상위 3곳, 해외 대회 수, 가장 붐비는 날이 들어가요. 같은 틀이어도 페이지마다 내용이 달라져서 중복 페이지로 보이지 않아요.
+- **지난 달 페이지도 지우지 않아요.** "작년 10월 마라톤" 같은 검색이 있고, 다음 해 일정을 예상하는 데도 쓰여요.
+- 페이지마다 이전·다음 달 링크와 전체 월 바로가기를 넣어서, 모든 월별 페이지가 서로 연결되게 해요.
+
+### 404 처리 (중요)
+
+- 이 프로젝트는 **Cache Components**를 쓰기 때문에, 페이지 안에서 `notFound()`를 호출하면 응답 상태가 이미 **200**으로 나간 뒤예요. 검색엔진은 이걸 **"소프트 404"**로 분류해요.
+- 그래서 **동적 주소는 `proxy.ts`에서 먼저 검사해서 진짜 404를 돌려줘요.** 지금은 `/marathon/month/*`만 검사하고 있어요.
+- 대회 상세(`/marathon/[slug]`) 등 동적 페이지를 새로 만들면 `proxy.ts`에도 검사를 추가해야 해요.
+
+### sitemap · robots · 특수 페이지
+
+- **`app/sitemap.ts`**: 색인하는 페이지만 넣어요. (고정 페이지 + 대회 5개 이상인 월별 페이지 + 모든 대회 상세 + 포스터 이미지)
+  배포 후 구글 서치콘솔 · 네이버 서치어드바이저에 `https://runzoa.com/sitemap.xml`을 제출하세요.
+- **`app/robots.ts`**: 모두 허용하고 사이트맵 위치를 알려줘요. 검색 결과 페이지는 robots.txt로 막지 않고 페이지의 `noindex`로 처리해요.
+- **`app/not-found.tsx`**: 404 페이지 (검색창 + 주요 페이지 링크). Next.js가 자동으로 `noindex`를 넣어요.
+- **`app/error.tsx`**: 오류 페이지 (`retry()`로 다시 시도).
+- **⚠️ `loading.tsx`를 `app/` 루트에 두지 않습니다.** 루트에 두면 모든 페이지의 본문이 "로딩 화면 → 숨겨둔 본문으로 바꿔치기" 구조가 되어 SEO에 불리해요. 로딩 화면은 요청 때 만드는 `app/marathon/search/loading.tsx`에만 있어요.
+
+## 지난 대회 후기 (`data/reviews.json`)
+
+대회 상세 페이지의 "지난 대회 후기" 섹션 데이터예요. 대회 **시리즈 단위**로 저장해서, 해가 바뀌어도 후기가 다음 회차 페이지로 이어져요.
+
+```json
+[
+  {
+    "series": "changnyeong-bugok-hot-spring-marathon",          // 시리즈 이름 (영어, 자유)
+    "races": ["changnyeong-bugok-hot-spring-marathon-2027"],   // 후기를 보여줄 대회 slug (새 회차가 생기면 추가)
+    "searchKeyword": "창녕부곡온천 마라톤 후기",                    // "네이버 블로그 후기 더 보기" 검색어
+    "reviews": [
+      {
+        "edition": "제20회",
+        "year": 2026,
+        "summary": "한두 문장 요약 (비어 있으면 화면에 안 나와요)",
+        "good": ["좋았던 점"],
+        "bad": ["아쉬운 점"],
+        "tips": ["참가 팁"],
+        "sources": [{ "title": "참고한 글 제목", "url": "https://..." }]
+      }
+    ]
+  }
+]
+```
+
+- **후기는 직접 정리한 문장으로 써요.** 블로그·카페 글을 그대로 복사하면 저작권 문제가 있고, 검색엔진이 중복 콘텐츠로 봐서 오히려 손해예요. 참고한 글은 `sources`에 링크로 남겨요.
+- 사실과 다른 후기를 쓰지 않아요. 별점·리뷰 구조화 데이터도 넣지 않아요. (사용자가 직접 쓴 후기가 아니면 Google 정책 위반)
+- `good` / `bad` / `tips` 중 빈 칸은 화면에 나오지 않아요.

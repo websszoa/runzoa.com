@@ -1,0 +1,224 @@
+import { cacheLife } from "next/cache";
+
+import {
+  type Marathon,
+  buildMarathonMetaDescription,
+  buildMarathonTitle,
+  hasBatchim,
+  getAdditionalRegistrationStatus,
+  getClosingLabel,
+  getMarathonBySlug,
+  getMarathonDDay,
+  getMonthSummaries,
+  isDomestic,
+  formatMonthLabel,
+  getKoreanToday,
+  getMonthStats,
+  getOpenRegistrations,
+  getOpeningLabel,
+  getRegistrationStatus,
+  getTbaRegistrations,
+  getUpcomingMarathons,
+  getUpcomingRegistrations,
+  toListData,
+} from "@/lib/marathons";
+
+// 대회 목록 페이지(/marathon, /marathon/open, /marathon/upcoming)가 같이 쓰는 데이터
+// 접수 상태·D-day는 시간에 따라 바뀌므로 1시간마다 다시 계산해요.
+// (proxy.ts가 lib/marathons.ts를 쓰기 때문에 캐시 함수는 이 파일에 따로 둬요)
+
+export type ListPageKind = "all" | "open" | "upcoming" | "tba" | "closed";
+
+export async function getMarathonListPage(kind: ListPageKind) {
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
+  const upcoming = getUpcomingMarathons(now);
+
+  const list: Marathon[] =
+    kind === "open"
+      ? getOpenRegistrations(now)
+      : kind === "upcoming"
+        ? getUpcomingRegistrations(now)
+        : kind === "tba"
+          ? getTbaRegistrations(now) // 개최일 순, 오른쪽 글씨는 개최 D-day
+          : kind === "closed"
+            ? upcoming.filter((m) => getRegistrationStatus(m, now) === "접수마감") // 개최일 순
+            : upcoming;
+
+  const stats = getMonthStats(list);
+  const first = list[0];
+
+  return {
+    today: getKoreanToday(now),
+    mainYear: getMainYear(list),
+    total: list.length,
+    topRegions: stats.topRegions,
+    // 접수 상태별 개수 (상태 칩)
+    counts: {
+      open: getOpenRegistrations(now).length,
+      upcoming: getUpcomingRegistrations(now).length,
+      tba: getTbaRegistrations(now).length,
+      closed: upcoming.filter((m) => getRegistrationStatus(m, now) === "접수마감").length,
+    },
+    // 소개 문구용: 마감(또는 접수 시작)이 가장 가까운 대회
+    first: first
+      ? {
+          name: first.name,
+          eventDate: formatShortDate(first.event.startDate),
+          endDate: first.registration.endDate ? formatShortDate(first.registration.endDate) : null,
+          startDate: first.registration.startDate
+            ? formatShortDate(first.registration.startDate)
+            : null,
+        }
+      : null,
+    items: list.map((m) => ({
+      ...toListData(m, now),
+      sideLabel:
+        kind === "open"
+          ? getClosingLabel(m, now)
+          : kind === "upcoming"
+            ? getOpeningLabel(m, now)
+            : undefined,
+    })),
+  };
+}
+
+export type MarathonListPageData = Awaited<ReturnType<typeof getMarathonListPage>>;
+
+/** 대회가 가장 많은 연도 (예: 2026년 12월 기준 남은 대회 → 2027) */
+function getMainYear(list: Marathon[]): string {
+  const counts = new Map<string, number>();
+  for (const m of list) {
+    const year = m.event.startDate.slice(0, 4);
+    counts.set(year, (counts.get(year) ?? 0) + 1);
+  }
+  return (
+    [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ??
+    ""
+  );
+}
+
+/** "2026-12-03" → "12월 3일" */
+function formatShortDate(date: string): string {
+  const [, month, day] = date.split("-").map(Number);
+  return `${month}월 ${day}일`;
+}
+
+/**
+ * 대회 이름 끝 글자의 받침에 맞춰 "이에요" / "예요"를 골라요.
+ * 예: "…마라톤대회" → "예요", "…마라톤" → "이에요", "…2026" → "이에요"(육)
+ */
+export function copula(name: string): string {
+  return hasBatchim(name) ? "이에요" : "예요";
+}
+
+/** "서울 18개, 경기 10개, 충남 6개" */
+export function formatTopRegions(data: MarathonListPageData): string {
+  return data.topRegions.map(([name, count]) => `${name} ${count}개`).join(", ");
+}
+
+// ==========================================================
+// 대회 상세 (/marathon/[slug])
+// 접수 상태·D-day가 시간에 따라 바뀌므로 1시간마다 다시 계산해요.
+// ==========================================================
+export async function getMarathonDetail(slug: string) {
+  "use cache";
+  cacheLife("hours");
+
+  const marathon = getMarathonBySlug(slug);
+  if (!marathon) return null;
+
+  const now = Date.now();
+  return {
+    marathon,
+    today: getKoreanToday(now),
+    status: getRegistrationStatus(marathon, now),
+    additionalStatus: getAdditionalRegistrationStatus(marathon, now),
+    dday: getMarathonDDay(marathon.event.startDate, now),
+    related: getRelatedMarathons(marathon, now),
+    // SEO: 검색 결과 제목 · 설명 (데이터로 자동 생성)
+    seoTitle: buildMarathonTitle(marathon),
+    seoDescription: buildMarathonMetaDescription(marathon, now),
+  };
+}
+
+// ==========================================================
+// 상세 페이지 하단: 다른 대회 (지도 아래 2칸)
+// SEO: 페이지마다 지역·달에 따라 목록이 달라서 내부 링크가 골고루 퍼지고,
+//      "월별 전체보기"가 월별 페이지(허브)로 링크를 모아줘요.
+// ==========================================================
+const RELATED_MAX = 5;
+const RELATED_MIN_SAME_REGION = 3;
+
+/** 같은 대회의 다른 회차 찾기용: 연도·회차·띄어쓰기를 뺀 이름 */
+function editionKey(name: string): string {
+  return name
+    .replace(/20\d{2}/g, "")
+    .replace(/제?\s*\d+\s*회/g, "")
+    .replace(/[\s()[\]·,]/g, "")
+    .replace(/대회/g, "")
+    .toLowerCase();
+}
+
+function getRelatedMarathons(current: Marathon, now: number) {
+  const today = getKoreanToday(now);
+  const upcoming = getUpcomingMarathons(now).filter((m) => m.slug !== current.slug);
+
+  // 1) 왼쪽: 같은 지역에서 곧 열리는 대회 (해외 대회는 해외끼리)
+  const sameRegion = (m: Marathon) =>
+    isDomestic(current)
+      ? isDomestic(m) && m.location.region === current.location.region
+      : !isDomestic(m);
+  const regionLabel = isDomestic(current) ? (current.location.region ?? "같은 지역") : "해외";
+  let regionList = upcoming.filter(sameRegion).slice(0, RELATED_MAX);
+  const regionFilled = regionList.length < RELATED_MIN_SAME_REGION;
+  if (regionFilled) {
+    // 같은 지역 대회가 적으면 날짜가 가까운 다른 대회로 채워요
+    const used = new Set(regionList.map((m) => m.slug));
+    regionList = [...regionList, ...upcoming.filter((m) => !used.has(m.slug))].slice(0, RELATED_MAX);
+  }
+  const regionSlugs = new Set(regionList.map((m) => m.slug));
+
+  // 2) 오른쪽: 같은 달에 열리는 다른 대회
+  //    지난 대회 페이지면 "이번 달"을 보여주고, 그 달에 남은 대회가 없으면 다음 달로 넘어가요.
+  const eventMonth = current.event.startDate.slice(0, 7);
+  const startMonth = current.event.startDate >= today ? eventMonth : today.slice(0, 7);
+  const months = getMonthSummaries()
+    .map((s) => s.month)
+    .filter((m) => m >= startMonth);
+  let monthKey = startMonth;
+  let monthList: Marathon[] = [];
+  for (const key of months) {
+    monthList = upcoming.filter(
+      (m) => m.event.startDate.startsWith(`${key}-`) && !regionSlugs.has(m.slug),
+    );
+    monthKey = key;
+    if (monthList.length > 0) break;
+  }
+
+  // 3) 같은 대회의 다음 회차 (지난 대회 페이지에서 특히 유용해요)
+  const key = editionKey(current.name);
+  const nextEdition = upcoming.find(
+    (m) => m.event.startDate > current.event.startDate && editionKey(m.name) === key,
+  );
+
+  return {
+    region: {
+      title: regionFilled ? "곧 열리는 다른 대회" : `${regionLabel}에서 곧 열리는 대회`,
+      items: regionList.map((m) => toListData(m, now)),
+    },
+    month: {
+      title: `${Number(monthKey.slice(5))}월에 열리는 다른 대회`,
+      monthKey,
+      monthLabel: formatMonthLabel(monthKey),
+      items: monthList.slice(0, RELATED_MAX).map((m) => toListData(m, now)),
+    },
+    nextEdition: nextEdition
+      ? { slug: nextEdition.slug, name: nextEdition.name, startDate: nextEdition.event.startDate }
+      : null,
+  };
+}
+
+export type MarathonDetailData = NonNullable<Awaited<ReturnType<typeof getMarathonDetail>>>;

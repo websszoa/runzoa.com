@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+
+import { MainHero } from "@/components/main/main-hero";
+import { MainOpenRegistration } from "@/components/main/main-open-registration";
+import { MainRegistrationSoon } from "@/components/main/main-registration-soon";
+import { MainThisMonth } from "@/components/main/main-this-month";
+import { MainRegistrationTba } from "@/components/main/main-registration-tba";
+
+// 홈 페이지는 canonical을 "/"로 지정합니다. (루트 layout에는 넣지 않았어요)
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
+export default function Home() {
+  return (
+    <>
+      {/* h1은 MainHero 안에 있어요. 페이지당 h1은 하나만 사용하세요 */}
+      <main className="flex-1">
+        <MainHero />
+        <MainOpenRegistration />
+        <MainRegistrationSoon />
+        <MainRegistrationTba />
+        <MainThisMonth />
+      </main>
+    </>
+  );
+}
