@@ -73,9 +73,8 @@ export const metadata: Metadata = {
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
-    other: process.env.NAVER_SITE_VERIFICATION
-      ? { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION }
-      : undefined,
+    // 네이버 서치어드바이저 소유확인 (공개되는 값이에요 · 지우면 소유확인이 풀릴 수 있어요)
+    other: { "naver-site-verification": "4b06a7ed107ed5cb890382cfaf1ae6b95d04980e" },
   },
 };
 
