@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { DetailGallery } from "@/components/detail/detail-gallery";
-import { DetailGuide } from "@/components/detail/detail-guide";
+import { DetailGuide, getGuideItems } from "@/components/detail/detail-guide";
 import { DetailInfo } from "@/components/detail/detail-info";
 import { DetailLocation } from "@/components/detail/detail-location";
 import { DetailNotice } from "@/components/detail/detail-notice";
@@ -73,6 +73,7 @@ export default async function MarathonDetailPage({ params }: PageProps<"/maratho
   const { marathon } = data;
   const { location } = marathon;
   const reviews = getRaceReviews(marathon.slug);
+  const guideItems = getGuideItems(marathon.details, marathon.info.memo);
 
   return (
     <main className="w-full flex-1">
@@ -126,10 +127,10 @@ export default async function MarathonDetailPage({ params }: PageProps<"/maratho
         <div className="order-6 lg:col-span-3">
           <DetailRelated related={data.related} />
         </div>
-        {/* 참가 안내 (메모가 있는 대회만) → 주의사항 (모든 대회 공통) */}
-        {marathon.info.memo && (
+        {/* 참가 안내 (details 또는 메모가 있는 대회만) → 주의사항 (모든 대회 공통) */}
+        {guideItems.length > 0 && (
           <div className="order-7 lg:col-span-3">
-            <DetailGuide memo={marathon.info.memo} />
+            <DetailGuide items={guideItems} />
           </div>
         )}
         <div className="order-8 lg:col-span-3">

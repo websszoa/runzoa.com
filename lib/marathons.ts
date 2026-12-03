@@ -61,6 +61,7 @@ export type Marathon = {
     latitude?: number | null;
     longitude?: number | null;
   };
+  details?: string[] | null; // 참가 안내 항목 (없으면 info.memo를 보여줘요)
   hosts?: {
     organizer: string | null;
     manager: string | null;
