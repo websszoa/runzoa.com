@@ -275,6 +275,12 @@
     @apply font-sans;
   }
 }
+/* 링크 모음(/link)처럼 단독으로 보여주는 페이지: 헤더·푸터를 숨겨요.
+   다른 페이지로 옮겨도 이전 화면이 display: none으로 남아 있어서(Cache Components), 숨겨진 것은 제외해요. */
+body:has(> [data-standalone]:not([style*="display: none"])) > :is(#site-header, #site-footer) {
+  display: none;
+}
+
 /* ==========================================================
    대회 상세 제목 영역: 아래쪽을 달리는 러너 애니메이션 (runzoa.com과 동일)
    ========================================================== */

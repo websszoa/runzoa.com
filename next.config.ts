@@ -19,7 +19,6 @@ const LEGACY_REDIRECTS = [
   { source: "/new", destination: "/notice" },
   { source: "/news", destination: "/notice" },
   { source: "/newsletter", destination: "/" }, // 구독하기가 홈 맨 아래에 있어요
-  { source: "/link", destination: "/" }, // SNS 프로필에 걸었던 링크 모음
 ];
 
 const nextConfig: NextConfig = {

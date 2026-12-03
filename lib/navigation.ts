@@ -12,16 +12,18 @@ import {
   FileText,
   Flame,
   Info,
+  LocateFixed,
   Mail,
   Megaphone,
   MessageCircle,
   MessageCircleQuestion,
   Settings,
   ShieldCheck,
+  Smartphone,
   UserRound,
 } from "lucide-react";
 
-import { APP_INSTAGRAM_URL, APP_THREADS_URL } from "@/lib/constants";
+import { APP_INSTAGRAM_URL, APP_THREADS_URL, APP_TOSS_URL } from "@/lib/constants";
 
 // 없는 페이지로 링크하면 검색엔진이 404를 수집해요.
 
@@ -101,6 +103,7 @@ export const FOOTER_INFO_GROUPS: FooterGroup[] = [
       { label: "문의사항", href: "/contact/inquiry", icon: MessageCircleQuestion },
       { label: "불편신고", href: "/contact/complaint", icon: CircleAlert },
       { label: "수정요청", href: "/contact/correction", icon: FilePenLine },
+      { label: "좌표변환", href: "/geocoder", icon: LocateFixed },
     ],
   },
   {
@@ -120,6 +123,7 @@ export const FOOTER_INFO_GROUPS: FooterGroup[] = [
     links: [
       { label: "Instagram", href: APP_INSTAGRAM_URL, icon: AtSign },
       { label: "Threads", href: APP_THREADS_URL, icon: MessageCircle },
+      { label: "Toss", href: APP_TOSS_URL, icon: Smartphone },
     ],
   },
 ];

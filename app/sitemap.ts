@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/marathon/closed",
     "/about",
     "/notice",
+    "/geocoder",
     ...CONTACT_ITEMS.map((item) => item.href),
     "/terms",
     "/privacy",

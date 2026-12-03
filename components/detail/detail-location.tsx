@@ -1,63 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Check, Copy, ExternalLink, MapPin } from "lucide-react";
+
+import { NaverMap } from "@/components/marathon/naver-map";
 
 // 대회 상세 — 대회 위치 (runzoa.com과 같은 디자인)
 // 국내: 네이버 지도 (NEXT_PUBLIC_NAVER_MAP_NCP_KEY_ID 필요) + 네이버·카카오 지도 바로가기
 // 해외: Google 지도 + Google 지도 바로가기
-
-type NaverMap = { destroy: () => void };
-
-type NaverMapsApi = {
-  Map: new (element: HTMLElement, options: Record<string, unknown>) => NaverMap;
-  LatLng: new (latitude: number, longitude: number) => object;
-  Marker: new (options: Record<string, unknown>) => {
-    setMap: (map: NaverMap | null) => void;
-  };
-  Position: { TOP_RIGHT: string };
-  ZoomControlStyle: { SMALL: string };
-};
-
-type NaverWindow = {
-  naver?: { maps: NaverMapsApi };
-  navermap_authFailure?: () => void;
-  __runzoaNaverMapsReady?: () => void;
-};
-
-const NAVER_MAP_SCRIPT_ID = "naver-maps-sdk";
-let naverMapsPromise: Promise<void> | null = null;
-
-function loadNaverMaps(naverMapKey: string) {
-  const browserWindow = window as unknown as NaverWindow;
-  if (browserWindow.naver?.maps) return Promise.resolve();
-  if (naverMapsPromise) return naverMapsPromise;
-
-  naverMapsPromise = new Promise<void>((resolve, reject) => {
-    browserWindow.__runzoaNaverMapsReady = resolve;
-
-    const existing = document.getElementById(NAVER_MAP_SCRIPT_ID) as HTMLScriptElement | null;
-    if (existing) {
-      existing.addEventListener("load", () => resolve(), { once: true });
-      existing.addEventListener("error", () => reject(new Error("NAVER Maps SDK load failed")), {
-        once: true,
-      });
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.id = NAVER_MAP_SCRIPT_ID;
-    script.async = true;
-    script.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(naverMapKey)}&callback=__runzoaNaverMapsReady`;
-    script.addEventListener("error", () => reject(new Error("NAVER Maps SDK load failed")), {
-      once: true,
-    });
-    document.head.appendChild(script);
-  });
-
-  return naverMapsPromise;
-}
 
 export function DetailLocation({
   name,
@@ -80,7 +31,6 @@ export function DetailLocation({
   longitude: number | null;
   naverMapKey: string;
 }) {
-  const mapHostRef = useRef<HTMLDivElement>(null);
   const [mapError, setMapError] = useState(false);
   const [addressCopied, setAddressCopied] = useState(false);
 
@@ -110,70 +60,6 @@ export function DetailLocation({
       // 클립보드를 쓸 수 없는 환경에서는 그대로 둬요.
     }
   };
-
-  useEffect(() => {
-    if (!isDomestic || !naverMapKey || !hasCoordinates || !mapHostRef.current) return;
-
-    const browserWindow = window as unknown as NaverWindow;
-    const hostElement = mapHostRef.current;
-    let map: NaverMap | null = null;
-    let marker: { setMap: (map: NaverMap | null) => void } | null = null;
-    let initializeTimer: number | null = null;
-    let active = true;
-
-    browserWindow.navermap_authFailure = () => setMapError(true);
-
-    loadNaverMaps(naverMapKey)
-      .then(() => {
-        if (!active || !browserWindow.naver || !hostElement.isConnected) return;
-
-        initializeTimer = window.setTimeout(() => {
-          if (!active || !browserWindow.naver || !hostElement.isConnected) return;
-
-          const mapElement = document.createElement("div");
-          mapElement.style.width = "100%";
-          mapElement.style.height = "100%";
-          hostElement.appendChild(mapElement);
-
-          const { maps } = browserWindow.naver;
-          const position = new maps.LatLng(latitude, longitude);
-          map = new maps.Map(mapElement, {
-            center: position,
-            zoom: 15,
-            minZoom: 7,
-            zoomControl: true,
-            zoomControlOptions: {
-              position: maps.Position.TOP_RIGHT,
-              style: maps.ZoomControlStyle.SMALL,
-            },
-            scaleControl: false,
-            mapDataControl: false,
-          });
-          marker = new maps.Marker({
-            map,
-            position,
-            title: venue || name,
-            icon: {
-              content:
-                '<div aria-hidden="true" style="width:34px;height:34px;border:3px solid white;border-radius:50% 50% 50% 0;background:#e50914;box-shadow:0 4px 14px rgba(0,0,0,.24);transform:rotate(-45deg);display:grid;place-items:center"><span style="width:9px;height:9px;border-radius:50%;background:white"></span></div>',
-              anchor: { x: 17, y: 34 },
-            },
-          });
-        }, 0);
-      })
-      .catch(() => {
-        if (active) setMapError(true);
-      });
-
-    return () => {
-      active = false;
-      if (initializeTimer !== null) window.clearTimeout(initializeTimer);
-      marker?.setMap(null);
-      map?.destroy();
-      hostElement.replaceChildren();
-      delete browserWindow.navermap_authFailure;
-    };
-  }, [hasCoordinates, isDomestic, latitude, longitude, name, naverMapKey, venue]);
 
   const linkClass =
     "inline-flex h-9 items-center justify-center gap-1.5 rounded-full border px-3 nanum-regular text-xs text-muted-foreground transition-colors";
@@ -243,7 +129,14 @@ export function DetailLocation({
             allowFullScreen
           />
         ) : hasCoordinates && naverMapKey && !mapError ? (
-          <div ref={mapHostRef} className="absolute inset-0" aria-label={`${name} 위치 지도`} />
+          <NaverMap
+            naverMapKey={naverMapKey}
+            latitude={latitude}
+            longitude={longitude}
+            title={venue || name}
+            label={`${name} 위치 지도`}
+            onError={() => setMapError(true)}
+          />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-muted-foreground">
             <span className="flex size-12 items-center justify-center rounded-full bg-background">

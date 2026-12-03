@@ -76,6 +76,8 @@ npx supabase logout         # 로그아웃
 | 이용약관 · 개인정보처리방침 · 운영정책 | `/terms` · `/privacy` · `/policy`         | `app/terms` 등 (내용: `lib/document.ts`)        | O               |
 | 문의하기 (등록문의) | `/contact` | `app/contact/page.tsx` (문구: `lib/contact.ts`) | O |
 | 문의사항 · 불편신고 · 수정요청 | `/contact/inquiry` · `/contact/complaint` · `/contact/correction` | `app/contact/inquiry` 등 | O |
+| 주소 좌표 변환 | `/geocoder` | `app/geocoder/page.tsx` (네이버 지오코딩: `app/geocoder/actions.ts`) | O |
+| 링크 모음 (SNS 프로필용) | `/link` | `app/link/page.tsx` (헤더·푸터 없음) | **X (noindex)** |
 | 검색                                   | `/marathon/search?q=`                     | `app/marathon/search/page.tsx`                  | **X (noindex)** |
 | 마이페이지 (회원 전용) | `/mypage` · `/mypage/contacts` · `/mypage/newsletter` · `/mypage/withdrawal` | `app/mypage` | **X (noindex)** |
 | 관리자 페이지 (관리자 전용) | `/admin` · `/admin/contacts` · `/admin/members` · `/admin/newsletter` · `/admin/marathons` | `app/admin` | **X (noindex)** |

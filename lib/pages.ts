@@ -5,6 +5,7 @@ import {
   buildMarathonMetaDescription,
   buildMarathonTitle,
   hasBatchim,
+  getActiveRegistration,
   getAdditionalRegistrationStatus,
   getClosingLabel,
   getMarathonBySlug,
@@ -117,6 +118,78 @@ export function copula(name: string): string {
 /** "서울 18개, 경기 10개, 충남 6개" */
 export function formatTopRegions(data: MarathonListPageData): string {
   return data.topRegions.map(([name, count]) => `${name} ${count}개`).join(", ");
+}
+
+// ==========================================================
+// 링크 모음 (/link) — SNS 프로필에 거는 페이지
+// 국내 대회만 보여주고, 누르면 공식 접수 페이지로 바로 가요.
+// ==========================================================
+const LINK_OPEN_MAX = 20;
+
+export type LinkRace = {
+  slug: string;
+  name: string;
+  href: string;
+  badge: string;
+  isToday: boolean; // 오늘 접수 시작
+};
+
+export async function getLinkPage() {
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
+  const today = getKoreanToday(now);
+  // 추가 접수 중인 대회는 추가 접수 일정으로 날짜를 계산해요.
+  const withSchedule = (m: Marathon) => ({ m, schedule: getActiveRegistration(m, now) });
+  const base = (m: Marathon) => ({
+    slug: m.slug,
+    name: m.name,
+    // 공식 접수 페이지 → 대회 홈페이지 → 런조아 상세 페이지 순으로 연결해요.
+    href: m.registration.site || m.event.site || `/marathon/${m.slug}`,
+  });
+
+  const open = getOpenRegistrations(now)
+    .filter(isDomestic)
+    .map(withSchedule)
+    .sort((a, b) =>
+      (a.schedule.endDate ?? "9999-12-31").localeCompare(b.schedule.endDate ?? "9999-12-31"),
+    );
+
+  // 오늘 접수가 시작된 대회는 그날 자정까지 "접수 예정"에 남겨 둬요.
+  const upcoming = [
+    ...open.filter(({ schedule }) => schedule.startDate === today),
+    ...getUpcomingRegistrations(now).filter(isDomestic).map(withSchedule),
+  ]
+    .filter(({ schedule }) => schedule.startDate)
+    .sort((a, b) =>
+      `${a.schedule.startDate}${a.schedule.startTime ?? ""}`.localeCompare(
+        `${b.schedule.startDate}${b.schedule.startTime ?? ""}`,
+      ),
+    );
+
+  return {
+    year: getMainYear(getUpcomingMarathons(now)),
+    upcoming: upcoming.map(({ m, schedule }): LinkRace => {
+      const isToday = schedule.startDate === today;
+      const time = schedule.startTime ? ` ${schedule.startTime}` : "";
+      return {
+        ...base(m),
+        badge: isToday
+          ? `오늘${time} 접수 시작`
+          : `${formatShortDate(schedule.startDate ?? "")}${time} 접수`,
+        isToday,
+      };
+    }),
+    open: open.slice(0, LINK_OPEN_MAX).map(
+      ({ m, schedule }): LinkRace => ({
+        ...base(m),
+        badge: getClosingLabel({ ...m, registration: { ...m.registration, ...schedule } }, now),
+        isToday: false,
+      }),
+    ),
+    openTotal: open.length,
+  };
 }
 
 // ==========================================================

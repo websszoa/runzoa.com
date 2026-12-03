@@ -225,6 +225,20 @@ export function getAdditionalRegistrations(m: Marathon): AdditionalRegistration[
   );
 }
 
+/** 지금 기준이 되는 접수 일정: 추가 접수가 진행 중이거나 예정이면 그 일정, 아니면 일반 접수 */
+export function getActiveRegistration(
+  m: Marathon,
+  now: number,
+): Pick<AdditionalRegistration, "startDate" | "endDate" | "startTime" | "endTime"> {
+  const status = getAdditionalRegistrationStatus(m, now);
+  if (status !== "접수중" && status !== "접수예정") return m.registration;
+  return (
+    getAdditionalRegistrations(m)
+      .filter((e) => (e.startDate || e.endDate) && getScheduleStatus(e, now) === status)
+      .sort((a, b) => (a.startDate ?? "").localeCompare(b.startDate ?? ""))[0] ?? m.registration
+  );
+}
+
 function getExplicitStatus(m: Marathon): RegistrationStatus | null {
   const value = m.registration.status?.replace(/\s/g, "");
   if (!value) return null;
