@@ -3,6 +3,11 @@
 
 export const CONTACT_LABELS = ["등록문의", "문의사항", "불편신고", "수정요청"] as const;
 export type ContactLabel = (typeof CONTACT_LABELS)[number];
+
+// 처리 상태도 DB(contacts.status)에 저장되는 값이에요.
+export const CONTACT_STATUSES = ["대기중", "처리중", "처리완료"] as const;
+export type ContactStatus = (typeof CONTACT_STATUSES)[number];
+
 export type ContactType = "registration" | "inquiry" | "complaint" | "correction";
 
 export type ContactItem = {

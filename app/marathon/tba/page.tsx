@@ -7,7 +7,7 @@ import {
   copula,
   formatTopRegions,
   getMarathonListPage,
-} from "@/lib/marathon-pages";
+} from "@/lib/pages";
 
 // 접수미정: 대회 날짜는 나왔지만 아직 접수 날짜가 안 나온 대회 (개최일이 가까운 순)
 // 접수 날짜가 데이터에 들어가면 자동으로 "곧 접수 시작"이나 "접수중"으로 옮겨가요.

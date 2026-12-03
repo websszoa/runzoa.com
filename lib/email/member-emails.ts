@@ -2,6 +2,7 @@ import "server-only";
 
 import type { User } from "@supabase/supabase-js";
 
+import { getProviderLabel } from "@/lib/auth/profile";
 import { APP_EMAIL, APP_SITE_URL } from "@/lib/constants";
 import { emailButton, emailLayout, infoTable } from "@/lib/email/email-layout";
 import { formatKoreanDateTime } from "@/lib/email/format-date";
@@ -74,12 +75,4 @@ function getUserName(user: User): string {
   const { full_name, name, user_name } = user.user_metadata;
   const value = full_name ?? name ?? user_name;
   return (typeof value === "string" && value.replace(/\s+/g, " ").trim()) || "이름 없음";
-}
-
-function getProviderLabel(provider: unknown): string {
-  if (provider === "google") return "구글";
-  if (provider === "kakao") return "카카오";
-  // 네이버는 Supabase에 "custom:naver"로 저장돼요.
-  if (provider === "custom:naver" || provider === "naver") return "네이버";
-  return "소셜 로그인";
 }

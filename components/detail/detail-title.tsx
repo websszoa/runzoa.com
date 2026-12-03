@@ -3,7 +3,7 @@ import { CalendarDays, MapPin, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
 import { formatMarathonDate } from "@/lib/marathons";
-import type { MarathonDetailData } from "@/lib/marathon-pages";
+import type { MarathonDetailData } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
 // 대회 상세 — 제목 영역 (runzoa.com과 같은 디자인)

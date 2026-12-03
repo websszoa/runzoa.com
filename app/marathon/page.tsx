@@ -6,7 +6,7 @@ import {
   type MarathonListPageData,
   formatTopRegions,
   getMarathonListPage,
-} from "@/lib/marathon-pages";
+} from "@/lib/pages";
 
 // 대회일정: 아직 열리지 않은 대회 전체 (월별로 묶음)
 // 서버 HTML에 대회 전체가 들어가서 검색엔진이 모든 링크를 읽을 수 있어요.

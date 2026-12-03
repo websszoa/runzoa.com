@@ -7,7 +7,7 @@ import {
   copula,
   formatTopRegions,
   getMarathonListPage,
-} from "@/lib/marathon-pages";
+} from "@/lib/pages";
 
 // 접수중: 지금 접수하고 있는 대회 (마감이 가까운 순)
 

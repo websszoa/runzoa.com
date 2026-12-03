@@ -95,7 +95,13 @@ async function startLogin(provider: Provider) {
   if (error) throw error;
 }
 
-export function LoginDialog() {
+export function LoginDialog({
+  size = "xs",
+  className,
+}: {
+  size?: "xs" | "lg";
+  className?: string;
+}) {
   const [pending, setPending] = useState<Provider | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
 
@@ -126,8 +132,11 @@ export function LoginDialog() {
         render={
           <Button
             type="button"
-            size="xs"
-            className="rounded-full bg-brand px-2.5 nanum-regular text-brand-foreground hover:bg-brand/90"
+            size={size}
+            className={cn(
+              "rounded-full bg-brand px-2.5 nanum-regular text-brand-foreground hover:bg-brand/90",
+              className,
+            )}
           />
         }
       >

@@ -7,13 +7,13 @@ import {
   HandHeart,
 } from "lucide-react";
 
+import { NewsletterDialog } from "@/components/newsletter/newsletter-dialog";
 import {
   formatCurrency,
   formatMarathonDate,
   getAdditionalRegistrations,
 } from "@/lib/marathons";
-import type { MarathonDetailData } from "@/lib/marathon-pages";
-import { APP_INSTAGRAM_URL } from "@/lib/constants";
+import type { MarathonDetailData } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
 // 대회 상세 — 대회 기간 · 접수 정보 · 런조아 소식 (runzoa.com과 같은 디자인)
@@ -230,7 +230,7 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
         </div>
       </section>
 
-      {/* 런조아 소식 (runzoa.com의 뉴스레터 구독 카드 자리 — 뉴스레터가 생기기 전까지 인스타그램으로 연결) */}
+      {/* 런조아 소식 (뉴스레터 구독) */}
       <section aria-labelledby="detail-news-title" className={cn(CARD, "min-h-80")}>
         <div className={CARD_HEAD}>
           <BellRing className="size-5 shrink-0 text-brand" aria-hidden="true" />
@@ -273,15 +273,13 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
               </span>
             </div>
 
-            <a
-              href={APP_INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <NewsletterDialog
+              source="대회 상세페이지"
               className="relative mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand px-6 nanum-bold text-sm text-brand-foreground transition-colors hover:bg-brand/90"
             >
               <HandHeart className="size-4" aria-hidden="true" />
-              인스타그램 팔로우
-            </a>
+              구독하기
+            </NewsletterDialog>
           </div>
         </div>
       </section>

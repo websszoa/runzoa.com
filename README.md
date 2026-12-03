@@ -27,16 +27,12 @@ npx shadcn@latest add input
 npx shadcn@latest add badge
 npx shadcn@latest add dialog
 npx shadcn@latest add checkbox
-npx shadcn@latest add sidebar
-npx shadcn@latest add input-otp
-npx shadcn@latest add table
 npx shadcn@latest add avatar
-npx shadcn@latest add dropdown-menu
 npx shadcn@latest add select
-npx shadcn@latest add card
-npx shadcn@latest add popover
-npx shadcn@latest add tabs
 npx shadcn@latest add field
+npx shadcn@latest add label
+npx shadcn@latest add tooltip
+npx shadcn@latest add skeleton
 ```
 
 ## Vercel · Supabase CLI
@@ -63,7 +59,7 @@ npx supabase logout         # 로그아웃
 
 ## 주소(URL) 구조
 
-> 기존 runzoa.com의 주소(`/marathon-list`, `/marathon-calendar`, `?status=` 등)는 사용하지 않고 새로 시작합니다. (리디렉션 없음)
+> 기존 runzoa.com의 주소(`/marathon-list`, `/marathon-calendar`, `/support` 등)로 들어오면 새 주소로 보내요(308). 목록은 `next.config.ts`의 `LEGACY_REDIRECTS`와 `proxy.ts`(`/marathon-calendar`)에 있어요.
 
 | 페이지                                 | 주소                                      | 파일 위치                                       | 색인            |
 | -------------------------------------- | ----------------------------------------- | ----------------------------------------------- | --------------- |
@@ -81,6 +77,9 @@ npx supabase logout         # 로그아웃
 | 문의하기 (등록문의) | `/contact` | `app/contact/page.tsx` (문구: `lib/contact.ts`) | O |
 | 문의사항 · 불편신고 · 수정요청 | `/contact/inquiry` · `/contact/complaint` · `/contact/correction` | `app/contact/inquiry` 등 | O |
 | 검색                                   | `/marathon/search?q=`                     | `app/marathon/search/page.tsx`                  | **X (noindex)** |
+| 마이페이지 (회원 전용) | `/mypage` · `/mypage/contacts` · `/mypage/newsletter` · `/mypage/withdrawal` | `app/mypage` | **X (noindex)** |
+| 관리자 페이지 (관리자 전용) | `/admin` · `/admin/contacts` · `/admin/members` · `/admin/newsletter` · `/admin/marathons` | `app/admin` | **X (noindex)** |
+| 뉴스레터 구독 취소 | `/unsubscribe?id=` | `app/unsubscribe/page.tsx` | **X (noindex)** |
 
 ### 규칙
 
@@ -142,6 +141,43 @@ npx supabase logout         # 로그아웃
   - 네이버 개발자센터 → Callback URL: `https://주소/auth/callback/naver`
 - **필요한 환경 변수:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`
 
+## 마이페이지 (`/mypage`)
+
+로그인하면 오른쪽 메뉴의 개인정보처리방침 아래에 나와요. 왼쪽 목록(내 정보 · 문의 내역 · 뉴스레터 · 회원 탈퇴)을 누르면 오른쪽 내용이 바뀌어요. 페이지 틀은 정적이고, 회원 정보는 브라우저에서 `/mypage/data`로 한 번만 불러와요.
+
+| 역할 | 파일 |
+| --- | --- |
+| 왼쪽 목록 메뉴 | `components/mypage/mypage-shell.tsx`의 `MENU` |
+| 공통 틀 · 로그인 확인 (관리자 페이지와 같이 써요) | `components/member/` |
+| 오른쪽 내용 | `components/mypage/mypage-*.tsx` |
+| 본인 데이터 조회 | `app/mypage/data/route.ts` |
+| 회원 탈퇴 · 구독 취소 | `app/mypage/actions.ts` |
+
+- **회원 탈퇴**는 데이터를 지우지 않고 `profiles.is_deleted`를 `true`로 바꿔요. 같은 계정으로는 다시 로그인할 수 없어요.
+
+## 관리자 페이지 (`/admin`)
+
+마이페이지와 같은 구성이에요. `profiles.role`이 `admin`인 회원에게만 오른쪽 메뉴의 마이페이지 밑에 나와요.
+
+| 메뉴 | 할 수 있는 일 |
+| --- | --- |
+| 대시보드 | 문의·회원·구독자·대회 숫자, 답변이 필요한 문의, 최근 가입·구독 |
+| 문의 관리 | 검색, 답변(문의한 분에게 메일 발송), 처리 상태 변경, 삭제 |
+| 회원 관리 | 검색, 가입 정보 확인 |
+| 뉴스레터 | 검색, 구독 취소(처리 결과 메일 발송), 삭제 |
+| 대회 목록 | 검색, 접수 상태 확인 (대회 정보는 `data/marathons_연도.json`에서 고쳐요) |
+
+| 역할 | 파일 |
+| --- | --- |
+| 왼쪽 목록 메뉴 | `components/admin/admin-shell.tsx`의 `MENU` |
+| 오른쪽 내용 | `components/admin/admin-*.tsx` (검색·필터·페이지 이동은 `admin-list.tsx`) |
+| 조회 | `app/admin/data` → `lib/admin-data.ts` |
+| 답변 · 취소 · 삭제 | `app/admin/actions.ts` |
+| 관리자 확인 | `lib/auth/admin.ts`의 `checkAdmin()` |
+
+- 관리자 데이터를 읽거나 바꾸는 서버 코드는 **맨 먼저 `checkAdmin()`을 불러야 해요.** 메뉴를 숨기는 것만으로는 보호되지 않아요.
+- 구독을 취소한 사람을 관리자가 다시 `구독중`으로 바꾸는 기능은 없어요. 본인이 다시 동의해야 해요.
+
 ## 문의하기 (`/contact`)
 
 입력값 검사 → Supabase `contacts` 테이블에 저장(`submit_contact` 함수) → 메일 2통 발송(관리자 알림, 작성자 접수 확인) 순서로 처리해요. 로그인하지 않아도 보낼 수 있어요.
@@ -151,24 +187,41 @@ npx supabase logout         # 로그아웃
 | 유형별 문구 | `lib/contact.ts` (`label`은 DB에 저장되는 값이라 바꾸지 않아요) |
 | 화면 · 입력 폼 | `components/contact/` |
 | 접수 처리 | `app/contact/actions.ts` |
-| 입력값 검사 | `lib/contact-schema.ts` |
+| 입력값 검사 | `lib/validation.ts` |
 | 메일 내용 | `lib/email/contact-emails.ts` |
 
 - **받는 메일 주소**는 `lib/constants.ts`의 `APP_EMAIL`이에요. 관리자 알림 메일에 답장하면 작성자에게 바로 가요.
 - **필요한 환경 변수:** `RESEND_API_KEY` (선택: `RESEND_FROM_EMAIL`, 기본값 `noreply@runzoa.com`). 없으면 문의는 저장되지만 메일이 가지 않아요.
 
-## 뉴스레터 구독 (메인 맨 아래)
+## 뉴스레터 구독 (메인 맨 아래 · 대회 상세)
 
-입력값 검사 → Supabase `newsletters` 테이블에 저장(`subscribe_newsletter` 함수) → 메일 2통 발송(관리자 알림은 `APP_EMAIL`로, 환영 메일은 구독자에게) 순서로 처리해요.
+입력값 검사 → Supabase `newsletters` 테이블에 저장(`subscribe_newsletter` 함수) → 메일 2통 발송(관리자 알림은 `APP_EMAIL`로, 수신동의 처리 결과는 구독자에게) 순서로 처리해요.
 
 | 역할 | 파일 |
 | --- | --- |
 | 메인 섹션 | `components/main/main-newsletter.tsx` |
+| 대회 상세 카드 | `components/detail/detail-registration.tsx` (런조아 소식) |
 | 구독 창 · 접수 처리 | `components/newsletter/` |
 | 선택지 · 입력값 검사 | `lib/newsletter.ts` (선택지는 DB에 저장되는 값이라 바꾸지 않아요) |
 | 메일 내용 | `lib/email/newsletter-emails.ts` |
 
-- **구독 취소**는 환영 메일의 "구독 취소 요청"을 누르면 `APP_EMAIL`로 메일이 와요. Supabase의 `newsletters` 테이블에서 `status`를 `구독취소`로 바꾸고 `unsubscribed_at`에 날짜를 넣어요. (둘 중 하나만 바꾸면 저장이 안 돼요)
+- **동의:** 개인정보 수집·이용 동의와 광고성 정보 수신동의(이메일)를 따로 받아요. 법에서 정한 방식이라 하나로 합치거나 미리 체크해 두면 안 돼요.
+- **구독자에게 가는 메일:** 수신동의 처리 결과 안내라서 홍보 문구나 사이트로 가는 버튼을 넣지 않아요.
+- **구독 취소 (회원):** 마이페이지 → 뉴스레터 → 구독 취소. 행을 지우지 않고 `newsletters`의 `status`를 `구독취소`로, `unsubscribed_at`을 취소 시각으로 바꿔요. 다시 구독하면 같은 행이 `구독중`으로 돌아와요.
+- **구독 취소 (메일 링크):** `/unsubscribe?id=구독자 고유번호`에서 버튼을 누르면 로그인 없이 취소돼요. 링크만 열어서는 취소되지 않아요.
+- **구독 취소 (메일 앱 버튼):** 지메일 등의 "구독 취소" 버튼은 `/unsubscribe/one-click`을 불러요. 결과 화면이 없어서 처리 결과를 메일로 보내요.
+- **자동 삭제:** 구독을 취소한 지 1년이 지난 정보는 매일 새벽 3시에 DB에서 지워요. Supabase SQL Editor에서 `sql/supabase-newsletter-cleanup.sql`을 **한 번 실행해야** 작동해요. 기간을 바꾸면 개인정보처리방침과 구독 창의 문구도 같이 바꿔요.
+
+### 뉴스레터를 보낼 때 지킬 것
+
+기준: KISA 「불법스팸 방지를 위한 정보통신망법 안내서」 (2026년 11월, KISA-GD-2026-0019). 개정될 수 있으니 [불법스팸대응센터](https://spam.kisa.or.kr) 자료실에서 최신판을 확인해요.
+
+- `newsletters`의 `status`가 `구독중`인 사람에게만 보내요.
+- 제목은 `(광고)`로 시작해요. `(광 고)`, `(AD)`처럼 바꿔 쓰면 안 돼요.
+- 본문에 보내는 곳의 이름·이메일·전화번호·**주소**를 글자로 넣어요. (이미지 안에 넣으면 안 돼요) ⚠️ 주소는 아직 정하지 않았어요. 첫 발송 전에 꼭 정해요.
+- 구독 취소 링크를 한글과 영문으로 넣어요. → `lib/email/unsubscribe.ts`의 `unsubscribeLink`(본문)와 `unsubscribeHeaders`(메일 앱 버튼)
+- 구독·구독 취소의 처리 결과를 14일 안에 알려요. 보낸 곳, 내용, 날짜, 결과를 쓰고 광고는 넣지 않아요.
+- 동의받은 날부터 2년마다 "수신에 동의한 상태"라는 것을 안내해요. (보낸 곳, 동의한 날짜, 유지·철회 방법)
 
 ## 지난 대회 후기 (`data/reviews.json`)
 

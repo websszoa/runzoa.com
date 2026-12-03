@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays, MapPin, Sparkles } from "lucide-react";
 
 import { MarathonListItem } from "@/components/marathon/marathon-list-item";
 import type { MarathonListData } from "@/lib/marathons";
-import type { MarathonDetailData } from "@/lib/marathon-pages";
+import type { MarathonDetailData } from "@/lib/pages";
 import { formatMarathonDate } from "@/lib/marathons";
 
 // 대회 상세 — 지도 아래 "다른 대회" 2칸

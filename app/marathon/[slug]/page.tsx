@@ -12,13 +12,13 @@ import { DetailRegistration } from "@/components/detail/detail-registration";
 import { DetailTitle } from "@/components/detail/detail-title";
 import { APP_NAME, APP_SITE_URL, getMarathonCoverUrl } from "@/lib/constants";
 import { formatMonthLabel, getRunningMarathons } from "@/lib/marathons";
-import { type MarathonDetailData, getMarathonDetail } from "@/lib/marathon-pages";
+import { type MarathonDetailData, getMarathonDetail } from "@/lib/pages";
 import { getRaceReviews } from "@/lib/reviews";
 
 // 대회 상세 페이지 (runzoa.com과 같은 디자인: 대회 위치 → 지난 대회 후기 → 다른 대회 → 참가 안내 → 주의사항)
 // - 모든 대회(지난 대회 포함)를 빌드 때 미리 만들어요.
 // - 없는 slug는 proxy.ts에서 진짜 404를 돌려줘요.
-// - 접수 상태·D-day는 1시간마다 다시 계산해요. (lib/marathon-pages.ts)
+// - 접수 상태·D-day는 1시간마다 다시 계산해요. (lib/pages.ts)
 
 // 즉시 이동(Partial Prefetching) 검사에서 제외해요.
 // 제목부터 지도까지 대회마다 내용이 달라서 공통 뼈대로 남길 부분이 거의 없어요.

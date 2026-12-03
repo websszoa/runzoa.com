@@ -7,7 +7,7 @@ import {
   copula,
   formatTopRegions,
   getMarathonListPage,
-} from "@/lib/marathon-pages";
+} from "@/lib/pages";
 
 // 곧 접수 시작: 접수 날짜가 나왔지만 아직 시작 전인 대회 (접수 시작이 가까운 순)
 

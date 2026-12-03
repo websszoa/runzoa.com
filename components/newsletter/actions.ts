@@ -33,8 +33,8 @@ export async function subscribeNewsletter(
     subscriber_acquisition_source: data.channel,
     subscriber_content_preference: data.preference || null,
     subscriber_subscription_source: from.data,
-    privacy_agreed: true,
-    ads_agreed: true,
+    privacy_agreed: data.privacyConsent,
+    ads_agreed: data.adsConsent,
   });
 
   if (error?.message.includes("already_subscribed")) {
@@ -49,6 +49,6 @@ export async function subscribeNewsletter(
   }
 
   // 메일은 응답을 보낸 뒤에 발송해요.
-  after(() => sendNewsletterEmails(data, from.data));
+  after(() => sendNewsletterEmails(data, from.data, newsletterId));
   return { success: true };
 }

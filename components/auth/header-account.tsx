@@ -5,6 +5,7 @@ import { useAuth } from "@/components/auth/auth-provider";
 import { LoginDialog } from "@/components/auth/login-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { logout } from "@/lib/auth/logout";
 import { APP_NAME } from "@/lib/constants";
 
 // 헤더에서 로그인 상태에 따라 바뀌는 부분 (나머지 헤더는 서버 컴포넌트 그대로)
@@ -24,7 +25,7 @@ export function HeaderMenuIcon() {
           referrerPolicy="no-referrer"
         />
       )}
-      <AvatarFallback className="bg-brand/10 paperlogy-semibold text-brand">
+      <AvatarFallback className="bg-brand paperlogy-semibold text-brand-foreground">
         {profile.fullName.charAt(0)}
       </AvatarFallback>
     </Avatar>
@@ -33,7 +34,7 @@ export function HeaderMenuIcon() {
 
 /** 사이드 메뉴 제목 옆: 로그인 / 로그아웃 버튼 */
 export function HeaderAuthButton() {
-  const { profile, logout } = useAuth();
+  const { profile } = useAuth();
   if (!profile) return <LoginDialog />;
 
   return (
@@ -78,4 +79,16 @@ export function HeaderProfile() {
       </p>
     </div>
   );
+}
+
+/** 로그인한 회원(또는 관리자)에게만 보여주는 메뉴 */
+export function MemberOnly({
+  only,
+  children,
+}: {
+  only: "member" | "admin";
+  children: React.ReactNode;
+}) {
+  const { profile } = useAuth();
+  return (only === "admin" ? profile?.isAdmin : profile) ? children : null;
 }

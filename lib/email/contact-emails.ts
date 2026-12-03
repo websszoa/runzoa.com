@@ -2,7 +2,7 @@ import "server-only";
 
 import { APP_EMAIL, APP_SITE_URL } from "@/lib/constants";
 import type { ContactLabel } from "@/lib/contact";
-import type { ContactFormValues } from "@/lib/contact-schema";
+import type { ContactFormValues } from "@/lib/validation";
 import { emailButton, emailLayout, infoTable, messageBox } from "@/lib/email/email-layout";
 import { formatKoreanDateTime } from "@/lib/email/format-date";
 import { sendEmail } from "@/lib/email/send-email";
@@ -60,5 +60,34 @@ export async function sendContactEmails(label: ContactLabel, data: ContactFormVa
     if (result.status === "rejected") {
       console.error(`문의 메일 발송 실패 (${index === 0 ? "관리자" : "작성자"}):`, result.reason);
     }
+  });
+}
+
+/** 관리자 답변 메일. 실패하면 관리자 화면에 알려주도록 에러를 그대로 던져요. */
+export async function sendContactReplyEmail(contact: {
+  name: string;
+  email: string;
+  type: string;
+  title: string;
+  reply: string;
+}) {
+  await sendEmail({
+    to: contact.email,
+    replyTo: APP_EMAIL,
+    subject: `[런조아] 문의 답변 - ${contact.title}`,
+    html: emailLayout({
+      eyebrow: "RUNZOA SUPPORT",
+      title: `${contact.name}님, 문의하신 내용에 답변드립니다!`,
+      description: "런조아에 남겨주신 문의를 확인하고 답변을 보내드립니다.",
+      content:
+        infoTable([
+          ["유형", contact.type],
+          ["문의 제목", contact.title],
+          ["답변 일시", formatKoreanDateTime()],
+        ]) +
+        messageBox(contact.reply) +
+        emailButton("런조아 홈으로", APP_SITE_URL),
+      footer: "런조아 관리자가 문의에 답변하여 발송된 메일입니다.",
+    }),
   });
 }

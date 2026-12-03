@@ -12,10 +12,18 @@ const VALID_SLUGS = new Set(getRunningMarathons().map((m) => m.slug));
 const STATIC_PAGES = new Set(["open", "upcoming", "tba", "closed", "month", "search"]);
 
 export const config = {
-  matcher: ["/marathon/:path+"],
+  matcher: ["/marathon/:path+", "/marathon-calendar"],
 };
 
 export function proxy(request: NextRequest) {
+  // 예전 달력 주소: /marathon-calendar?month=2026-12 → 월별 페이지 (대회가 없는 달이면 전체 일정)
+  // 나머지 예전 주소는 next.config.ts에 있어요.
+  if (request.nextUrl.pathname === "/marathon-calendar") {
+    const month = request.nextUrl.searchParams.get("month") ?? "";
+    const path = VALID_MONTHS.has(month) ? `/marathon/month/${month}` : "/marathon";
+    return NextResponse.redirect(new URL(path, request.url), 308);
+  }
+
   // "/marathon/month/2026-12" → ["month", "2026-12"]
   const [first = "", second, ...rest] = request.nextUrl.pathname
     .split("/")

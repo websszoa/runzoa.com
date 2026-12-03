@@ -7,7 +7,7 @@ import {
   copula,
   formatTopRegions,
   getMarathonListPage,
-} from "@/lib/marathon-pages";
+} from "@/lib/pages";
 
 // 접수마감: 접수는 끝났지만 아직 열리지 않은 대회 (개최일이 가까운 순)
 // 대회가 열리면 자동으로 빠지고, 지난 대회는 월별 페이지에서 볼 수 있어요.

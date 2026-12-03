@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { APP_ENG_NAME, APP_NAME } from "@/lib/constants";
+import { APP_ENG_NAME, APP_NAME, APP_SLOGAN } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { SERVICE_MENU, SHEET_NAVIGATION } from "@/lib/navigation";
 import { AuthProvider } from "@/components/auth/auth-provider";
@@ -11,6 +11,7 @@ import {
   HeaderAuthButton,
   HeaderMenuIcon,
   HeaderProfile,
+  MemberOnly,
 } from "@/components/auth/header-account";
 import {
   Sheet,
@@ -97,7 +98,7 @@ export function PageHeader() {
                       {group.map((item) => {
                         const Icon = item.icon;
 
-                        return (
+                        const link = (
                           <SheetClose
                             key={item.href}
                             nativeButton={false}
@@ -123,6 +124,14 @@ export function PageHeader() {
                             />
                           </SheetClose>
                         );
+
+                        return item.only ? (
+                          <MemberOnly key={item.href} only={item.only}>
+                            {link}
+                          </MemberOnly>
+                        ) : (
+                          link
+                        );
                       })}
                     </div>
                   ))}
@@ -134,7 +143,7 @@ export function PageHeader() {
                   {APP_NAME} v3.00
                 </p>
                 <p className="nanum-light text-xs text-muted-foreground">
-                  made with love and care.
+                  {APP_SLOGAN}
                 </p>
               </div>
             </SheetContent>

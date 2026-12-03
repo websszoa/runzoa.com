@@ -16,12 +16,13 @@ import {
   Megaphone,
   MessageCircle,
   MessageCircleQuestion,
+  Settings,
   ShieldCheck,
+  UserRound,
 } from "lucide-react";
 
 import { APP_INSTAGRAM_URL, APP_THREADS_URL } from "@/lib/constants";
 
-// ⚠️ 임시 메뉴입니다. 실제 페이지(route)가 만들어지면 href를 맞춰주세요.
 // 없는 페이지로 링크하면 검색엔진이 404를 수집해요.
 
 export type NavItem = {
@@ -29,6 +30,7 @@ export type NavItem = {
   href: string;
   icon: LucideIcon;
   textClass?: string; // 글자 색 (접수 상태 배지 색과 같게)
+  only?: "member" | "admin"; // 로그인한 회원 또는 관리자에게만 보여요
 };
 
 // 상단 헤더(데스크톱) 메뉴
@@ -61,6 +63,8 @@ export const SHEET_NAVIGATION: NavItem[][] = [
     { label: "공지사항", href: "/notice", icon: Megaphone },
     { label: "문의하기", href: "/contact", icon: Mail },
     { label: "개인정보처리방침", href: "/privacy", icon: ShieldCheck },
+    { label: "마이페이지", href: "/mypage", icon: UserRound, only: "member" },
+    { label: "관리자 페이지", href: "/admin", icon: Settings, only: "admin" },
   ],
 ];
 

@@ -8,7 +8,7 @@ import {
 import { MarathonStatusChips } from "@/components/marathon/marathon-status-chips";
 import type { SectionTone } from "@/components/marathon/marathon-tones";
 import { APP_SITE_URL } from "@/lib/constants";
-import type { ListPageKind, MarathonListPageData } from "@/lib/marathon-pages";
+import type { ListPageKind, MarathonListPageData } from "@/lib/pages";
 
 // 대회 목록 페이지 공통 틀 (/marathon, /open, /upcoming, /tba, /closed)
 // 헤더 디자인은 runzoa.com 마라톤 찾기 헤더, 본문 폭·여백도 같아요.

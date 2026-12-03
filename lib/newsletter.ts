@@ -27,7 +27,9 @@ export const newsletterSchema = z.object({
   age: z.enum(NEWSLETTER_AGES, { error: "나이대를 선택해 주세요." }),
   channel: z.enum(NEWSLETTER_CHANNELS, { error: "알게 된 경로를 선택해 주세요." }),
   preference: z.string().trim().max(500, "500자까지 입력할 수 있습니다."),
-  consent: z.literal(true, { error: "뉴스레터 수신에 동의해 주세요." }),
+  // 개인정보 동의와 광고성 정보 수신동의는 법에 따라 따로 받아야 해요. (하나로 합치지 마세요)
+  privacyConsent: z.literal(true, { error: "개인정보 수집·이용에 동의해 주세요." }),
+  adsConsent: z.literal(true, { error: "광고성 정보 수신에 동의해 주세요." }),
 });
 
 export type NewsletterValues = z.infer<typeof newsletterSchema>;

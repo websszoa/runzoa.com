@@ -13,7 +13,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { ContactItem } from "@/lib/contact";
-import { contactFormSchema, type ContactFormValues } from "@/lib/contact-schema";
+import { contactFormSchema, type ContactFormValues } from "@/lib/validation";
 
 const labelClass = "nanum-bold";
 const inputClass = "h-11 rounded-lg px-3 nanum-regular";

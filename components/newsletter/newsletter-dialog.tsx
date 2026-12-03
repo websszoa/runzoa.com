@@ -25,7 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { hasLoginCookie } from "@/lib/auth/login-cookie";
-import { APP_ENG_NAME } from "@/lib/constants";
+import { APP_ENG_NAME, APP_NAME } from "@/lib/constants";
 import {
   NEWSLETTER_AGES,
   NEWSLETTER_CHANNELS,
@@ -33,10 +33,27 @@ import {
   newsletterSchema,
   type NewsletterValues,
 } from "@/lib/newsletter";
+import { cn } from "@/lib/utils";
 
 // 뉴스레터 구독 버튼 + 구독 창 (완료 애니메이션은 app/globals.css의 contact-success-*)
 
 const DEFAULT_VALUES: DefaultValues<NewsletterValues> = { email: "", preference: "" };
+
+// 동의 항목 (정보통신망법: 누가, 무엇을, 어떤 방법으로 보내는지 알리고 "광고성 정보"라고 써야 해요)
+const CONSENTS = [
+  {
+    name: "privacyConsent",
+    label: "개인정보 수집·이용 동의",
+    description: `목적: 뉴스레터 발송과 소식 구성
+항목: 이메일, 나이대, 알게 된 경로, 받고 싶은 정보(선택)
+보유 기간: 구독 취소 후 1년까지`,
+  },
+  {
+    name: "adsConsent",
+    label: "광고성 정보 수신동의 (이메일)",
+    description: `${APP_NAME}가 대회 일정, 접수 소식, 이벤트 등 광고성 정보를 이메일로 보내드려요. 언제든지 수신을 거부할 수 있어요.`,
+  },
+] as const;
 
 /** 로그인한 회원이면 이메일을 미리 채워줘요. */
 async function getLoginEmail(): Promise<string | undefined> {
@@ -49,10 +66,12 @@ async function getLoginEmail(): Promise<string | undefined> {
 export function NewsletterDialog({
   source,
   className,
+  onSubscribed,
   children,
 }: {
   source: NewsletterSource;
   className?: string;
+  onSubscribed?: () => void; // 구독을 마치고 창을 닫을 때
   children: React.ReactNode; // 버튼 내용
 }) {
   const [open, setOpen] = useState(false);
@@ -83,6 +102,11 @@ export function NewsletterDialog({
       .catch(() => {}); // 못 가져오면 직접 입력하면 돼요.
   };
 
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (!nextOpen && done) onSubscribed?.();
+  };
+
   const onSubmit = async (values: NewsletterValues) => {
     setSubmitError(null);
     try {
@@ -96,11 +120,16 @@ export function NewsletterDialog({
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" className={className} onClick={openDialog}>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        className={cn("cursor-pointer", className)}
+        onClick={openDialog}
+      >
         {children}
       </button>
 
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
           <DialogHeader className="items-center text-center">
             <p className="paperlogy-black text-2xl uppercase leading-none text-brand">
@@ -117,7 +146,7 @@ export function NewsletterDialog({
           </DialogHeader>
 
           {done ? (
-            <NewsletterSuccess onClose={() => setOpen(false)} />
+            <NewsletterSuccess onClose={() => handleOpenChange(false)} />
           ) : (
             <form
               onSubmit={handleSubmit(onSubmit)}
@@ -198,33 +227,58 @@ export function NewsletterDialog({
                 <FieldError errors={[errors.preference]} />
               </Field>
 
-              <Controller
-                name="consent"
-                control={control}
-                render={({ field }) => (
-                  <Field data-invalid={Boolean(errors.consent)} className="gap-2">
-                    <div className="flex items-start gap-2.5 rounded-lg bg-brand/5 p-3">
-                      <Checkbox
-                        id="newsletter-consent"
-                        ref={field.ref}
-                        checked={field.value === true}
-                        onCheckedChange={field.onChange}
-                        aria-required="true"
-                        aria-invalid={Boolean(errors.consent)}
-                        className="mt-0.5 data-checked:border-brand data-checked:bg-brand data-checked:text-brand-foreground"
-                      />
-                      <FieldLabel
-                        htmlFor="newsletter-consent"
-                        className="block cursor-pointer break-keep nanum-regular text-sm leading-5 text-foreground"
-                      >
-                        <span className="nanum-bold text-brand">(필수)</span> 개인정보 수집 및
-                        뉴스레터 수신에 동의합니다.
-                      </FieldLabel>
-                    </div>
-                    <FieldError errors={[errors.consent]} />
-                  </Field>
-                )}
-              />
+              <div className="space-y-3">
+                {CONSENTS.map(({ name, label, description }) => (
+                  <Controller
+                    key={name}
+                    name={name}
+                    control={control}
+                    render={({ field }) => (
+                      <Field data-invalid={Boolean(errors[name])} className="gap-2">
+                        <div className="flex items-start gap-2.5 rounded-lg bg-brand/5 p-3">
+                          <Checkbox
+                            id={`newsletter-${name}`}
+                            ref={field.ref}
+                            checked={field.value === true}
+                            onCheckedChange={field.onChange}
+                            aria-required="true"
+                            aria-invalid={Boolean(errors[name])}
+                            aria-describedby={`newsletter-${name}-description`}
+                            className="mt-0.5 data-checked:border-brand data-checked:bg-brand data-checked:text-brand-foreground"
+                          />
+                          <div className="min-w-0 flex-1 break-keep">
+                            <FieldLabel
+                              htmlFor={`newsletter-${name}`}
+                              className="block cursor-pointer nanum-bold text-sm leading-5 text-foreground"
+                            >
+                              <span className="text-brand">(필수)</span> {label}
+                            </FieldLabel>
+                            <p
+                              id={`newsletter-${name}-description`}
+                              className="mt-1.5 whitespace-pre-line text-xs leading-5 text-muted-foreground"
+                            >
+                              {description}
+                            </p>
+                          </div>
+                        </div>
+                        <FieldError errors={[errors[name]]} />
+                      </Field>
+                    )}
+                  />
+                ))}
+                <p className="break-keep text-xs leading-5 text-muted-foreground">
+                  동의하지 않을 수 있지만, 뉴스레터는 구독할 수 없어요. 자세한 내용은{" "}
+                  <a
+                    href="/privacy#items"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-brand underline underline-offset-4"
+                  >
+                    개인정보처리방침
+                  </a>
+                  에서 볼 수 있어요.
+                </p>
+              </div>
 
               {submitError && (
                 <p

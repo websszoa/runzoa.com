@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { z } from "zod";
 
 import { CONTACT_LABELS, type ContactLabel } from "@/lib/contact";
-import { contactFormSchema, type ContactFormValues } from "@/lib/contact-schema";
+import { contactFormSchema, type ContactFormValues } from "@/lib/validation";
 import { sendContactEmails } from "@/lib/email/contact-emails";
 import { createClient } from "@/lib/supabase/server";
 

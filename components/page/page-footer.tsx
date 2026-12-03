@@ -22,9 +22,9 @@ import {
   type FooterGroup,
 } from "@/lib/navigation";
 
-const MONTH_LINK_COUNT = 6;
+const MONTH_LINK_COUNT = 5;
 
-// "월별 일정": 이번 달부터 대회가 있는 달 6개를 자동으로 보여줘요.
+// "월별 일정": 이번 달부터 대회가 있는 달 5개를 자동으로 보여줘요.
 // 모든 페이지 하단에서 월별 페이지로 가는 내부 링크가 생겨서 SEO에 유리해요.
 // 달이 바뀌어야 하므로 1시간마다 갱신해요.
 // (아이콘은 캐시에 저장할 수 없어서 PageFooter에서 붙여요)

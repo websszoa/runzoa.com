@@ -22,7 +22,7 @@ import {
   formatMarathonPrices,
   getMarathonDistances,
 } from "@/lib/marathons";
-import type { MarathonDetailData } from "@/lib/marathon-pages";
+import type { MarathonDetailData } from "@/lib/pages";
 
 // 대회 상세 — 대회 정보 (runzoa.com과 같은 디자인)
 
