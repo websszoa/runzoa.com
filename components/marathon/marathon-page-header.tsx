@@ -35,7 +35,10 @@ export function MarathonPageHeader({
           <nav aria-label="현재 위치" className="mb-5">
             <ol className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1.5 nanum-regular text-[13px] text-muted-foreground">
               <li className="inline-flex items-center gap-2">
-                <CalendarDays aria-hidden="true" className="size-3.5 text-brand" />
+                <CalendarDays
+                  aria-hidden="true"
+                  className="size-3.5 text-brand"
+                />
                 <Link href="/" className="hover:text-foreground">
                   홈
                 </Link>
@@ -60,7 +63,7 @@ export function MarathonPageHeader({
           <h1 className="paperlogy-semibold text-balance text-4xl leading-[1.2] tracking-tight sm:text-5xl lg:text-6xl">
             {heading}
           </h1>
-          <p className="mt-5 max-w-3xl break-keep nanum-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
+          <p className="mt-5 max-w-3xl break-keep barun-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
             {description}
           </p>
 

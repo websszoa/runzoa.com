@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 대회 상세 페이지 (지난 대회 포함)
   const detailPages = getRunningMarathons().map((m) => ({
     url: url(`/marathon/${m.slug}`),
-    images: [getMarathonCoverUrl(m.slug)],
+    images: [new URL(getMarathonCoverUrl(m.slug), APP_SITE_URL).href],
   }));
 
   return [...staticPages, ...monthPages, ...detailPages];

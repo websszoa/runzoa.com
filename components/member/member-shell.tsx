@@ -12,7 +12,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-import { LoginDialog } from "@/components/auth/login-dialog";
+import { LoginDialog } from "@/components/dialog/dialog-login";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -170,7 +170,15 @@ export function MemberGate({
         title="로그인이 필요해요"
         description={guestDescription}
       >
-        <LoginDialog size="lg" className="px-6" />
+        <LoginDialog
+          trigger={
+            <Button
+              type="button"
+              size="lg"
+              className="rounded-full bg-brand px-6 nanum-regular text-brand-foreground hover:bg-brand/90"
+            />
+          }
+        />
       </Notice>
     );
   }

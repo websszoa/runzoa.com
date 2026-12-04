@@ -58,6 +58,10 @@ export const SERVICE_MENU: NavItem[] = [
   },
 ];
 
+// 사이드 시트 메뉴 한 줄의 모양 (링크와 로그인 · 로그아웃 버튼이 같이 써요)
+export const SHEET_ROW_CLASS =
+  "mx-2 flex items-center justify-between gap-3 rounded-md px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
 // 사이드 시트(모바일 포함) 메뉴: 그룹 사이에 구분선이 들어가요
 export const SHEET_NAVIGATION: NavItem[][] = [
   SERVICE_MENU,
@@ -65,6 +69,9 @@ export const SHEET_NAVIGATION: NavItem[][] = [
     { label: "공지사항", href: "/notice", icon: Megaphone },
     { label: "문의하기", href: "/contact", icon: Mail },
     { label: "개인정보처리방침", href: "/privacy", icon: ShieldCheck },
+  ],
+  // 이 그룹 맨 아래에 로그인 · 로그아웃이 붙어요. (components/auth/header-account.tsx)
+  [
     { label: "마이페이지", href: "/mypage", icon: UserRound, only: "member" },
     { label: "관리자 페이지", href: "/admin", icon: Settings, only: "admin" },
   ],

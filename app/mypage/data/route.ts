@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getProviderLabel, toProfile } from "@/lib/auth/profile";
 import { MAX_CONTACTS, type MyPageData } from "@/lib/mypage";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { getNewsletterStatus } from "@/lib/newsletter-status";
 import { createClient } from "@/lib/supabase/server";
 
 // 마이페이지 데이터: 로그인한 본인 것만 돌려줘요.
@@ -74,24 +74,4 @@ export async function GET() {
 
 function fail(status: 401 | 500) {
   return NextResponse.json(null, { status, headers: NO_STORE });
-}
-
-// newsletters 테이블은 관리자만 읽을 수 있어서, 로그인이 확인된 본인 이메일만 관리자 키로 조회해요.
-// 부가 정보라 실패해도 마이페이지는 그대로 보여줘요.
-async function getNewsletterStatus(email: string | null): Promise<MyPageData["newsletter"]> {
-  if (!email) return "미구독";
-  try {
-    const { data, error } = await createAdminClient()
-      .from("newsletters")
-      .select("status")
-      .eq("email", email)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (error) throw error;
-    return data?.status ?? "미구독";
-  } catch (error) {
-    console.error("뉴스레터 구독 상태 조회 실패:", error);
-    return "확인 불가";
-  }
 }

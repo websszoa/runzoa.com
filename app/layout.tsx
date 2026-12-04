@@ -14,11 +14,11 @@ import {
   APP_NAME,
   APP_OG_IMAGE,
   APP_SITE_URL,
-  APP_SLOGAN,
   APP_THREADS_URL,
 } from "@/lib/constants";
+import { PRELOAD_FONT } from "@/lib/font-files";
 
-const SITE_TITLE = `${APP_NAME} - ${APP_SLOGAN}`;
+const SITE_TITLE = `전국 마라톤 대회 일정·접수 | ${APP_NAME}`; // 홈 제목 (검색 결과에 보여요)
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_SITE_URL),
@@ -36,16 +36,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    url: "/",
     siteName: APP_NAME,
-    title: SITE_TITLE,
-    description: APP_DESCRIPTION,
+    // title · description · url은 넣지 않아요. 여기에 넣으면 모든 페이지가 홈 제목과 홈 주소로 공유돼요.
+    // (비워 두면 Next.js가 각 페이지의 제목과 설명을 넣어줘요)
     images: [APP_OG_IMAGE],
   },
   twitter: {
     card: "summary", // 기본 공유 이미지가 정사각형이라 작은 카드를 써요 (대회 상세는 큰 카드)
-    title: SITE_TITLE,
-    description: APP_DESCRIPTION,
     images: [APP_OG_IMAGE],
   },
   icons: {
@@ -81,10 +78,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  // themeColor는 두지 않아요. 기기 설정만 따라가서, 사이트에서 고른 화면 모드와 주소창 색이 어긋나요.
 };
 
 // 구조화 데이터: 사이트 이름과 운영 주체(SNS 계정)를 검색엔진에 알려줍니다.
@@ -113,9 +107,9 @@ const jsonLd = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  // 폰트는 globals.css의 @font-face로 불러옵니다.
+  // 폰트는 fonts.css의 @font-face로 불러옵니다.
   // 첫 화면 본문에 쓰이는 Regular만 미리 받아서 글꼴 깜빡임(FOUT)과 레이아웃 흔들림(CLS)을 줄여요.
-  preload("/fonts/nanum-regular.woff2", {
+  preload(PRELOAD_FONT, {
     as: "font",
     type: "font/woff2",
     crossOrigin: "anonymous",
@@ -132,7 +126,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light" // 바꾸는 버튼: components/page/page-theme-toggle.tsx
           enableSystem
           disableTransitionOnChange
         >

@@ -1,115 +1,19 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* ==========================================================
-   Fonts (public/fonts)
+   Fonts (원본: assets/fonts · 나눈 파일: public/fonts · 글꼴 추가: scripts/split-fonts.py)
    - NanumSquareNeo: 본문 (font-sans 기본값)
    - Paperlogy: 제목 (font-heading)
+   - NanumBarunGothic: 필요한 곳에 클래스로 사용 (barun-regular 등 · 한자는 빠져 있어요)
    - 클래스로 바로 사용: <p className="nanum-light">
    ========================================================== */
-@font-face {
-  font-family: "NanumSquareNeo";
-  src: url("/fonts/nanum-light.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "NanumSquareNeo";
-  src: url("/fonts/nanum-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "NanumSquareNeo";
-  src: url("/fonts/nanum-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "NanumSquareNeo";
-  src: url("/fonts/nanum-extrabold.woff2") format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "NanumSquareNeo";
-  src: url("/fonts/nanum-heavy.woff2") format("woff2");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-thin.woff2") format("woff2");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-extralight.woff2") format("woff2");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-light.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-semibold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-extrabold.woff2") format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("/fonts/paperlogy-black.woff2") format("woff2");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
 
-/* 폰트 클래스: nanum-{light|regular|bold|extrabold|heavy} */
+/* 폰트 클래스: nanum-{light|regular|bold} */
 @utility nanum-light {
   font-family: "NanumSquareNeo", sans-serif;
   font-weight: 300;
@@ -122,28 +26,8 @@
   font-family: "NanumSquareNeo", sans-serif;
   font-weight: 700;
 }
-@utility nanum-extrabold {
-  font-family: "NanumSquareNeo", sans-serif;
-  font-weight: 800;
-}
-@utility nanum-heavy {
-  font-family: "NanumSquareNeo", sans-serif;
-  font-weight: 900;
-}
 
-/* 폰트 클래스: paperlogy-{thin|extralight|light|regular|medium|semibold|bold|extrabold|black} */
-@utility paperlogy-thin {
-  font-family: "Paperlogy", sans-serif;
-  font-weight: 100;
-}
-@utility paperlogy-extralight {
-  font-family: "Paperlogy", sans-serif;
-  font-weight: 200;
-}
-@utility paperlogy-light {
-  font-family: "Paperlogy", sans-serif;
-  font-weight: 300;
-}
+/* 폰트 클래스: paperlogy-{regular|medium|semibold|black} */
 @utility paperlogy-regular {
   font-family: "Paperlogy", sans-serif;
   font-weight: 400;
@@ -156,17 +40,15 @@
   font-family: "Paperlogy", sans-serif;
   font-weight: 600;
 }
-@utility paperlogy-bold {
-  font-family: "Paperlogy", sans-serif;
-  font-weight: 700;
-}
-@utility paperlogy-extrabold {
-  font-family: "Paperlogy", sans-serif;
-  font-weight: 800;
-}
 @utility paperlogy-black {
   font-family: "Paperlogy", sans-serif;
   font-weight: 900;
+}
+
+/* 폰트 클래스: barun-regular */
+@utility barun-regular {
+  font-family: "NanumBarunGothic", sans-serif;
+  font-weight: 400;
 }
 
 @theme inline {
@@ -355,7 +237,7 @@ body:has(> [data-standalone]:not([style*="display: none"])) > :is(#site-header, 
   }
 }
 
-/* 문의 접수 완료 창 (components/contact/contact-success-dialog.tsx) */
+/* 문의 접수 완료 창 (components/dialog/dialog-contact-success.tsx) */
 @keyframes contact-success-mail-arrive {
   0% {
     opacity: 0;

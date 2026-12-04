@@ -128,7 +128,8 @@ npx supabase logout         # 로그아웃
 
 | 역할                | 파일                                                                      |
 | ------------------- | ------------------------------------------------------------------------- |
-| 로그인 창           | `components/auth/login-dialog.tsx`                                        |
+| 로그인 창           | `components/dialog/dialog-login.tsx`                                      |
+| 모든 팝업의 공통 모양 | `components/dialog/dialog-layout.tsx` (얼굴 그림은 `dialog-face.tsx`) |
 | 로그인 상태 (헤더)  | `components/auth/auth-provider.tsx`, `components/auth/header-account.tsx` |
 | 로그인 결과 알림    | `components/auth/auth-status-toast.tsx`                                   |
 | 구글 · 카카오 콜백  | `app/auth/callback/google`, `app/auth/callback/kakao`                     |
@@ -142,6 +143,24 @@ npx supabase logout         # 로그아웃
   - Supabase → Authentication → URL Configuration → Redirect URLs: `https://주소/auth/callback/**`
   - 네이버 개발자센터 → Callback URL: `https://주소/auth/callback/naver`
 - **필요한 환경 변수:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`
+
+## 톡캘린더에 추가
+
+메인의 초록 배너에서 톡캘린더를 연결해요. 연결한 회원에게만 대회 목록(대회일정 · 접수중 · 접수예정 · 접수미정 · 접수마감)에 노란 버튼이 나오고, 누르면 대회일을 바로 추가해요.
+
+| 역할 | 파일 |
+|---|---|
+| 메인 배너 | `components/main/main-calendar.tsx` |
+| 추가 버튼 · 연결 상태 | `components/calendar/` |
+| 연결 창 · 추가 확인 창 | `components/dialog/dialog-kakao-calendar.tsx`, `components/dialog/dialog-calendar-add.tsx` |
+| 연결 시작 · 콜백 | `app/auth/kakao-calendar/start`, `app/auth/callback/kakao-calendar` |
+| 상태 조회 · 일정 추가 · 연결 해제 | `app/kakao-calendar/route.ts` |
+| 일정 내용 (제목 · 시각 · 알림) | `lib/kakao/event.ts` |
+
+- **런조아 로그인과 톡캘린더 연결은 별개예요.** 구글·네이버로 로그인한 회원도 계정이 바뀌지 않고 연결할 수 있어요.
+- **카카오 콘솔 설정:** 추가 기능 신청(톡캘린더 승인) · 동의항목 `talk_calendar` · REST API 키의 리다이렉트 URI `https://주소/auth/callback/kakao-calendar`
+- **필요한 환경 변수:** `KAKAO_CLIENT_ID`(REST API 키), `KAKAO_CLIENT_SECRET`
+- **필요한 테이블:** `sql/supabase-kakao-connections.sql`, `sql/supabase-calendar-events.sql`
 
 ## 마이페이지 (`/mypage`)
 
@@ -188,6 +207,7 @@ npx supabase logout         # 로그아웃
 | --- | --- |
 | 유형별 문구 | `lib/contact.ts` (`label`은 DB에 저장되는 값이라 바꾸지 않아요) |
 | 화면 · 입력 폼 | `components/contact/` |
+| 접수 완료 창 | `components/dialog/dialog-contact-success.tsx` |
 | 접수 처리 | `app/contact/actions.ts` |
 | 입력값 검사 | `lib/validation.ts` |
 | 메일 내용 | `lib/email/contact-emails.ts` |
@@ -203,7 +223,10 @@ npx supabase logout         # 로그아웃
 | --- | --- |
 | 메인 섹션 | `components/main/main-newsletter.tsx` |
 | 대회 상세 카드 | `components/detail/detail-registration.tsx` (런조아 소식) |
-| 구독 창 · 접수 처리 | `components/newsletter/` |
+| 구독 창을 여는 버튼 (누를 때 창을 불러와요) | `components/newsletter/newsletter-button.tsx` |
+| 구독 버튼 · 구독 상태 문구 | `components/newsletter/newsletter-subscribe.tsx` (상태 조회는 `app/newsletter-status`) |
+| 구독 창 (1단계 정보 → 2단계 동의) · 구독 취소 창 | `components/dialog/dialog-newsletter.tsx`, `components/dialog/dialog-unsubscribe.tsx` |
+| 접수 처리 | `components/newsletter/` |
 | 선택지 · 입력값 검사 | `lib/newsletter.ts` (선택지는 DB에 저장되는 값이라 바꾸지 않아요) |
 | 메일 내용 | `lib/email/newsletter-emails.ts` |
 
@@ -253,3 +276,17 @@ npx supabase logout         # 로그아웃
 - **후기는 직접 정리한 문장으로 써요.** 블로그·카페 글을 그대로 복사하면 저작권 문제가 있고, 검색엔진이 중복 콘텐츠로 봐서 오히려 손해예요. 참고한 글은 `sources`에 링크로 남겨요.
 - 사실과 다른 후기를 쓰지 않아요. 별점·리뷰 구조화 데이터도 넣지 않아요. (사용자가 직접 쓴 후기가 아니면 Google 정책 위반)
 - `good` / `bad` / `tips` 중 빈 칸은 화면에 나오지 않아요.
+
+## 글꼴
+
+한글 글꼴은 한 개가 300KB가 넘어서, 글자 묶음별로 나눠 두고 화면에 나온 글자만 받아요.
+
+| 역할 | 파일 |
+| --- | --- |
+| 원본 글꼴 | `assets/fonts` |
+| 나눈 글꼴 · CSS (자동으로 만들어져요) | `public/fonts`, `app/fonts.css`, `lib/font-files.ts` |
+| 나누는 스크립트 | `scripts/split-fonts.py` |
+| 글꼴 클래스 (`nanum-bold` 등) | `app/globals.css` |
+
+- **굵기를 추가할 때:** 원본을 `assets/fonts`에 넣고, 스크립트의 `FONTS`와 `app/globals.css`의 클래스에 한 줄씩 추가한 뒤 `python3 scripts/split-fonts.py`를 실행해요.
+- **대회를 추가할 때는 실행하지 않아도 돼요.** 새 글자는 나머지 묶음에서 자동으로 받아요.

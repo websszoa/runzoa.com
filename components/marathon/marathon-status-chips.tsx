@@ -1,5 +1,5 @@
 import Link from "next/link";
-
+import { cn } from "@/lib/utils";
 import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
 import {
   Tooltip,
@@ -7,7 +7,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
 
 // 접수 상태 칩 (개수 + 마우스를 올리면 설명 툴팁)
 const STATUS_TOOLTIPS: Record<string, string> = {
@@ -33,7 +32,7 @@ const CURRENT_CLASS: Record<string, string> = {
 };
 
 const CHIP_CLASS =
-  "inline-flex items-center gap-2 rounded-full border bg-background py-1.5 pr-3.5 pl-1.5 nanum-bold text-sm transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex items-center gap-2 rounded-full border bg-background py-1.5 pr-3.5 pl-1.5 nanum-regular text-sm transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export function MarathonStatusChips({ chips }: { chips: StatusChip[] }) {
   return (
@@ -42,7 +41,12 @@ export function MarathonStatusChips({ chips }: { chips: StatusChip[] }) {
         {chips.map((chip) => {
           const content = (
             <>
-              <span className={cn("rounded-full px-2 py-0.5 text-xs", getBadgeColor(chip.label))}>
+              <span
+                className={cn(
+                  "rounded-full px-2 py-0.5 text-xs",
+                  getBadgeColor(chip.label),
+                )}
+              >
                 {chip.label}
               </span>
               {chip.count.toLocaleString("ko-KR")}개
@@ -58,11 +62,17 @@ export function MarathonStatusChips({ chips }: { chips: StatusChip[] }) {
                       <Link
                         href={chip.href}
                         aria-current={chip.current ? "page" : undefined}
-                        className={cn(CHIP_CLASS, chip.current && CURRENT_CLASS[chip.label])}
+                        className={cn(
+                          CHIP_CLASS,
+                          chip.current && CURRENT_CLASS[chip.label],
+                        )}
                       />
                     ) : (
                       // 전용 페이지가 없는 상태는 키보드로도 툴팁을 볼 수 있게 focus만 가능하게
-                      <span tabIndex={0} className={cn(CHIP_CLASS, "cursor-default")} />
+                      <span
+                        tabIndex={0}
+                        className={cn(CHIP_CLASS, "cursor-default")}
+                      />
                     )
                   }
                 >

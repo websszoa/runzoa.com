@@ -4,10 +4,9 @@ import {
   BellRing,
   CalendarCheck,
   CalendarDays,
-  HandHeart,
 } from "lucide-react";
 
-import { NewsletterDialog } from "@/components/newsletter/newsletter-dialog";
+import { NewsletterSubscribe } from "@/components/newsletter/newsletter-subscribe";
 import {
   formatCurrency,
   formatMarathonDate,
@@ -273,13 +272,7 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
               </span>
             </div>
 
-            <NewsletterDialog
-              source="대회 상세페이지"
-              className="relative mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand px-6 nanum-bold text-sm text-brand-foreground transition-colors hover:bg-brand/90"
-            >
-              <HandHeart className="size-4" aria-hidden="true" />
-              구독하기
-            </NewsletterDialog>
+            <NewsletterSubscribe source="대회 상세페이지" label="구독하기" className="relative mt-6" />
           </div>
         </div>
       </section>

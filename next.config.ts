@@ -1,3 +1,4 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
 // 예전 runzoa.com 주소 → 새 주소 (검색 결과나 다른 사이트의 링크로 들어온 방문자를 위해)
@@ -21,9 +22,32 @@ const LEGACY_REDIRECTS = [
   { source: "/newsletter", destination: "/" }, // 구독하기가 홈 맨 아래에 있어요
 ];
 
+// 포스터 파일이 없는 대회 (기본 이미지 runzoa.webp를 보여줘요 → lib/constants.ts)
+// 빌드할 때마다 폴더를 다시 확인해요. 개발 중에 포스터를 넣었으면 개발 서버를 다시 켜야 반영돼요.
+function getSlugsWithoutCover(): string[] {
+  const folder = "public/marathon/cover";
+  if (!existsSync(folder)) return []; // 포스터를 다른 저장소로 옮긴 경우
+  const covers = new Set(readdirSync(folder));
+  return readdirSync("data")
+    .filter((file) => /^marathons_\d{4}\.json$/.test(file))
+    .flatMap((file) => JSON.parse(readFileSync(`data/${file}`, "utf8")) as { slug: string }[])
+    .map(({ slug }) => slug)
+    .filter((slug) => slug && !covers.has(`${slug}.webp`));
+}
+
 const nextConfig: NextConfig = {
+  env: { SLUGS_WITHOUT_COVER: getSlugsWithoutCover().join(",") },
   async redirects() {
     return LEGACY_REDIRECTS.map((rule) => ({ ...rule, permanent: true }));
+  },
+  // 글꼴은 바뀌지 않는 파일이라 브라우저에 1년 동안 저장해요. (글꼴이 바뀌면 파일 이름도 자동으로 바뀌어요: scripts/split-fonts.py)
+  async headers() {
+    return [
+      {
+        source: "/fonts/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
   experimental: {
     agentFeedback: true,

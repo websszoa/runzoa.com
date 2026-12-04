@@ -7,7 +7,6 @@ import {
   ArrowRight,
   CalendarCheck,
   CalendarDays,
-  Fan,
   LoaderCircle,
   MapPin,
   Tag,
@@ -17,15 +16,21 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
-import { getMarathonCoverUrl } from "@/lib/constants";
+import { DEFAULT_COVER_URL, getMarathonCoverUrl } from "@/lib/constants";
 import type { MarathonListData } from "@/lib/marathons";
 import { cn } from "@/lib/utils";
 
 // 대회 카드 (카드 보기) — runzoa.com 카드와 같은 디자인
 // 포스터 썸네일 + 일정·접수·장소·종목·가격·규모 6줄. <li> 안에 넣어서 사용하세요.
 
-export function MarathonCard({ item }: { item: MarathonListData }) {
-  const [imageError, setImageError] = useState(false);
+export function MarathonCard({
+  item,
+  action,
+}: {
+  item: MarathonListData;
+  action?: React.ReactNode; // 배지 줄 끝 (톡캘린더 추가 버튼)
+}) {
+  const [src, setSrc] = useState(() => getMarathonCoverUrl(item.slug));
   const [imageLoading, setImageLoading] = useState(true);
   const href = `/marathon/${item.slug}`;
   const statusLabel = item.cancelled ? "대회취소" : item.status;
@@ -56,39 +61,32 @@ export function MarathonCard({ item }: { item: MarathonListData }) {
           {statusLabel && (
             <Badge className={cn("nanum-bold", getBadgeColor(statusLabel))}>{statusLabel}</Badge>
           )}
+          {action}
         </div>
 
         <div className="grid grid-cols-[104px_minmax(0,1fr)] gap-4 sm:grid-cols-[120px_minmax(0,1fr)]">
           {/* 포스터 (마우스를 올리면 상세 페이지 바로가기 버튼) */}
           <div className="group/image relative aspect-3/4 overflow-hidden rounded bg-muted">
-            {!imageError && (
-              <Image
-                src={getMarathonCoverUrl(item.slug)}
-                alt={`${item.name} 포스터`}
-                fill
-                unoptimized
-                sizes="120px"
-                className={cn(
-                  "object-cover transition-opacity",
-                  imageLoading ? "opacity-0" : "opacity-100",
-                )}
-                onLoad={() => setImageLoading(false)}
-                onError={() => {
-                  setImageError(true);
-                  setImageLoading(false);
-                }}
-              />
-            )}
+            <Image
+              src={src}
+              alt={`${item.name} 포스터`}
+              fill
+              unoptimized
+              sizes="120px"
+              className={cn(
+                "object-cover transition-opacity",
+                imageLoading ? "opacity-0" : "opacity-100",
+              )}
+              onLoad={() => setImageLoading(false)}
+              onError={() => {
+                setSrc(DEFAULT_COVER_URL); // 불러오지 못하면 기본 이미지
+                setImageLoading(false);
+              }}
+            />
             {imageLoading && (
               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
                 <LoaderCircle className="size-6 animate-spin" aria-hidden="true" />
                 <span className="sr-only">이미지 불러오는 중</span>
-              </div>
-            )}
-            {imageError && (
-              <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
-                <Fan className="size-7 animate-spin" aria-hidden="true" />
-                <span className="sr-only">이미지 준비 중입니다.</span>
               </div>
             )}
             <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity duration-200 group-focus-within/image:opacity-100 group-hover/image:opacity-100 motion-reduce:transition-none">

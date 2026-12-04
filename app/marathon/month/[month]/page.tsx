@@ -140,7 +140,7 @@ export default async function MonthPage({
               {label} 대회 목록
             </h2>
             <div className="overflow-hidden rounded-2xl border bg-background">
-              <MarathonRowList count={list.length} ordered>
+              <MarathonRowList>
                 {list.map((marathon) => (
                   <li key={marathon.slug} className="min-w-0 bg-background">
                     <MarathonListItem item={toListData(marathon)} />

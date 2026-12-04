@@ -3,7 +3,7 @@
 import { ChevronDown } from "lucide-react";
 
 import { cancelSubscriber, deleteSubscriber } from "@/app/admin/actions";
-import { AdminConfirm } from "@/components/admin/admin-confirm";
+import { AdminConfirm } from "@/components/dialog/dialog-admin-confirm";
 import { AdminList } from "@/components/admin/admin-list";
 import { formatKoreanDate } from "@/components/member/member-panel";
 import { Badge } from "@/components/ui/badge";

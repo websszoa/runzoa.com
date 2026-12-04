@@ -1,77 +1,128 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
-
+import { cn } from "@/lib/utils";
 import type { MarathonListData } from "@/lib/marathons";
+import { Badge } from "@/components/ui/badge";
 import { StatusBadge } from "@/components/marathon/marathon-status-badge";
 import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
-import { cn } from "@/lib/utils";
+import {
+  ArrowRight,
+  MapPin,
+  Tag,
+  Users,
+  WalletCards,
+  type LucideIcon,
+} from "lucide-react";
 
-// 대회 한 줄 — 사이트 전체 공통 (메인 섹션 · 대회일정 · 월별 페이지)
-// 디자인은 이 파일만 고치면 모든 목록에 같이 반영돼요.
+// 대회 한 칸 (마라톤 페이지 · 월별 · 검색)
+// 날짜 │ 종류·접수 상태 배지, 대회명, 장소·참가비·종목·규모 (예전 runzoa.com 디자인) │ D-day + 화살표
+// 메인 섹션의 목록은 components/main/main-list-item.tsx에 따로 있어요.
 // <li> 안에 넣고, 목록은 <MarathonRowList>로 감싸세요.
 // 데이터는 서버에서 toListData()로 만들어서 넘겨요. (브라우저 컴포넌트에서도 사용 가능)
 
 export function MarathonListItem({
   item,
-  badge,
-  sideLabel,
   tone = "brand",
+  hasAction = false,
 }: {
   item: MarathonListData;
-  badge?: string; // 배지 글자를 직접 정할 때 (없으면 접수 상태 / 대회취소)
-  sideLabel?: string; // 오른쪽 작은 글씨 (없으면 D-day)
   tone?: SectionTone;
+  hasAction?: boolean; // D-day 왼쪽에 톡캘린더 버튼 자리를 비워둬요
 }) {
   const t = TONES[tone];
-  const badgeLabel = badge ?? (item.cancelled ? "대회취소" : item.status);
-  const side = sideLabel ?? item.sideLabel ?? item.dday;
-  const location = [item.region, item.venue].filter(Boolean).join(" · ");
+  const statusLabel = item.cancelled ? "대회취소" : item.status;
+  const side = item.sideLabel ?? item.dday;
 
   return (
     <Link
       href={`/marathon/${item.slug}`}
       className={cn(
-        "group flex min-h-20 min-w-0 items-center gap-4 px-4 py-3.5 transition-colors sm:px-5",
+        "group flex min-w-0 items-center gap-4 px-4 py-4 transition-colors sm:px-5 sm:py-5",
         t.rowHover,
       )}
     >
       {/* 날짜 */}
-      <time dateTime={item.startDate} className="w-[74px] shrink-0 border-r pr-4 text-center">
-        <span className={cn("block paperlogy-semibold text-lg tabular-nums", t.text)}>
+      <time
+        dateTime={item.startDate}
+        className="flex w-18.5 shrink-0 flex-col justify-center self-stretch border-r pr-4 text-center"
+      >
+        <span className={cn("paperlogy-semibold text-lg tabular-nums", t.text)}>
           {item.startDate.slice(5).replace("-", ".")}
         </span>
-        <span className="block nanum-regular text-[11px] text-muted-foreground">
+        <span className="nanum-regular text-[11px] text-muted-foreground">
           {item.weekday}요일
         </span>
       </time>
 
       {/* 대회 정보 */}
       <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-center gap-2">
-          {badgeLabel && <StatusBadge label={badgeLabel} />}
-          {item.type === "트레일러닝" && <TrailBadge />}
-          <h3
-            className={cn(
-              "min-w-0 truncate paperlogy-semibold text-base transition-colors sm:text-lg",
-              t.titleHover,
-              item.cancelled && "text-muted-foreground line-through",
-            )}
+        <div className="mb-1.5 flex items-center gap-1.5">
+          <Badge
+            variant="outline"
+            className="border-brand/40 nanum-bold text-brand"
           >
-            {item.name}
-          </h3>
+            {item.type}
+          </Badge>
+          {statusLabel && <StatusBadge label={statusLabel} />}
+          {/* 모바일은 오른쪽 칸이 없어서 D-day를 여기에 보여줘요 */}
+          {side && (
+            <span
+              className={cn(
+                "ml-auto whitespace-nowrap nanum-bold text-[11px] sm:hidden",
+                t.text,
+              )}
+            >
+              {side}
+            </span>
+          )}
         </div>
-        <p className="mt-1 flex min-w-0 items-center nanum-regular text-xs text-muted-foreground">
-          <span className="flex min-w-0 items-center gap-1.5">
-            <MapPin className="size-3.5 shrink-0 text-rose-500" aria-hidden="true" />
-            <span className="truncate">{location}</span>
-          </span>
-        </p>
+        <h3
+          className={cn(
+            "truncate paperlogy-semibold text-lg transition-colors sm:text-xl",
+            t.titleHover,
+            item.cancelled && "text-muted-foreground line-through",
+          )}
+        >
+          {item.name}
+        </h3>
+        <div
+          className={cn(
+            "mt-1 flex flex-wrap gap-x-5 gap-y-1.5 nanum-regular text-sm text-muted-foreground",
+            hasAction && "pr-12 sm:pr-0",
+          )}
+        >
+          <Info icon={MapPin} iconClass="text-pink-500">
+            {[item.region, item.venue].filter(Boolean).join(" · ")}
+          </Info>
+          <Info icon={WalletCards} iconClass="text-emerald-500">
+            {item.priceLabel}
+          </Info>
+          {item.distances.length > 0 && (
+            <Info icon={Tag} iconClass="text-violet-500">
+              {item.distances.join(" / ")}
+            </Info>
+          )}
+          {item.scale ? (
+            <Info icon={Users} iconClass="text-amber-500">
+              약 {item.scale.toLocaleString("ko-KR")}명
+            </Info>
+          ) : null}
+        </div>
       </div>
 
-      {/* 오른쪽 */}
-      <div className="hidden shrink-0 flex-col items-center gap-1.5 sm:flex">
+      {/* D-day · 화살표 */}
+      <div
+        className={cn(
+          "hidden w-16 shrink-0 flex-col items-center gap-1.5 sm:flex",
+          // 톡캘린더 버튼 자리 (간격은 marathon-explorer.tsx의 --calendar-gap에서 조절)
+          hasAction && "sm:ml-[calc(12px+var(--calendar-gap))]",
+        )}
+      >
         {side && (
-          <span className={cn("whitespace-nowrap nanum-bold text-[11px]", t.text)}>{side}</span>
+          <span
+            className={cn("whitespace-nowrap nanum-bold text-[11px]", t.text)}
+          >
+            {side}
+          </span>
         )}
         <span
           className={cn(
@@ -86,32 +137,24 @@ export function MarathonListItem({
   );
 }
 
-/** 2열 목록 틀. 대회 수가 홀수면 빈칸을 배경색으로 채워요. (extra로 배너 등을 넣을 수 있어요) */
-export function MarathonRowList({
-  count,
-  extra,
+function Info({
+  icon: Icon,
+  iconClass,
   children,
-  ordered = false,
 }: {
-  count: number;
-  extra?: React.ReactNode; // 홀수일 때 빈칸에 넣을 <li> (없으면 빈 칸)
+  icon: LucideIcon;
+  iconClass: string;
   children: React.ReactNode;
-  ordered?: boolean; // 날짜순 목록이면 <ol>
 }) {
-  const List = ordered ? "ol" : "ul";
   return (
-    <List className="grid gap-px bg-border md:grid-cols-2">
-      {children}
-      {count % 2 === 1 &&
-        (extra ?? <li aria-hidden="true" className="hidden bg-background md:block" />)}
-    </List>
+    <p className="flex min-w-0 items-center gap-1.5">
+      <Icon className={cn("size-3.5 shrink-0", iconClass)} aria-hidden="true" />
+      <span className="truncate">{children}</span>
+    </p>
   );
 }
 
-export function TrailBadge() {
-  return (
-    <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 nanum-bold text-[11px] text-emerald-600 dark:text-emerald-400">
-      트레일
-    </span>
-  );
+/** 1열 목록 틀 (날짜순이라 <ol>) */
+export function MarathonRowList({ children }: { children: React.ReactNode }) {
+  return <ol className="divide-y">{children}</ol>;
 }

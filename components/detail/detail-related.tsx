@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin, Sparkles } from "lucide-react";
 
-import { MarathonListItem } from "@/components/marathon/marathon-list-item";
+import { MainListItem } from "@/components/main/main-list-item";
 import type { MarathonListData } from "@/lib/marathons";
 import type { MarathonDetailData } from "@/lib/pages";
 import { formatMarathonDate } from "@/lib/marathons";
@@ -98,7 +98,7 @@ function RelatedBox({
       <ol className="flex-1 divide-y">
         {items.map((item) => (
           <li key={item.slug} className="min-w-0">
-            <MarathonListItem item={item} />
+            <MainListItem item={item} />
           </li>
         ))}
       </ol>

@@ -6,7 +6,7 @@ import { Send } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 
 import { submitContact } from "@/app/contact/actions";
-import { ContactSuccessDialog } from "@/components/contact/contact-success-dialog";
+import { ContactSuccessDialog } from "@/components/dialog/dialog-contact-success";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";

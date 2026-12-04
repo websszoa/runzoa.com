@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { APP_ENG_NAME, APP_NAME, APP_SLOGAN } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { SERVICE_MENU, SHEET_NAVIGATION } from "@/lib/navigation";
+import { SERVICE_MENU, SHEET_NAVIGATION, SHEET_ROW_CLASS } from "@/lib/navigation";
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { PageThemeToggle } from "@/components/page/page-theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import {
-  HeaderAuthButton,
+  HeaderAuthRow,
   HeaderMenuIcon,
   HeaderProfile,
   MemberOnly,
@@ -50,7 +51,7 @@ export function PageHeader() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-3 py-2 nanum-bold text-sm transition-colors hover:bg-muted",
+                "rounded-md px-3 py-2 barun-regular text-sm transition-colors hover:bg-muted",
                 item.textClass ?? "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -77,9 +78,8 @@ export function PageHeader() {
 
             <SheetContent className="gap-0">
               <SheetHeader className="relative z-20 border-b border-brand/10 bg-popover">
-                <SheetTitle className="flex items-center gap-2 paperlogy-semibold text-xl uppercase text-brand">
+                <SheetTitle className="paperlogy-semibold text-xl uppercase text-brand">
                   {APP_NAME}
-                  <HeaderAuthButton />
                 </SheetTitle>
                 <SheetDescription className="sr-only">
                   메뉴와 서비스 정보를 확인할 수 있습니다.
@@ -105,7 +105,7 @@ export function PageHeader() {
                             render={
                               <Link
                                 href={item.href}
-                                className="mx-2 flex items-center justify-between gap-3 rounded-md px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                className={SHEET_ROW_CLASS}
                               />
                             }
                           >
@@ -135,8 +135,13 @@ export function PageHeader() {
                       })}
                     </div>
                   ))}
+                  <HeaderAuthRow />
                 </nav>
               </ScrollArea>
+
+              <div className="p-4">
+                <PageThemeToggle />
+              </div>
 
               <div className="bg-muted py-3 text-center">
                 <p className="mb-1 nanum-regular text-xs text-muted-foreground">

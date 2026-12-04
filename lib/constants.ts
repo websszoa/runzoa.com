@@ -28,6 +28,13 @@ export const APP_OG_IMAGE = {
 export const MARATHON_COVER_BASE_URL =
   "https://websszoa.github.io/runzoa.com/public/marathon/cover";
 
+// 포스터가 없거나 불러오지 못했을 때 보여주는 기본 이미지
+export const DEFAULT_COVER_URL = "/marathon/cover/runzoa.webp";
+
+// 포스터 파일이 없는 대회 (빌드할 때 next.config.ts에서 자동으로 찾아요)
+const SLUGS_WITHOUT_COVER = new Set((process.env.SLUGS_WITHOUT_COVER ?? "").split(","));
+
 export function getMarathonCoverUrl(slug: string): string {
+  if (SLUGS_WITHOUT_COVER.has(slug)) return DEFAULT_COVER_URL;
   return `${MARATHON_COVER_BASE_URL}/${slug}.webp`;
 }

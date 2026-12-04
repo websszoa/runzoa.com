@@ -149,6 +149,10 @@ function buildStructuredData({ marathon, status }: MarathonDetailData) {
   const { location, registration, event, hosts } = marathon;
   const isDomestic = !location.country || location.country === "한국";
 
+  // 시각을 모르면 날짜만 넣어요. 해외 대회는 현지 시각이라 한국 시간대(+09:00)를 붙이지 않아요.
+  const toEventTime = (date: string, time?: string | null) =>
+    time ? `${date}T${time}:00${isDomestic ? "+09:00" : ""}` : date;
+
   const place =
     location.venue || location.address || location.region
       ? {
@@ -178,7 +182,7 @@ function buildStructuredData({ marathon, status }: MarathonDetailData) {
         ? "https://schema.org/SoldOut"
         : "https://schema.org/PreOrder";
   const validFrom = registration.startDate
-    ? `${registration.startDate}T${registration.startTime ?? "00:00"}:00+09:00`
+    ? toEventTime(registration.startDate, registration.startTime)
     : undefined;
   const offers = Object.entries(registration.price ?? {})
     .filter((entry): entry is [string, number] => typeof entry[1] === "number" && entry[1] > 0)
@@ -210,11 +214,9 @@ function buildStructuredData({ marathon, status }: MarathonDetailData) {
         name: marathon.name,
         description: marathon.description ?? marathon.name,
         url,
-        image: [getMarathonCoverUrl(marathon.slug)],
-        startDate: `${event.startDate}T${event.startTime ?? "00:00"}:00+09:00`,
-        ...(event.endDate && {
-          endDate: `${event.endDate}T${event.endTime ?? "23:59"}:00+09:00`,
-        }),
+        image: [new URL(getMarathonCoverUrl(marathon.slug), APP_SITE_URL).href],
+        startDate: toEventTime(event.startDate, event.startTime),
+        ...(event.endDate && { endDate: toEventTime(event.endDate, event.endTime) }),
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         eventStatus:
           status === "대회취소"

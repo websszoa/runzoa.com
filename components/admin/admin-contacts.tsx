@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 
 import { deleteContact, saveContact } from "@/app/admin/actions";
-import { AdminConfirm } from "@/components/admin/admin-confirm";
+import { AdminConfirm } from "@/components/dialog/dialog-admin-confirm";
 import { AdminList } from "@/components/admin/admin-list";
 import { ContactStatusBadge } from "@/components/member/contact-status-badge";
 import { formatKoreanDate } from "@/components/member/member-panel";

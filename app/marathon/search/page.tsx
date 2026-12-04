@@ -144,7 +144,7 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
               <strong className="nanum-bold text-foreground">{past.length}개</strong>
             </h2>
           </div>
-          <MarathonRowList count={past.length} ordered>
+          <MarathonRowList>
             {past.map((m) => (
               <li key={m.slug} className="min-w-0 bg-background">
                 <MarathonListItem item={m} />

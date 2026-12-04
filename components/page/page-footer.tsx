@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Calendar } from "lucide-react";
-
 import {
   APP_COPYRIGHT,
   APP_DESCRIPTION,
@@ -89,8 +88,8 @@ export async function PageFooter() {
           </address>
         </div>
 
-        {/* 메뉴 */}
-        <div className="grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-5 sm:gap-2">
+        {/* 메뉴 (첫 번째 "월별 일정"만 칸을 넓혀서 오른쪽 여백을 더 줘요) */}
+        <div className="grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-[1.3fr_repeat(4,1fr)] sm:gap-2">
           {groups.map(({ title, label, links }) => (
             <nav key={title} aria-label={label}>
               <p className="paperlogy-medium text-xs tracking-[0.16em] uppercase text-brand">

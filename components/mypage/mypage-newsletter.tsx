@@ -4,8 +4,8 @@ import { BellRing, MailCheck, MailX } from "lucide-react";
 
 import { MemberPanel } from "@/components/member/member-panel";
 import { useMyPage } from "@/components/mypage/mypage-shell";
-import { NewsletterDialog } from "@/components/newsletter/newsletter-dialog";
-import { UnsubscribeDialog } from "@/components/newsletter/unsubscribe-dialog";
+import { NewsletterButton } from "@/components/newsletter/newsletter-button";
+import { UnsubscribeDialog } from "@/components/dialog/dialog-unsubscribe";
 import { Button } from "@/components/ui/button";
 
 // 뉴스레터 (/mypage/newsletter): 구독 상태 확인 · 구독하기 · 구독 취소
@@ -57,14 +57,14 @@ export function MyPageNewsletter() {
             다시 시도
           </Button>
         ) : (
-          <NewsletterDialog
+          <NewsletterButton
             source="뉴스레터 페이지"
             onSubscribed={reload}
             className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 nanum-bold text-sm text-brand-foreground transition-colors hover:bg-brand/90"
           >
             <BellRing className="size-4" aria-hidden="true" />
             {newsletter === "구독취소" ? "다시 구독하기" : "뉴스레터 구독하기"}
-          </NewsletterDialog>
+          </NewsletterButton>
         )}
       </div>
     </MemberPanel>

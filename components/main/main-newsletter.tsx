@@ -1,12 +1,10 @@
 import {
-  ArrowRight,
   BellRing,
   CalendarCheck,
   CalendarDays,
-  HandHeart,
 } from "lucide-react";
 
-import { NewsletterDialog } from "@/components/newsletter/newsletter-dialog";
+import { NewsletterSubscribe } from "@/components/newsletter/newsletter-subscribe";
 
 // 메인 맨 아래: 뉴스레터 구독 (달리는 러너 애니메이션은 app/globals.css)
 
@@ -72,17 +70,7 @@ export function MainNewsletter() {
           </div>
 
           <div className="mt-6 flex flex-col items-center">
-            <NewsletterDialog
-              source="메인 구독 배너"
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand px-6 nanum-bold text-sm text-brand-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand/90"
-            >
-              <HandHeart className="size-4" aria-hidden="true" />
-              뉴스레터 구독하기
-              <ArrowRight
-                className="size-4 transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </NewsletterDialog>
+            <NewsletterSubscribe source="메인 구독 배너" label="뉴스레터 구독하기" />
           </div>
         </div>
       </div>

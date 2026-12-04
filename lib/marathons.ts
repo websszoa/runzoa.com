@@ -95,16 +95,20 @@ const ALL_MARATHONS = [
   ...marathons2027,
 ] as unknown as Marathon[];
 
+// 여러 곳에서 자주 부르기 때문에 한 번만 걸러서 정렬해 둬요.
+const RUNNING_MARATHONS: readonly Marathon[] = ALL_MARATHONS.filter(
+  (m) =>
+    // slug·이름·개최일이 비어 있는 항목(작성 중인 템플릿 등)은 제외
+    m.slug?.trim() &&
+    m.name?.trim() &&
+    m.event.startDate &&
+    (RUNNING_TYPES as readonly string[]).includes(m.info.type ?? ""),
+).sort((a, b) => a.event.startDate.localeCompare(b.event.startDate));
+const MARATHON_BY_SLUG = new Map(RUNNING_MARATHONS.map((m) => [m.slug, m]));
+
 /** 런조아에서 다루는 달리기 대회 전체 (개최일 순) */
-export function getRunningMarathons(): Marathon[] {
-  return ALL_MARATHONS.filter(
-    (m) =>
-      // slug·이름·개최일이 비어 있는 항목(작성 중인 템플릿 등)은 제외
-      m.slug?.trim() &&
-      m.name?.trim() &&
-      m.event.startDate &&
-      (RUNNING_TYPES as readonly string[]).includes(m.info.type ?? ""),
-  ).sort((a, b) => a.event.startDate.localeCompare(b.event.startDate));
+export function getRunningMarathons(): readonly Marathon[] {
+  return RUNNING_MARATHONS;
 }
 
 // ==========================================================
@@ -277,8 +281,8 @@ export function getOpenRegistrations(now: number): Marathon[] {
       (m) => m.event.startDate >= today && getRegistrationStatus(m, now) === "접수중",
     )
     .sort((a, b) =>
-      (a.registration.endDate ?? "9999-12-31").localeCompare(
-        b.registration.endDate ?? "9999-12-31",
+      (getActiveRegistration(a, now).endDate ?? "9999-12-31").localeCompare(
+        getActiveRegistration(b, now).endDate ?? "9999-12-31",
       ),
     );
 }
@@ -313,16 +317,18 @@ export function getUpcomingRegistrations(now: number): Marathon[] {
     .filter(
       (m) => m.event.startDate >= today && getRegistrationStatus(m, now) === "접수예정",
     )
-    .sort((a, b) =>
-      `${a.registration.startDate}${a.registration.startTime ?? ""}`.localeCompare(
-        `${b.registration.startDate}${b.registration.startTime ?? ""}`,
-      ),
-    );
+    .sort((a, b) => {
+      const key = (m: Marathon) => {
+        const { startDate, startTime } = getActiveRegistration(m, now);
+        return `${startDate}${startTime ?? ""}`;
+      };
+      return key(a).localeCompare(key(b));
+    });
 }
 
 /** 접수 시작 표시: "오늘 접수 시작" / "접수 D-3" */
 export function getOpeningLabel(m: Marathon, now: number): string {
-  const { startDate } = m.registration;
+  const { startDate } = getActiveRegistration(m, now); // 추가 접수가 있으면 추가 접수 날짜
   if (!startDate) return "접수 예정";
   const days = daysFromToday(startDate, now);
   return days === 0 ? "오늘 접수 시작" : `접수 D-${days}`;
@@ -335,7 +341,7 @@ function daysFromToday(date: string, now: number): number {
 
 /** 마감 표시: "오늘 마감" / "마감 D-3" / "선착순 마감"(마감일 없음) */
 export function getClosingLabel(m: Marathon, now: number): string {
-  const { endDate } = m.registration;
+  const { endDate } = getActiveRegistration(m, now); // 추가 접수가 있으면 추가 접수 날짜
   if (!endDate) return "선착순 마감";
   const days = daysFromToday(endDate, now);
   return days === 0 ? "오늘 마감" : `마감 D-${days}`;
@@ -369,16 +375,6 @@ export function formatDateLabel(date: string): string {
 
 export function getWeekday(date: string): string {
   return WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()];
-}
-
-/** 접수 기간 표시. 날짜가 없으면 "접수 일정 미정" */
-export function formatRegistrationPeriod(m: Marathon): string {
-  const { startDate, endDate } = m.registration;
-  const short = (d: string) => d.slice(5).replace("-", ".");
-  if (startDate && endDate) return `${short(startDate)} ~ ${short(endDate)}`;
-  if (startDate) return `${short(startDate)}부터`;
-  if (endDate) return `${short(endDate)}까지`;
-  return "접수 일정 미정";
 }
 
 // ==========================================================
@@ -423,7 +419,7 @@ export function searchMarathons(query: string): Marathon[] {
 
 /** slug로 대회 찾기 (런조아에서 다루는 종목만) */
 export function getMarathonBySlug(slug: string): Marathon | undefined {
-  return getRunningMarathons().find((m) => m.slug === slug);
+  return MARATHON_BY_SLUG.get(slug);
 }
 
 /** "2026-12-05" → "2026년 12월 5일(토)" (runzoa.com과 같은 형식) */
@@ -644,9 +640,7 @@ export type MarathonListData = {
   type: string; // "마라톤" | "트레일러닝"
   region: string; // 국내: 시·도 / 해외: 나라
   venue: string | null;
-  overseas: boolean;
   scale: number | null;
-  registrationPeriod: string; // "11.01 ~ 11.30" / "접수 일정 미정"
   cancelled: boolean;
   status?: RegistrationStatus; // 시간에 따라 바뀌는 값이라 캐시하는 화면에서만 넣어요
   dday?: string; // "D-3" / "오늘 개최"
@@ -654,7 +648,7 @@ export type MarathonListData = {
   // 카드 보기용 (runzoa.com 카드와 같은 정보)
   eventDateLabel: string; // "2026년 12월 5일(토)"
   registrationStartLabel: string; // "2026년 11월 1일(일)" / "-"
-  distances: string[]; // ["5km", "10km", "하프"]
+  distances: string[]; // ["HALF", "10KM", "5KM"]
   priceLabel: string; // "30,000원 ~ 50,000원"
 };
 
@@ -667,13 +661,18 @@ export function toListData(m: Marathon, now?: number): MarathonListData {
     type: m.info.type ?? "마라톤",
     region: getRegionLabel(m),
     venue: m.location.venue,
-    overseas: !isDomestic(m),
     scale: m.info.scale,
-    registrationPeriod: formatRegistrationPeriod(m),
     cancelled: isCancelled(m),
     eventDateLabel: formatMarathonDate(m.event.startDate),
     registrationStartLabel: formatMarathonDate(m.registration.startDate),
-    distances: getMarathonDistances(m.registration.price),
+    // 데이터마다 10km · 10KM, Half · HALF가 섞여 있어서 대문자로 맞춰요.
+    distances: [
+      ...new Set(
+        getMarathonDistances(m.registration.price).map((d) =>
+          d.replace(/(?<=\d\s*)km|^(half|full)$/gi, (unit) => unit.toUpperCase()),
+        ),
+      ),
+    ],
     priceLabel: formatMarathonPrices(m.registration.price, m.registration.currency ?? "KRW"),
     ...(now !== undefined && {
       status: getRegistrationStatus(m, now),

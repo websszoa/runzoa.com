@@ -5,10 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import type { MarathonListData } from "@/lib/marathons";
 import { cn } from "@/lib/utils";
 import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
-import {
-  MarathonListItem,
-  MarathonRowList,
-} from "@/components/marathon/marathon-list-item";
+import { MainListItem, MainRowList } from "@/components/main/main-list-item";
 import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
 
 // 접수중 · 접수 예정 섹션이 함께 쓰는 공통 틀입니다.
@@ -111,8 +108,8 @@ export function MainRegistrationList({
             </Link>
           </div>
 
-          {/* 대회 한 줄은 사이트 공통 컴포넌트(MarathonListItem)를 써요 */}
-          <MarathonRowList
+          {/* 대회 한 칸의 디자인은 main-list-item.tsx에서 고쳐요 */}
+          <MainRowList
             count={items.length}
             extra={
               promo && (
@@ -125,7 +122,7 @@ export function MainRegistrationList({
           >
             {items.map(({ item, sideLabel, badge: itemBadge }) => (
               <li key={item.slug} className="min-w-0 bg-background">
-                <MarathonListItem
+                <MainListItem
                   item={item}
                   badge={itemBadge ?? badge}
                   sideLabel={sideLabel}
@@ -133,7 +130,7 @@ export function MainRegistrationList({
                 />
               </li>
             ))}
-          </MarathonRowList>
+          </MainRowList>
         </div>
       </div>
     </section>

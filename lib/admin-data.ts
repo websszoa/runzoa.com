@@ -104,7 +104,7 @@ function getMarathonList({ q, filter, page }: ListQuery): AdminListData<"maratho
 }
 
 /** 지난 대회는 최근 순, 나머지는 개최일이 가까운 순 */
-function filterMarathons(list: Marathon[], filter: string, now: number): Marathon[] {
+function filterMarathons(list: readonly Marathon[], filter: string, now: number): Marathon[] {
   const today = getKoreanToday(now);
   if (filter === "지난 대회") return list.filter((m) => m.event.startDate < today).reverse();
 

@@ -12,7 +12,8 @@ const VALID_SLUGS = new Set(getRunningMarathons().map((m) => m.slug));
 const STATIC_PAGES = new Set(["open", "upcoming", "tba", "closed", "month", "search"]);
 
 export const config = {
-  matcher: ["/marathon/:path+", "/marathon-calendar"],
+  // 이미지 폴더(/marathon/cover/)는 페이지가 아니라서 검사하지 않아요.
+  matcher: ["/marathon/((?!cover/).+)", "/marathon-calendar"],
 };
 
 export function proxy(request: NextRequest) {

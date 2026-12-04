@@ -2,16 +2,20 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { ArrowRight, CalendarDays, LayoutGrid, List } from "lucide-react";
-
 import type { MarathonListData } from "@/lib/marathons";
+import { CalendarAddDialog } from "@/components/dialog/dialog-calendar-add";
+import { KakaoCalendarButton } from "@/components/calendar/kakao-calendar-button";
+import { KakaoCalendarDialog } from "@/components/dialog/dialog-kakao-calendar";
+import { useCalendarAdd } from "@/components/calendar/use-calendar-add";
+import { useKakaoCalendar } from "@/components/calendar/use-kakao-calendar";
+import { MarathonCard } from "@/components/marathon/marathon-card";
+import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
 import {
   MarathonListItem,
   MarathonRowList,
 } from "@/components/marathon/marathon-list-item";
-import { MarathonCard } from "@/components/marathon/marathon-card";
-import { cn } from "@/lib/utils";
-import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
 
 // ⚠️ SEO: 첫 화면(서버 HTML)은 항상 "목록 보기"로 그려서 모든 대회 링크가 HTML에 들어가요.
 //    주소의 ?view=grid는 화면이 뜬 뒤 브라우저에서 적용해요.
@@ -26,6 +30,7 @@ export function MarathonExplorer({
   countLabel = "대회가",
   flatLabel,
   tone = "brand",
+  showCalendar = false,
 }: {
   items: MarathonListData[];
   today: string; // "2026-12-02" (한국 시간, 서버에서 계산)
@@ -33,8 +38,12 @@ export function MarathonExplorer({
   countLabel?: string; // "현재 ○○ 102개 있습니다"의 ○○
   flatLabel?: string; // 있으면 월별로 묶지 않고 한 상자로 (예: "마감이 가까운 순")
   tone?: SectionTone;
+  showCalendar?: boolean; // 대회마다 톡캘린더 추가 버튼 (톡캘린더를 연결한 회원에게만 보여요)
 }) {
   const t = TONES[tone];
+  const calendar = useKakaoCalendar(showCalendar);
+  const adder = useCalendarAdd(calendar);
+  const canAdd = showCalendar && calendar.state.status === "connected";
   const [view, setView] = useState<ViewMode>("list");
 
   // 1) 화면이 뜬 뒤 주소의 보기 방식을 읽어요.
@@ -53,7 +62,11 @@ export function MarathonExplorer({
     if (next === "grid") params.set("view", "grid");
     else params.delete("view");
     const query = params.toString();
-    window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+    window.history.replaceState(
+      null,
+      "",
+      query ? `?${query}` : window.location.pathname,
+    );
   };
 
   // 월별로 묶기 (flatLabel이 있으면 한 상자)
@@ -69,6 +82,13 @@ export function MarathonExplorer({
 
   return (
     <div>
+      {showCalendar && (
+        <>
+          <KakaoCalendarDialog calendar={calendar} />
+          <CalendarAddDialog adder={adder} />
+        </>
+      )}
+
       {/* 제목 · 보기 전환 (runzoa.com 마라톤 리스트와 같은 모양) */}
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
@@ -82,7 +102,11 @@ export function MarathonExplorer({
           </p>
         </div>
 
-        <div role="group" aria-label="보기 방식" className="flex rounded-full border bg-background p-1">
+        <div
+          role="group"
+          aria-label="보기 방식"
+          className="flex rounded-full border bg-background p-1"
+        >
           <ViewButton
             active={view === "list"}
             onClick={() => changeView("list")}
@@ -102,7 +126,10 @@ export function MarathonExplorer({
         <div className="rounded-2xl border border-dashed py-16 text-center">
           <p className="nanum-bold text-base">지금은 해당하는 대회가 없어요.</p>
           <p className="mt-1 nanum-regular text-sm text-muted-foreground">
-            <Link href="/marathon" className="nanum-bold text-foreground underline-offset-4 hover:underline">
+            <Link
+              href="/marathon"
+              className="nanum-bold text-foreground underline-offset-4 hover:underline"
+            >
               전체 대회 일정
             </Link>
             에서 다른 대회를 확인해 보세요.
@@ -127,10 +154,15 @@ export function MarathonExplorer({
                     t.bar,
                   )}
                 >
-                  <CalendarDays className={cn("size-4", t.text)} aria-hidden="true" />
+                  <CalendarDays
+                    className={cn("size-4", t.text)}
+                    aria-hidden="true"
+                  />
                   <h2 id={headingId} className="flex items-center gap-1">
                     {monthKey ? formatMonth(monthKey) : flatLabel}
-                    <strong className={cn("nanum-bold", t.text)}>{groupItems.length}개</strong>
+                    <strong className={cn("nanum-bold", t.text)}>
+                      {groupItems.length}개
+                    </strong>
                   </h2>
                   {monthKey && (
                     <Link
@@ -140,7 +172,9 @@ export function MarathonExplorer({
                         t.text,
                       )}
                     >
-                      <span className="sr-only">{formatMonth(monthKey)} 마라톤 </span>
+                      <span className="sr-only">
+                        {formatMonth(monthKey)} 마라톤{" "}
+                      </span>
                       월별보기
                       <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Link>
@@ -148,10 +182,27 @@ export function MarathonExplorer({
                 </div>
 
                 {view === "list" ? (
-                  <MarathonRowList count={groupItems.length} ordered>
+                  <MarathonRowList>
                     {groupItems.map((item) => (
-                      <li key={item.slug} className="min-w-0 bg-background">
-                        <MarathonListItem item={item} tone={tone} />
+                      <li
+                        key={item.slug}
+                        className="relative min-w-0 bg-background [--calendar-gap:20px]"
+                      >
+                        <MarathonListItem
+                          item={item}
+                          tone={tone}
+                          hasAction={canAdd}
+                        />
+                        {/* 줄 전체가 링크라서 버튼은 링크 밖에 두고, 비워둔 자리 위에 올려요.
+                            디데이 버튼과의 간격은 위 <li>의 --calendar-gap 숫자만 바꾸면 돼요 */}
+                        {canAdd && !item.cancelled && (
+                          <KakaoCalendarButton
+                            item={item}
+                            adder={adder}
+                            variant="row"
+                            className="absolute right-2 bottom-2 size-14 sm:inset-y-0 sm:right-[calc(56px+var(--calendar-gap))] sm:my-auto sm:h-16 sm:w-12"
+                          />
+                        )}
                       </li>
                     ))}
                   </MarathonRowList>
@@ -159,7 +210,19 @@ export function MarathonExplorer({
                   <ol className="grid gap-4 p-4 sm:p-5 xl:grid-cols-2">
                     {groupItems.map((item) => (
                       <li key={item.slug}>
-                        <MarathonCard item={item} />
+                        <MarathonCard
+                          item={item}
+                          action={
+                            canAdd &&
+                            !item.cancelled && (
+                              <KakaoCalendarButton
+                                item={item}
+                                adder={adder}
+                                variant="badge"
+                              />
+                            )
+                          }
+                        />
                       </li>
                     ))}
                   </ol>
@@ -190,7 +253,9 @@ function ViewButton({
       onClick={onClick}
       className={cn(
         "inline-flex h-8 items-center gap-1.5 rounded-full px-3 nanum-bold text-xs transition-colors",
-        active ? "bg-brand text-brand-foreground" : "text-muted-foreground hover:text-foreground",
+        active
+          ? "bg-brand text-brand-foreground"
+          : "text-muted-foreground hover:text-foreground",
       )}
     >
       {icon}
@@ -202,7 +267,9 @@ function ViewButton({
 /** "2026-12-02" → "12월 2일 수요일" */
 function formatToday(date: string): string {
   const [, month, day] = date.split("-").map(Number);
-  const weekday = ["일", "월", "화", "수", "목", "금", "토"][new Date(`${date}T00:00:00Z`).getUTCDay()];
+  const weekday = ["일", "월", "화", "수", "목", "금", "토"][
+    new Date(`${date}T00:00:00Z`).getUTCDay()
+  ];
   return `${month}월 ${day}일 ${weekday}요일`;
 }
 

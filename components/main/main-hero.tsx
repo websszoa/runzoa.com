@@ -54,7 +54,7 @@ export async function MainHero() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:px-8 lg:py-20">
         {/* 왼쪽: 제목 + 검색 */}
         <div className="max-w-3xl">
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1.5 nanum-bold text-sm text-muted-foreground">
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1.5 barun-regular text-sm text-muted-foreground">
             <Sparkles aria-hidden="true" className="size-3.5 text-brand" />
             {APP_SLOGAN}
           </p>

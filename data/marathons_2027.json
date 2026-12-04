@@ -952,7 +952,7 @@
       "startTime": "00:00",
       "endTime": "23:59",
       "site": "https://runnet.jp/entry/runtes/user/pc/competitionDetailAction.do?div=1&raceId=391336&tabFlg=1",
-      "status": null,
+      "status": "접수마감",
       "currency": "JPY",
       "price": {
         "HALF": 9700,
@@ -2313,7 +2313,7 @@
       "startTime": "10:00",
       "endTime": null,
       "site": "https://hcmrt.or.kr/ko/index.html",
-      "status": "접수대기",
+      "status": "접수마감",
       "currency": "KRW",
       "price": {
         "FULL": 50000,
@@ -2665,7 +2665,7 @@
       "startTime": null,
       "endTime": null,
       "site": "https://www.adidas10kparis.fr/en/participate/register",
-      "status": null,
+      "status": "접수마감",
       "currency": "EUR",
       "price": {
         "10KM": null
@@ -3734,7 +3734,7 @@
       "startTime": "18:00",
       "endTime": null,
       "site": "https://hyrox.com/event/hyrox-incheon/",
-      "status": null,
+      "status": "접수마감",
       "currency": "KRW",
       "price": {},
       "refund": {

@@ -1,7 +1,9 @@
 "use server";
 
+import { deleteConnection } from "@/lib/kakao/oauth";
 import { WITHDRAWAL_TEXT } from "@/lib/mypage";
 import { cancelSubscription } from "@/lib/newsletter-unsubscribe";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 // 회원 탈퇴: 확인 문구 검사 → 로그인 확인 → 탈퇴 표시(withdraw_my_account) → 모든 기기에서 로그아웃
@@ -29,6 +31,20 @@ export async function withdrawAccount(
       success: false,
       message: "회원 탈퇴를 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.",
     };
+  }
+
+  // 톡캘린더 연결 토큰과 추가 내역은 남겨둘 필요가 없어서 지워요. (실패해도 탈퇴는 그대로 진행)
+  try {
+    const admin = createAdminClient();
+    await deleteConnection(admin, user.id);
+    const { error: eventsError } = await admin
+      .from("calendar_events")
+      .delete()
+      .eq("user_id", user.id)
+      .eq("provider", "kakao");
+    if (eventsError) throw eventsError;
+  } catch (calendarError) {
+    console.error("탈퇴 회원의 톡캘린더 정보 삭제 실패:", calendarError);
   }
 
   await supabase.auth.signOut();
