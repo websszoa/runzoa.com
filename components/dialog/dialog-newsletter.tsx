@@ -28,7 +28,6 @@ import {
   newsletterSchema,
   type NewsletterValues,
 } from "@/lib/newsletter";
-import { cn } from "@/lib/utils";
 
 // 뉴스레터 구독 창: 1단계 정보 입력 → 2단계 동의 → 완료 (여는 버튼: components/newsletter/newsletter-button.tsx)
 // (완료 애니메이션은 app/globals.css의 contact-success-*)
@@ -155,18 +154,9 @@ export function NewsletterDialog({
             noValidate
             className="space-y-4 nanum-regular"
           >
-            <p
-              ref={stepRef}
-              tabIndex={-1}
-              className="flex items-center gap-3 text-xs text-muted-foreground outline-none"
-            >
-              <span className="shrink-0">
-                <strong className="nanum-bold text-brand">{step}</strong> / 2 단계
-              </span>
-              <span className="grid flex-1 grid-cols-2 gap-1" aria-hidden="true">
-                <span className="h-1 rounded-full bg-brand" />
-                <span className={cn("h-1 rounded-full", step === 2 ? "bg-brand" : "bg-brand/15")} />
-              </span>
+            {/* 화면에는 안 보이고, 화면 낭독기에만 단계를 알려줘요 */}
+            <p ref={stepRef} tabIndex={-1} className="sr-only">
+              2단계 중 {step}단계
             </p>
 
             {step === 1 ? (

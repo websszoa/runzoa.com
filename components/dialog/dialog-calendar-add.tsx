@@ -34,7 +34,7 @@ export function CalendarAddDialog({ adder }: { adder: CalendarAdd }) {
             : result.type === "error"
               ? "추가를 완료하지 못했어요"
               : result.alreadyAdded
-                ? "이미 추가한 대회예요"
+                ? "이미 추가한 일정이에요"
                 : "톡캘린더에 추가했어요! 🎉"
         }
         // 추가 완료 창은 아래에 저장한 내용이 나와서 설명이 없어요

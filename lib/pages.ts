@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
 
+import { getCalendarSchedule } from "@/lib/kakao/event";
+import type { CalendarKind } from "@/lib/kakao/types";
 import {
   type Marathon,
   buildMarathonMetaDescription,
@@ -19,6 +21,7 @@ import {
   getOpeningLabel,
   getRegistrationStatus,
   getTbaRegistrations,
+  isCancelled,
   getUpcomingMarathons,
   getUpcomingRegistrations,
   toListData,
@@ -61,7 +64,6 @@ export async function getMarathonListPage(kind: ListPageKind) {
       open: getOpenRegistrations(now).length,
       upcoming: getUpcomingRegistrations(now).length,
       tba: getTbaRegistrations(now).length,
-      closed: upcoming.filter((m) => getRegistrationStatus(m, now) === "접수마감").length,
     },
     // 소개 문구용: 마감(또는 접수 시작)이 가장 가까운 대회
     first: first
@@ -196,6 +198,32 @@ export async function getLinkPage() {
 // 대회 상세 (/marathon/[slug])
 // 접수 상태·D-day가 시간에 따라 바뀌므로 1시간마다 다시 계산해요.
 // ==========================================================
+export type CalendarItem = {
+  kind: CalendarKind;
+  label: string; // 버튼 이름 (뒤에 "추가하기"가 붙어요)
+  date: string;
+  time: string | null;
+};
+
+/** 톡캘린더에 추가할 수 있는 일정 (지났거나 취소된 대회는 빈 목록) */
+function getCalendarItems(m: Marathon, now: number): CalendarItem[] {
+  const today = getKoreanToday(now);
+  if (isCancelled(m) || m.event.startDate < today) return [];
+
+  const race = getCalendarSchedule(m, "race", now);
+  const raceItem = { kind: "race" as const, date: m.event.startDate, time: race.startTime ?? null };
+
+  // 접수예정 대회는 접수 시작일도 추가할 수 있어서 버튼 이름으로 구분해요.
+  const { startDate, startTime } = getCalendarSchedule(m, "registration", now);
+  if (getRegistrationStatus(m, now) === "접수예정" && startDate && startDate >= today) {
+    return [
+      { ...raceItem, label: "대회일정" },
+      { kind: "registration", label: "접수일정", date: startDate, time: startTime ?? null },
+    ];
+  }
+  return [{ ...raceItem, label: "카카오톡 캘린더에" }];
+}
+
 export async function getMarathonDetail(slug: string) {
   "use cache";
   cacheLife("hours");
@@ -210,6 +238,7 @@ export async function getMarathonDetail(slug: string) {
     status: getRegistrationStatus(marathon, now),
     additionalStatus: getAdditionalRegistrationStatus(marathon, now),
     dday: getMarathonDDay(marathon.event.startDate, now),
+    calendarItems: getCalendarItems(marathon, now),
     related: getRelatedMarathons(marathon, now),
     // SEO: 검색 결과 제목 · 설명 (데이터로 자동 생성)
     seoTitle: buildMarathonTitle(marathon),

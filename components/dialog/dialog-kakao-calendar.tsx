@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { startLogin } from "@/lib/auth/start-login";
 
-// 톡캘린더 연결 창 (메인 배너에서 열려요)
+// 톡캘린더 연결 창 (메인 배너 · 대회 상세에서 열려요)
 // 비회원: 카카오 로그인 → 톡캘린더 동의 · 이미 로그인한 회원: 톡캘린더 동의만
 // ⚠️ 카카오로 로그인했어도 톡캘린더 동의는 따로 받아야 해서, 체크하라는 안내를 크게 보여줘요.
 
@@ -87,7 +87,7 @@ export function KakaoCalendarDialog({ calendar }: { calendar: KakaoCalendar }) {
         }
         description={
           isConnected
-            ? "대회 일정에서 노란 버튼을 누르면 내 톡캘린더에 추가돼요."
+            ? "대회 상세 페이지에서 노란 버튼을 누르면 내 톡캘린더에 추가돼요."
             : isGuest
               ? "카카오로 로그인하고 톡캘린더에 동의하면 끝나요."
               : "이미 로그인했어도 톡캘린더 동의는 한 번 더 필요해요."
@@ -167,8 +167,8 @@ export function KakaoCalendarDialog({ calendar }: { calendar: KakaoCalendar }) {
         ) : (
           <>
             {/* 가장 많이 놓치는 부분이라 크게 강조해요 */}
-            <div className="rounded-lg border border-[#FEE500] bg-[#FEE500]/15 p-4 text-center">
-              <p className="nanum-bold text-xs text-muted-foreground">
+            <div className="rounded-lg p-4 text-center">
+              <p className="nanum-regular text-xs text-muted-foreground">
                 카카오 동의 화면이 나오면
               </p>
               <p className="mt-1 break-keep paperlogy-semibold text-xl leading-snug">

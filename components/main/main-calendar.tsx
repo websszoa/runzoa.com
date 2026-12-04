@@ -50,8 +50,7 @@ export function MainCalendar() {
           </h2>
 
           <p className="mt-4 max-w-xl break-keep max-sm:hidden text-balance nanum-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
-            카카오톡 캘린더를 연결하면 마음에 드는 대회를 버튼 한 번으로 추가할
-            수 있어요.
+            카카오톡 캘린더에 연결하면 카톡으로 알림이 와요!
           </p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2 nanum-regular text-sm text-muted-foreground">

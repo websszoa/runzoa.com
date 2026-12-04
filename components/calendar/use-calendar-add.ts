@@ -5,19 +5,19 @@ import { toast } from "sonner";
 
 import type { KakaoCalendar } from "@/components/calendar/use-kakao-calendar";
 import {
+  type CalendarKind,
   type CalendarProgress,
   type CalendarStep,
   type SavedEntry,
   calendarKey,
 } from "@/lib/kakao/types";
 
-// 톡캘린더에 대회 추가하기 (목록에서 하나를 같이 써요)
+// 톡캘린더에 대회일 · 접수 시작일 추가하기 (대회 상세의 캘린더 추가 카드)
 // 버튼을 누르면 추가 창이 바로 열리고, 같은 창이 진행 상황 → 결과로 바뀌어요.
 
-const KIND = "race"; // 대회일
 const TIMEOUT_MS = 45_000;
 
-type AddTarget = { slug: string; name: string };
+type AddTarget = { slug: string; name: string; kind: CalendarKind };
 
 export type AddJob = {
   item: AddTarget;
@@ -61,13 +61,13 @@ export function useCalendarAdd(calendar: KakaoCalendar) {
     setJob({ item, step: "login", result: null });
     changeOpen(true);
     try {
-      const result = await requestAdd(item.slug, (step) =>
+      const result = await requestAdd(item, (step) =>
         setJob((current) => current && { ...current, step }),
       );
       if (result === "guest") {
         reconnect("guest", "로그인이 풀렸어요. 다시 로그인해 주세요.");
       } else if (result.type === "done") {
-        calendar.markAdded(calendarKey(item.slug, KIND));
+        calendar.markAdded(calendarKey(item.slug, item.kind));
         finish(result);
         // 창을 닫고 기다린 사람에게는 알림으로 알려줘요.
         if (!openRef.current) {
@@ -88,10 +88,11 @@ export function useCalendarAdd(calendar: KakaoCalendar) {
     open,
     setOpen: changeOpen,
     add,
-    /** 이 대회를 추가하는 중인지 */
-    isAdding: (slug: string) => job?.result === null && job.item.slug === slug,
-    isAdded: (slug: string) =>
-      calendar.state.status === "connected" && calendar.state.added.has(calendarKey(slug, KIND)),
+    /** 이 일정을 추가하는 중인지 */
+    isAdding: (slug: string, kind: CalendarKind) =>
+      job?.result === null && job.item.slug === slug && job.item.kind === kind,
+    isAdded: (slug: string, kind: CalendarKind) =>
+      calendar.state.status === "connected" && calendar.state.added.has(calendarKey(slug, kind)),
     isBusy: job !== null && job.result === null, // 한 번에 하나씩만 추가해요
   };
 }
@@ -100,13 +101,13 @@ export type CalendarAdd = ReturnType<typeof useCalendarAdd>;
 
 /** 서버가 한 줄씩 보내는 진행 상황을 읽고, 마지막 결과를 돌려줘요. */
 async function requestAdd(
-  slug: string,
+  { slug, kind }: AddTarget,
   onStep: (step: CalendarStep) => void,
 ): Promise<Exclude<CalendarProgress, { type: "step" }> | "guest"> {
   const response = await fetch("/kakao-calendar", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ slug, kind: KIND }),
+    body: JSON.stringify({ slug, kind }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (response.status === 401) return "guest";

@@ -95,12 +95,6 @@ export function MarathonListPage({
               href: "/marathon/tba",
               current: kind === "tba",
             },
-            {
-              label: "접수마감",
-              count: data.counts.closed,
-              href: "/marathon/closed",
-              current: kind === "closed",
-            },
           ]}
         />
       </MarathonPageHeader>

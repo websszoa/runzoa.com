@@ -10,7 +10,7 @@ import type { MyPageData } from "@/lib/mypage";
 import type { NewsletterSource } from "@/lib/newsletter";
 import { cn } from "@/lib/utils";
 
-// 뉴스레터 구독 버튼 + 구독 상태 (메인 맨 아래 · 대회 상세)
+// 뉴스레터 구독 버튼 + 구독 상태 (메인 맨 아래)
 // 서버 HTML은 항상 비회원 화면이고, 로그인 쿠키가 있을 때만 상태를 불러와요.
 // 비회원은 구독했는지 알 수 없어서 버튼만 보여줘요.
 
@@ -33,6 +33,20 @@ async function fetchStatus(): Promise<Status> {
   }
 }
 
+/** 구독 상태 (대회 상세의 한 줄 카드도 같이 써요) */
+export function useNewsletterStatus() {
+  const [status, setStatus] = useState<Status>("비회원");
+  const refresh = useCallback(async () => setStatus(await fetchStatus()), []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 로그인 쿠키는 화면이 뜬 뒤에만 읽을 수 있어요
+    if (hasLoginCookie()) setStatus("확인 중");
+    void refresh();
+  }, [refresh]);
+
+  return { status, refresh };
+}
+
 export function NewsletterSubscribe({
   source,
   label,
@@ -42,14 +56,7 @@ export function NewsletterSubscribe({
   label: string; // 구독하기 전 버튼 이름
   className?: string;
 }) {
-  const [status, setStatus] = useState<Status>("비회원");
-  const refresh = useCallback(async () => setStatus(await fetchStatus()), []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 로그인 쿠키는 화면이 뜬 뒤에만 읽을 수 있어요
-    if (hasLoginCookie()) setStatus("확인 중");
-    void refresh();
-  }, [refresh]);
+  const { status, refresh } = useNewsletterStatus();
 
   const arrow = (
     <ArrowRight

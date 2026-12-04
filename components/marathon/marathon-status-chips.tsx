@@ -13,7 +13,6 @@ const STATUS_TOOLTIPS: Record<string, string> = {
   접수중: "현재 접수하고 있어요.",
   접수예정: "접수 날짜가 나왔어요!",
   접수미정: "아직 접수 날짜가 안 나왔어요.",
-  접수마감: "아쉽게도 접수가 끝났어요.",
 };
 
 export type StatusChip = {
@@ -28,7 +27,6 @@ const CURRENT_CLASS: Record<string, string> = {
   접수중: "border-brand/30 bg-brand/10",
   접수예정: "border-blue-500/30 bg-blue-500/10",
   접수미정: "border-emerald-600/30 bg-emerald-600/10",
-  접수마감: "border-gray-400/40 bg-gray-400/15",
 };
 
 const CHIP_CLASS =

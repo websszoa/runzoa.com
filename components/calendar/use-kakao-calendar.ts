@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { hasLoginCookie } from "@/lib/auth/login-cookie";
 import type { CalendarStatus } from "@/lib/kakao/types";
 
-// 톡캘린더 연결 상태 (메인 배너 · 목록의 추가 버튼 · 연결 창이 같이 써요)
+// 톡캘린더 연결 상태 (메인 배너 · 대회 상세 · 연결 창이 같이 써요)
 // 서버 HTML은 항상 비회원 화면이고, 로그인 쿠키가 있을 때만 상태를 불러와요.
 
 export type CalendarState =
@@ -63,6 +63,8 @@ export function useKakaoCalendar(enabled = true) {
         toast.success("톡캘린더가 연결됐어요.", {
           id: "calendar-status",
         });
+        // 대회 상세에서 연결했으면 누르던 카드로 돌아가요.
+        document.getElementById("detail-calendar")?.scrollIntoView({ block: "center" });
       } else {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- 주소의 결과 값은 화면이 뜬 뒤에만 읽을 수 있어요
         openDialog(FAIL_MESSAGES[result] ?? FAIL_MESSAGES.failed);

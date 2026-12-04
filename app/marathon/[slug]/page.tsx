@@ -9,6 +9,7 @@ import { DetailNotice } from "@/components/detail/detail-notice";
 import { DetailRelated } from "@/components/detail/detail-related";
 import { DetailReviews } from "@/components/detail/detail-reviews";
 import { DetailRegistration } from "@/components/detail/detail-registration";
+import { DetailSocial } from "@/components/detail/detail-social";
 import { DetailTitle } from "@/components/detail/detail-title";
 import { APP_NAME, APP_SITE_URL, getMarathonCoverUrl } from "@/lib/constants";
 import { formatMonthLabel, getRunningMarathons } from "@/lib/marathons";
@@ -102,6 +103,10 @@ export default async function MarathonDetailPage({ params }: PageProps<"/maratho
         </div>
         <div className="order-3 lg:col-span-3">
           <DetailRegistration data={data} />
+          {/* 인스타그램 · 토스 · 뉴스레터 */}
+          <div className="mt-4">
+            <DetailSocial />
+          </div>
         </div>
         <div className="order-4 lg:col-span-3">
           <DetailLocation
