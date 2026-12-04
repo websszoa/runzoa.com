@@ -46,7 +46,7 @@ export function MainNewsletter() {
               러닝 소식을 놓치지 마세요!
             </h2>
 
-            <p className="mt-4 max-w-xl break-keep nanum-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
+            <p className="mt-4 max-w-xl break-keep max-sm:hidden nanum-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
               새로운 대회 일정부터 접수 오픈 소식까지, 런조아가 필요한 정보만
               한눈에 정리해 드려요.
             </p>

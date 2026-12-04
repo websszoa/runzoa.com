@@ -49,7 +49,7 @@ export function MainCalendar() {
             대회 일정을 카톡 캘린더에 담으세요!
           </h2>
 
-          <p className="mt-4 max-w-xl break-keep text-balance nanum-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
+          <p className="mt-4 max-w-xl break-keep max-sm:hidden text-balance nanum-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
             카카오톡 캘린더를 연결하면 마음에 드는 대회를 버튼 한 번으로 추가할
             수 있어요.
           </p>

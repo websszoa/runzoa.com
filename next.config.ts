@@ -36,6 +36,7 @@ function getSlugsWithoutCover(): string[] {
 }
 
 const nextConfig: NextConfig = {
+  devIndicators: false, // 개발 화면 왼쪽 아래의 Next.js 버튼 숨기기 (오류 창은 그대로 떠요)
   env: { SLUGS_WITHOUT_COVER: getSlugsWithoutCover().join(",") },
   async redirects() {
     return LEGACY_REDIRECTS.map((rule) => ({ ...rule, permanent: true }));

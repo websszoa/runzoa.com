@@ -51,7 +51,7 @@ export async function MainHero() {
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-size-[48px_48px] bg-position-[0_-1px] opacity-35 mask-[linear-gradient(to_bottom,black,transparent_85%)]"
       />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-10 sm:px-6 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:px-8 lg:py-20">
         {/* 왼쪽: 제목 + 검색 */}
         <div className="max-w-3xl">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1.5 nanum-regular text-sm text-muted-foreground">
@@ -61,7 +61,7 @@ export async function MainHero() {
 
           <h1
             id="main-hero-title"
-            className="break-keep paperlogy-semibold text-balance text-5xl leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
+            className="break-keep paperlogy-semibold text-balance text-[clamp(2.25rem,12vw,3rem)] leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
           >
             달리고 싶은 <br />
             마라톤 대회를 찾는

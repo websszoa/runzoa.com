@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 
 import { MainCalendar } from "@/components/main/main-calendar";
+import { MainEvent } from "@/components/main/main-event";
 import { MainHero } from "@/components/main/main-hero";
 import { MainNewsletter } from "@/components/main/main-newsletter";
 import { MainOpenRegistration } from "@/components/main/main-open-registration";
 import { MainRegistrationSoon } from "@/components/main/main-registration-soon";
+import { MainInstagram, MainToss } from "@/components/main/main-social-banner";
 import { MainThisMonth } from "@/components/main/main-this-month";
 import { MainRegistrationTba } from "@/components/main/main-registration-tba";
 
@@ -21,8 +23,11 @@ export default function Home() {
       {/* h1은 MainHero 안에 있어요. 페이지당 h1은 하나만 사용하세요 */}
       <main className="flex-1">
         <MainHero />
+        <MainEvent />
         <MainOpenRegistration />
+        <MainInstagram />
         <MainRegistrationSoon />
+        <MainToss />
         <MainRegistrationTba />
         <MainCalendar />
         <MainThisMonth />

@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthStatusToast } from "@/components/auth/auth-status-toast";
+import { PageBottomNav } from "@/components/page/page-bottom-nav";
 import { PageHeader } from "@/components/page/page-header";
 import { PageFooter } from "@/components/page/page-footer";
 import {
@@ -130,10 +131,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          {/* 헤더·푸터는 여기서 한 번만. 각 page.tsx에는 넣지 마세요 */}
+          {/* 헤더·푸터·하단 메뉴는 여기서 한 번만. 각 page.tsx에는 넣지 마세요 */}
           <PageHeader />
           {children}
           <PageFooter />
+          <PageBottomNav />
           <Toaster
             position="top-center"
             toastOptions={{

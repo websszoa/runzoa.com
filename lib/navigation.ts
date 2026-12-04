@@ -11,6 +11,7 @@ import {
   FilePenLine,
   FileText,
   Flame,
+  House,
   Info,
   LocateFixed,
   Mail,
@@ -56,6 +57,12 @@ export const SERVICE_MENU: NavItem[] = [
     icon: CalendarClock,
     textClass: "text-emerald-600 dark:text-emerald-400",
   },
+];
+
+// 모바일 하단 메뉴 (홈 · 접수중 · 접수예정 · 접수미정)
+export const BOTTOM_MENU: NavItem[] = [
+  { label: "홈", href: "/", icon: House },
+  ...SERVICE_MENU.filter((item) => item.href !== "/marathon"),
 ];
 
 // 사이드 시트 메뉴 한 줄의 모양 (링크와 로그인 · 로그아웃 버튼이 같이 써요)
