@@ -29,13 +29,16 @@ export function MainListItem({
     <Link
       href={`/marathon/${item.slug}`}
       className={cn(
-        "group flex min-h-20 min-w-0 items-center gap-4 px-4 py-3.5 transition-colors sm:px-5",
+        "group flex min-h-20 min-w-0 items-center gap-2.5 px-3 py-3.5 transition-colors sm:gap-4 sm:px-5",
         t.rowHover,
       )}
     >
-      {/* 날짜 */}
-      <time dateTime={item.startDate} className="w-[74px] shrink-0 border-r pr-4 text-center">
-        <span className={cn("block paperlogy-semibold text-lg tabular-nums", t.text)}>
+      {/* 날짜 (모바일에서는 제목이 덜 잘리게 좁게) */}
+      <time
+        dateTime={item.startDate}
+        className="w-[54px] shrink-0 border-r pr-1.5 text-center sm:w-[74px] sm:pr-4"
+      >
+        <span className={cn("block paperlogy-semibold text-base tabular-nums sm:text-lg", t.text)}>
           {item.startDate.slice(5).replace("-", ".")}
         </span>
         <span className="block nanum-regular text-[11px] text-muted-foreground">

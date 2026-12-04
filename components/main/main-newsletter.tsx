@@ -41,7 +41,7 @@ export function MainNewsletter() {
 
             <h2
               id="main-newsletter-title"
-              className="mt-6 paperlogy-semibold text-3xl leading-[1.15] tracking-tight text-balance sm:text-5xl"
+              className="mt-6 break-keep paperlogy-semibold text-3xl leading-[1.15] tracking-tight text-balance sm:text-5xl"
             >
               러닝 소식을 놓치지 마세요!
             </h2>

@@ -5,11 +5,6 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { ArrowRight, CalendarDays, LayoutGrid, List } from "lucide-react";
 import type { MarathonListData } from "@/lib/marathons";
-import { CalendarAddDialog } from "@/components/dialog/dialog-calendar-add";
-import { KakaoCalendarButton } from "@/components/calendar/kakao-calendar-button";
-import { KakaoCalendarDialog } from "@/components/dialog/dialog-kakao-calendar";
-import { useCalendarAdd } from "@/components/calendar/use-calendar-add";
-import { useKakaoCalendar } from "@/components/calendar/use-kakao-calendar";
 import { MarathonCard } from "@/components/marathon/marathon-card";
 import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
 import {
@@ -30,7 +25,6 @@ export function MarathonExplorer({
   countLabel = "대회가",
   flatLabel,
   tone = "brand",
-  showCalendar = false,
 }: {
   items: MarathonListData[];
   today: string; // "2026-12-02" (한국 시간, 서버에서 계산)
@@ -38,12 +32,8 @@ export function MarathonExplorer({
   countLabel?: string; // "현재 ○○ 102개 있습니다"의 ○○
   flatLabel?: string; // 있으면 월별로 묶지 않고 한 상자로 (예: "마감이 가까운 순")
   tone?: SectionTone;
-  showCalendar?: boolean; // 대회마다 톡캘린더 추가 버튼 (톡캘린더를 연결한 회원에게만 보여요)
 }) {
   const t = TONES[tone];
-  const calendar = useKakaoCalendar(showCalendar);
-  const adder = useCalendarAdd(calendar);
-  const canAdd = showCalendar && calendar.state.status === "connected";
   const [view, setView] = useState<ViewMode>("list");
 
   // 1) 화면이 뜬 뒤 주소의 보기 방식을 읽어요.
@@ -82,18 +72,11 @@ export function MarathonExplorer({
 
   return (
     <div>
-      {showCalendar && (
-        <>
-          <KakaoCalendarDialog calendar={calendar} />
-          <CalendarAddDialog adder={adder} />
-        </>
-      )}
-
       {/* 제목 · 보기 전환 (runzoa.com 마라톤 리스트와 같은 모양) */}
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h2 className="paperlogy-semibold text-2xl">{title}</h2>
-          <p className="mt-1 nanum-regular text-sm text-muted-foreground">
+          <p className="mt-1 break-keep nanum-regular text-sm text-muted-foreground">
             오늘은 {formatToday(today)}입니다. 현재 {countLabel}{" "}
             <strong className={cn("nanum-bold", t.text)}>
               {items.length.toLocaleString("ko-KR")}
@@ -105,7 +88,7 @@ export function MarathonExplorer({
         <div
           role="group"
           aria-label="보기 방식"
-          className="flex rounded-full border bg-background p-1"
+          className="flex w-fit shrink-0 self-end rounded-full border bg-background p-1"
         >
           <ViewButton
             active={view === "list"}
@@ -184,45 +167,16 @@ export function MarathonExplorer({
                 {view === "list" ? (
                   <MarathonRowList>
                     {groupItems.map((item) => (
-                      <li
-                        key={item.slug}
-                        className="relative min-w-0 bg-background [--calendar-gap:20px]"
-                      >
-                        <MarathonListItem
-                          item={item}
-                          tone={tone}
-                          hasAction={canAdd}
-                        />
-                        {/* 줄 전체가 링크라서 버튼은 링크 밖에 두고, 비워둔 자리 위에 올려요.
-                            디데이 버튼과의 간격은 위 <li>의 --calendar-gap 숫자만 바꾸면 돼요 */}
-                        {canAdd && !item.cancelled && (
-                          <KakaoCalendarButton
-                            item={item}
-                            adder={adder}
-                            variant="row"
-                            className="absolute right-2 bottom-2 size-14 sm:inset-y-0 sm:right-[calc(56px+var(--calendar-gap))] sm:my-auto sm:h-16 sm:w-12"
-                          />
-                        )}
+                      <li key={item.slug} className="min-w-0 bg-background">
+                        <MarathonListItem item={item} tone={tone} />
                       </li>
                     ))}
                   </MarathonRowList>
                 ) : (
-                  <ol className="grid gap-4 p-4 sm:p-5 xl:grid-cols-2">
+                  <ol className="grid grid-cols-1 gap-4 p-4 sm:p-5 xl:grid-cols-2">
                     {groupItems.map((item) => (
                       <li key={item.slug}>
-                        <MarathonCard
-                          item={item}
-                          action={
-                            canAdd &&
-                            !item.cancelled && (
-                              <KakaoCalendarButton
-                                item={item}
-                                adder={adder}
-                                variant="badge"
-                              />
-                            )
-                          }
-                        />
+                        <MarathonCard item={item} />
                       </li>
                     ))}
                   </ol>

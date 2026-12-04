@@ -9,7 +9,7 @@ import { useKakaoCalendar } from "@/components/calendar/use-kakao-calendar";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 // 메인 톡캘린더 배너의 버튼 (누르면 연결 창이 열려요)
-// 연결하고 나면 추가 버튼이 있는 대회 일정 페이지로 가요.
+// 연결하고 나면 이 페이지로 돌아와서 결과를 알려줘요.
 
 const LIST_HREF = "/marathon";
 // shadcn Button 위에 덧입히는 배너 버튼 모양 (뉴스레터 구독 버튼과 같은 크기)
@@ -71,7 +71,7 @@ export function KakaoCalendarConnect() {
           )}
         </div>
       )}
-      <KakaoCalendarDialog calendar={calendar} next={LIST_HREF} />
+      <KakaoCalendarDialog calendar={calendar} />
     </>
   );
 }

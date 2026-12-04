@@ -1,26 +1,22 @@
 import { ClipboardList } from "lucide-react";
 
-// 대회 상세 — 참가 안내 (데이터의 details, 없으면 info.memo)
+// 대회 상세 — 참가 안내 (데이터의 details + 환불 정책)
 // 참가 자격, 제한시간, 필수 장비, 기부 안내 등 대회마다 다른 정보라서
 // "○○ 마라톤 제한시간" 같은 구체적인 검색어에 도움이 돼요.
 // 주의사항과 같은 디자인이고, 둘 다 없는 대회는 보여주지 않아요.
 
-/** 문장 단위로 나눠서 항목 목록으로 보여줘요. ("…합니다. …입니다." → 2개) */
-function splitSentences(text: string): string[] {
-  return text
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-/** 참가 안내 항목: details가 있으면 그대로, 없으면 memo를 문장 단위로 */
+/**
+ * 참가 안내 항목: details를 그대로 보여줘요.
+ * 환불 정책은 마지막에 붙이고, details에 환불 내용이 이미 있으면 붙이지 않아요.
+ */
 export function getGuideItems(
   details: string[] | null | undefined,
-  memo: string | null | undefined,
+  refundPolicy: string | null | undefined,
 ): string[] {
   const items = (details ?? []).map((s) => s.trim()).filter(Boolean);
-  if (items.length > 0) return items;
-  return memo ? splitSentences(memo) : [];
+  const hasRefund = items.some((item) => item.includes("환불"));
+  const policy = refundPolicy?.trim();
+  return policy && !hasRefund ? [...items, `환불 안내 : ${policy}`] : items;
 }
 
 export function DetailGuide({ items }: { items: string[] }) {

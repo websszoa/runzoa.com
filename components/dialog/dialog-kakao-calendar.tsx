@@ -14,17 +14,11 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { startLogin } from "@/lib/auth/start-login";
 
-// 톡캘린더 연결 창 (메인 배너에서 열고, 목록에서 추가하다가 연결이 끊겼을 때도 열려요)
+// 톡캘린더 연결 창 (메인 배너에서 열려요)
 // 비회원: 카카오 로그인 → 톡캘린더 동의 · 이미 로그인한 회원: 톡캘린더 동의만
 // ⚠️ 카카오로 로그인했어도 톡캘린더 동의는 따로 받아야 해서, 체크하라는 안내를 크게 보여줘요.
 
-export function KakaoCalendarDialog({
-  calendar,
-  next,
-}: {
-  calendar: KakaoCalendar;
-  next?: string; // 연결한 뒤 갈 주소 (없으면 보던 페이지)
-}) {
+export function KakaoCalendarDialog({ calendar }: { calendar: KakaoCalendar }) {
   const { state, refresh, reset, dialogOpen, setDialogOpen, notice } = calendar;
   const [movingSince, setMovingSince] = useState<number | null>(null);
   const [disconnecting, setDisconnecting] = useState(false);
@@ -46,7 +40,7 @@ export function KakaoCalendarDialog({
     );
     startUrl.searchParams.set(
       "next",
-      next ?? `${window.location.pathname}${window.location.search}`,
+      `${window.location.pathname}${window.location.search}`, // 연결한 뒤 보던 페이지로
     );
     try {
       if (state.status === "guest") {

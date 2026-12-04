@@ -16,6 +16,15 @@ export type AdditionalRegistration = {
   memo?: string | null;
 };
 
+/** 접수 차수: 얼리버드 · 정규 접수처럼 나눠 받는 일정 (안내용이고, 접수 상태는 registration 날짜로 계산해요) */
+export type RegistrationRound = {
+  name: string;
+  startDate: string;
+  startTime?: string | null;
+  endDate?: string | null;
+  endTime?: string | null;
+};
+
 /** 대회 당일 일정: { "06:30": "집결" } 또는 날짜별 { "2026-12-05": { "06:30": "집결" } } */
 export type EventSchedule = Record<string, string | Record<string, string>>;
 
@@ -29,7 +38,6 @@ export type Marathon = {
     park?: string | null;
     souvenir?: string | null;
     program?: string | null;
-    memo?: string | null;
   };
   event: {
     startDate: string; // "2026-04-02"
@@ -49,6 +57,7 @@ export type Marathon = {
     status: string | null;
     currency?: string | null;
     price: Record<string, number | string | null> | null;
+    rounds?: RegistrationRound[] | null;
     additional?: AdditionalRegistration | AdditionalRegistration[] | null;
     refund?: { endDate: string | null; policy: string | null } | null;
   };
@@ -61,7 +70,7 @@ export type Marathon = {
     latitude?: number | null;
     longitude?: number | null;
   };
-  details?: string[] | null; // 참가 안내 항목 (없으면 info.memo를 보여줘요)
+  details?: string[] | null; // 참가 안내 항목 (한 줄에 하나씩)
   hosts?: {
     organizer: string | null;
     manager: string | null;

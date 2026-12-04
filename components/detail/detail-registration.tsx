@@ -34,15 +34,16 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
     (entry): entry is [string, number | string] => entry[1] !== null,
   );
   const schedule = Object.entries(event.schedule ?? {});
+  const rounds = registration.rounds ?? [];
   const additionals = getAdditionalRegistrations(marathon);
-  const refund = registration.refund;
-  const hasRefund = Boolean(refund?.endDate || refund?.policy);
+  const refundEndDate = registration.refund?.endDate; // 환불 정책은 참가 안내에 나와요
   const hasRegistrationInfo = Boolean(
     registration.startDate ||
       registration.endDate ||
+      rounds.length > 0 ||
       prices.length > 0 ||
       additionals.length > 0 ||
-      hasRefund,
+      refundEndDate,
   );
   const additionalOpen = additionalStatus === "접수중";
 
@@ -162,13 +163,47 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
                       ? "선착순 마감"
                       : "-"}
                 </Line>
+                {refundEndDate && (
+                  <Line color="text-amber-400">환불 마감 : {formatMarathonDate(refundEndDate)}</Line>
+                )}
               </div>
+
+              {/* 접수 차수 (얼리버드 · 정규 접수 등) */}
+              {rounds.length > 0 && (
+                <div className="mt-6 overflow-hidden rounded-xl border bg-muted/20 text-sm">
+                  <dl className="divide-y">
+                    {rounds.map((round) => (
+                      <div
+                        key={round.name}
+                        className="grid grid-cols-[118px_minmax(0,1fr)] sm:grid-cols-[130px_minmax(0,1fr)]"
+                      >
+                        <dt className="flex items-center justify-center border-r px-2 py-2.5 text-center text-sm break-keep text-muted-foreground">
+                          {round.name}
+                        </dt>
+                        <dd className="min-w-0 px-3 py-2.5 text-right text-sm leading-5 break-keep text-muted-foreground">
+                          {formatRoundDate(round.startDate)}
+                          {round.startTime ? ` · ${round.startTime}` : !round.endDate && "부터"}
+                          {round.endDate && (
+                            <span className="block">
+                              ~ {formatRoundDate(round.endDate)}
+                              {round.endTime && ` · ${round.endTime}`}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
 
               {prices.length > 0 && (
                 <div className="mt-6 overflow-hidden rounded-xl border bg-muted/20 text-sm">
                   <dl className="divide-y">
                     {prices.map(([distance, price]) => (
-                      <div key={distance} className="grid grid-cols-[130px_minmax(0,1fr)]">
+                      <div
+                        key={distance}
+                        className="grid grid-cols-[118px_minmax(0,1fr)] sm:grid-cols-[130px_minmax(0,1fr)]"
+                      >
                         <dt className="flex items-center justify-center border-r px-2 py-2.5 text-center text-sm text-muted-foreground">
                           {distance}
                         </dt>
@@ -212,16 +247,6 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
                   )}
                 </div>
               ))}
-
-              {hasRefund && refund && (
-                <div className="mt-6 rounded-xl border bg-muted/20 px-4 py-3 text-sm text-muted-foreground">
-                  <h3 className="nanum-bold text-foreground">환불 안내</h3>
-                  {refund.endDate && (
-                    <p className="mt-1">환불 신청 마감 : {formatMarathonDate(refund.endDate)}</p>
-                  )}
-                  {refund.policy && <p className="mt-1 break-keep leading-5">{refund.policy}</p>}
-                </div>
-              )}
             </>
           ) : (
             <Empty>등록된 접수 정보가 없습니다.</Empty>
@@ -278,6 +303,11 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
       </section>
     </div>
   );
+}
+
+/** "2월 1일(월)" — 좁은 화면에서 줄이 바뀌지 않게 연도는 빼요 */
+function formatRoundDate(date: string) {
+  return formatMarathonDate(date).replace(/^\d+년 /, "");
 }
 
 function Line({ color, children }: { color: string; children: React.ReactNode }) {

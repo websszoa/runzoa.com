@@ -73,7 +73,7 @@ export function MainRegistrationList({
           </Badge>
           <h2
             id={id}
-            className="mt-2 paperlogy-semibold text-balance text-3xl leading-[1.15] tracking-tight sm:text-5xl"
+            className="mt-2 break-keep paperlogy-semibold text-balance text-3xl leading-[1.15] tracking-tight sm:text-5xl"
           >
             {title}
           </h2>

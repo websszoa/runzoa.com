@@ -60,10 +60,10 @@ export function MarathonPageHeader({
             </ol>
           </nav>
 
-          <h1 className="paperlogy-semibold text-balance text-4xl leading-[1.2] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="break-keep paperlogy-semibold text-balance text-4xl leading-[1.2] tracking-tight sm:text-5xl lg:text-6xl">
             {heading}
           </h1>
-          <p className="mt-5 max-w-3xl break-keep barun-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
+          <p className="mt-5 max-w-3xl break-keep nanum-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
             {description}
           </p>
 

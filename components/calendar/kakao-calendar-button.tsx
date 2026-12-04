@@ -5,8 +5,9 @@ import { CalendarPlus, Check, LoaderCircle } from "lucide-react";
 import type { MarathonListData } from "@/lib/marathons";
 import type { CalendarAdd } from "@/components/calendar/use-calendar-add";
 
-// 대회마다 나오는 톡캘린더 추가 버튼 (대회일을 추가해요)
-// row: 목록의 D-day·화살표 왼쪽 (글씨 + 동그라미) · badge: 카드의 D-day 배지 옆
+// 톡캘린더 추가 버튼 (대회일을 추가해요)
+// ⚠️ 지금은 쓰는 곳이 없어요. 목록에서는 뺐고, 대회 상세 페이지에 넣을 예정이에요.
+// row: 글씨 + 동그라미 · badge: 배지 모양
 // 톡캘린더를 연결한 회원에게만 보이고, 누르면 추가 창(dialog-calendar-add.tsx)이 열려요.
 
 export function KakaoCalendarButton({

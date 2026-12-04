@@ -73,7 +73,10 @@ export default async function MarathonDetailPage({ params }: PageProps<"/maratho
   const { marathon } = data;
   const { location } = marathon;
   const reviews = getRaceReviews(marathon.slug);
-  const guideItems = getGuideItems(marathon.details, marathon.info.memo);
+  const guideItems = getGuideItems(
+    marathon.details,
+    marathon.registration.refund?.policy,
+  );
 
   return (
     <main className="w-full flex-1">
@@ -127,7 +130,7 @@ export default async function MarathonDetailPage({ params }: PageProps<"/maratho
         <div className="order-6 lg:col-span-3">
           <DetailRelated related={data.related} />
         </div>
-        {/* 참가 안내 (details 또는 메모가 있는 대회만) → 주의사항 (모든 대회 공통) */}
+        {/* 참가 안내 (details나 환불 정책이 있는 대회만) → 주의사항 (모든 대회 공통) */}
         {guideItems.length > 0 && (
           <div className="order-7 lg:col-span-3">
             <DetailGuide items={guideItems} />

@@ -32,7 +32,6 @@ FONTS = {
     "paperlogy-medium": ("Paperlogy", 500),
     "paperlogy-semibold": ("Paperlogy", 600),
     "paperlogy-black": ("Paperlogy", 900),
-    "barun-regular": ("NanumBarunGothic", 400),
 }
 PRELOAD = "nanum-regular"  # 첫 화면 본문 글꼴 (app/layout.tsx에서 미리 받아요)
 

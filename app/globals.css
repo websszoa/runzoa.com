@@ -9,7 +9,6 @@
    Fonts (원본: assets/fonts · 나눈 파일: public/fonts · 글꼴 추가: scripts/split-fonts.py)
    - NanumSquareNeo: 본문 (font-sans 기본값)
    - Paperlogy: 제목 (font-heading)
-   - NanumBarunGothic: 필요한 곳에 클래스로 사용 (barun-regular 등 · 한자는 빠져 있어요)
    - 클래스로 바로 사용: <p className="nanum-light">
    ========================================================== */
 
@@ -43,12 +42,6 @@
 @utility paperlogy-black {
   font-family: "Paperlogy", sans-serif;
   font-weight: 900;
-}
-
-/* 폰트 클래스: barun-regular */
-@utility barun-regular {
-  font-family: "NanumBarunGothic", sans-serif;
-  font-weight: 400;
 }
 
 @theme inline {

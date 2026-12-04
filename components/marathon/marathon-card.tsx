@@ -23,13 +23,7 @@ import { cn } from "@/lib/utils";
 // 대회 카드 (카드 보기) — runzoa.com 카드와 같은 디자인
 // 포스터 썸네일 + 일정·접수·장소·종목·가격·규모 6줄. <li> 안에 넣어서 사용하세요.
 
-export function MarathonCard({
-  item,
-  action,
-}: {
-  item: MarathonListData;
-  action?: React.ReactNode; // 배지 줄 끝 (톡캘린더 추가 버튼)
-}) {
+export function MarathonCard({ item }: { item: MarathonListData }) {
   const [src, setSrc] = useState(() => getMarathonCoverUrl(item.slug));
   const [imageLoading, setImageLoading] = useState(true);
   const href = `/marathon/${item.slug}`;
@@ -61,7 +55,6 @@ export function MarathonCard({
           {statusLabel && (
             <Badge className={cn("nanum-bold", getBadgeColor(statusLabel))}>{statusLabel}</Badge>
           )}
-          {action}
         </div>
 
         <div className="grid grid-cols-[104px_minmax(0,1fr)] gap-4 sm:grid-cols-[120px_minmax(0,1fr)]">

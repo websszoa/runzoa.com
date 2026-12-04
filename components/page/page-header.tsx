@@ -51,7 +51,7 @@ export function PageHeader() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-3 py-2 barun-regular text-sm transition-colors hover:bg-muted",
+                "rounded-md px-3 py-2 nanum-regular text-sm transition-colors hover:bg-muted",
                 item.textClass ?? "text-muted-foreground hover:text-foreground",
               )}
             >

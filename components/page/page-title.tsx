@@ -26,7 +26,7 @@ export function PageTitle({
           <Icon aria-hidden="true" className="size-5" />
         </div>
         <p className="mt-5 paperlogy-semibold text-xs tracking-[0.18em] text-brand">{eyebrow}</p>
-        <h1 className="mt-2 -ml-0.5 paperlogy-semibold text-3xl tracking-tight sm:text-5xl">{title}</h1>
+        <h1 className="mt-2 -ml-0.5 break-keep paperlogy-semibold text-3xl tracking-tight sm:text-5xl">{title}</h1>
         <p className="mt-4 break-keep nanum-regular text-sm leading-6 text-muted-foreground sm:text-[15px]">
           {description}
         </p>

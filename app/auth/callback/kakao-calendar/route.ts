@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
   const { origin } = request.nextUrl;
   const saved = readCookie(request.cookies.get(KAKAO_CALENDAR_COOKIE)?.value);
 
-  const url = new URL(getSafeNext(saved?.next ?? "/marathon", origin), origin);
+  const url = new URL(getSafeNext(saved?.next ?? "/", origin), origin);
   url.searchParams.set("calendar", await connect(request, saved));
 
   const response = NextResponse.redirect(url);

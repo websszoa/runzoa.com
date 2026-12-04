@@ -54,14 +54,14 @@ export async function MainHero() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:px-8 lg:py-20">
         {/* 왼쪽: 제목 + 검색 */}
         <div className="max-w-3xl">
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1.5 barun-regular text-sm text-muted-foreground">
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1.5 nanum-regular text-sm text-muted-foreground">
             <Sparkles aria-hidden="true" className="size-3.5 text-brand" />
             {APP_SLOGAN}
           </p>
 
           <h1
             id="main-hero-title"
-            className="paperlogy-semibold text-balance text-5xl leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
+            className="break-keep paperlogy-semibold text-balance text-5xl leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
           >
             달리고 싶은 <br />
             마라톤 대회를 찾는
