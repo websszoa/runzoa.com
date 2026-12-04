@@ -1,0 +1,33 @@
+{
+  "title": ["댓글만 남겨도,", "무료 참가권 {total}장의 기회!"],
+  "description": "이벤트 게시물에 좋아요를 누르고, 참가하고 싶은 종목을 댓글로 남겨 주세요. 추첨으로 무료 참가권을 드려요.",
+  "events": [
+    {
+      "name": "부산 다대포 마라톤",
+      "raceDate": "2027-03-14",
+      "region": "부산",
+      "tickets": 10,
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-15",
+      "href": "https://www.instagram.com/p/DgbvmH4Hy96"
+    },
+    {
+      "name": "전북 3.1절 마라톤",
+      "raceDate": "2027-02-28",
+      "region": "전북",
+      "tickets": 12,
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-15",
+      "href": "https://www.instagram.com/p/DgQpWecEiQy"
+    },
+    {
+      "name": "제24회 동계국제마라톤",
+      "raceDate": "2027-02-27",
+      "region": "서울",
+      "tickets": 5,
+      "startDate": "2026-11-24",
+      "endDate": "2026-12-15",
+      "href": "https://www.instagram.com/p/DgHA7uUn1K5"
+    }
+  ]
+}

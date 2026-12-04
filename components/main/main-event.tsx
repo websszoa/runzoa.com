@@ -1,12 +1,17 @@
 import { cacheLife } from "next/cache";
 import { ArrowRight, Gift, Heart, MessageCircle } from "lucide-react";
 
-import { type InstagramEvent, getActiveInstagramEvents } from "@/lib/instagram-events";
+import {
+  EVENT_DESCRIPTION,
+  type InstagramEvent,
+  getActiveInstagramEvents,
+  getEventTitle,
+} from "@/lib/instagram-events";
 import { cn } from "@/lib/utils";
 
 // 메인 "접수중" 위: 인스타그램 무료 참가권 이벤트 배너
 // 예전 runzoa.com의 빨간 배너(main-promo-banner)와 같은 디자인이에요. 러너 애니메이션은 app/globals.css
-// 이벤트는 lib/instagram-events.ts에서 추가해요. 진행 중인 이벤트가 없으면 나오지 않아요.
+// 이벤트와 문구는 data/events.json에서 고쳐요. 진행 중인 이벤트가 없으면 나오지 않아요.
 
 const STEP =
   "inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 nanum-regular text-sm";
@@ -67,13 +72,14 @@ export async function MainEvent() {
             id="main-event-title"
             className="mt-5 break-keep paperlogy-semibold text-3xl leading-tight tracking-tight sm:text-4xl xl:text-5xl"
           >
-            댓글만 남겨도,
-            <br />
-            무료 참가권 {total}장의 기회!
+            {getEventTitle(total).map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </h2>
           <p className="mt-4 max-w-xl break-keep nanum-regular text-sm leading-6 text-white/90 max-sm:hidden sm:text-[15px]">
-            이벤트 게시물에 좋아요를 누르고, 참가하고 싶은 종목을 댓글로 남겨 주세요. 추첨으로
-            무료 참가권을 드려요.
+            {EVENT_DESCRIPTION}
           </p>
           <div className="mt-5 flex flex-wrap gap-2 sm:mt-7">
             <span className={STEP}>
