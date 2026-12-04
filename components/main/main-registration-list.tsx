@@ -14,6 +14,7 @@ import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
 export type RegistrationListItem = {
   item: MarathonListData; // 서버에서 toListData()로 만든 값
   sideLabel: string; // 오른쪽 작은 글씨 ("마감 D-3", "접수 D-5" 등)
+  openingLabel?: string; // 종목 대신 보여줄 접수 시작 날짜 (접수예정 섹션)
   badge?: string; // 대회마다 배지를 다르게 할 때 (없으면 섹션 badge 사용)
 };
 
@@ -120,12 +121,13 @@ export function MainRegistrationList({
               )
             }
           >
-            {items.map(({ item, sideLabel, badge: itemBadge }) => (
+            {items.map(({ item, sideLabel, openingLabel, badge: itemBadge }) => (
               <li key={item.slug} className="min-w-0 bg-background">
                 <MainListItem
                   item={item}
                   badge={itemBadge ?? badge}
                   sideLabel={sideLabel}
+                  openingLabel={openingLabel}
                   tone={tone}
                 />
               </li>

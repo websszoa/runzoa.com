@@ -4,6 +4,9 @@ import { Smartphone } from "lucide-react";
 import { MainRegistrationList } from "@/components/main/main-registration-list";
 import { APP_TOSS_URL } from "@/lib/constants";
 import {
+  type Marathon,
+  formatMarathonDate,
+  getActiveRegistration,
   getKoreanToday,
   getOpeningLabel,
   getUpcomingRegistrations,
@@ -26,8 +29,17 @@ async function getUpcomingRegistrationData() {
     items: list.slice(0, MAX_ITEMS).map((marathon) => ({
       item: toListData(marathon, now),
       sideLabel: getOpeningLabel(marathon, now),
+      openingLabel: getOpeningDate(marathon, now),
     })),
   };
+}
+
+/** "12월 10일(목) 14:00 접수 시작" (추가 접수가 있으면 추가 접수 날짜) */
+function getOpeningDate(marathon: Marathon, now: number): string | undefined {
+  const { startDate, startTime } = getActiveRegistration(marathon, now);
+  if (!startDate) return undefined;
+  const date = formatMarathonDate(startDate).replace(/^\d+년 /, "");
+  return `${date}${startTime ? ` ${startTime}` : ""} 접수 시작`;
 }
 
 export async function MainRegistrationSoon() {

@@ -10,6 +10,7 @@ import {
   Gift,
   Handshake,
   ListChecks,
+  Mail,
   MapPin,
   Phone,
   Tag,
@@ -114,6 +115,18 @@ export function DetailInfo({ data }: { data: MarathonDetailData }) {
           className="underline underline-offset-4 hover:text-brand"
         >
           {hosts.phone}
+        </a>
+      ),
+    },
+    hosts?.email && {
+      icon: <Mail className="size-4 shrink-0 text-blue-500" />,
+      label: "이메일",
+      value: (
+        <a
+          href={`mailto:${hosts.email}`}
+          className="wrap-anywhere underline underline-offset-4 hover:text-brand"
+        >
+          {hosts.email}
         </a>
       ),
     },

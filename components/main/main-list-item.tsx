@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Tag } from "lucide-react";
+import { ArrowRight, CalendarCheck, MapPin, Tag } from "lucide-react";
 
 import { StatusBadge } from "@/components/marathon/marathon-status-badge";
 import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
@@ -14,11 +14,13 @@ export function MainListItem({
   item,
   badge,
   sideLabel,
+  openingLabel,
   tone = "brand",
 }: {
   item: MarathonListData;
   badge?: string; // 배지 글자를 직접 정할 때 (없으면 접수 상태 / 대회취소)
   sideLabel?: string; // 오른쪽 작은 글씨 (없으면 D-day)
+  openingLabel?: string; // 종목 대신 보여줄 접수 시작 날짜 (접수예정 섹션)
   tone?: SectionTone;
 }) {
   const t = TONES[tone];
@@ -61,15 +63,23 @@ export function MainListItem({
           </h3>
         </div>
         <div className="mt-1 flex min-w-0 items-center gap-3 nanum-regular text-xs text-muted-foreground">
-          <p className="flex shrink-0 items-center gap-1.5">
+          {/* 접수 시작 날짜가 나오는 섹션은 모바일에서 지역을 숨겨요 */}
+          <p className={cn("flex shrink-0 items-center gap-1.5", openingLabel && "max-sm:hidden")}>
             <MapPin className="size-3.5 shrink-0 text-rose-500" aria-hidden="true" />
             {item.region}
           </p>
-          {item.distances.length > 0 && (
+          {openingLabel ? (
             <p className="flex min-w-0 items-center gap-1.5">
-              <Tag className="size-3.5 shrink-0 text-violet-500" aria-hidden="true" />
-              <span className="truncate">{item.distances.join(", ")}</span>
+              <CalendarCheck className="size-3.5 shrink-0 text-blue-500" aria-hidden="true" />
+              <span className="truncate">{openingLabel}</span>
             </p>
+          ) : (
+            item.distances.length > 0 && (
+              <p className="flex min-w-0 items-center gap-1.5">
+                <Tag className="size-3.5 shrink-0 text-violet-500" aria-hidden="true" />
+                <span className="truncate">{item.distances.join(", ")}</span>
+              </p>
+            )
           )}
         </div>
       </div>

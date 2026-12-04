@@ -1,12 +1,23 @@
 import {
   ArrowUpRight,
-  Asterisk,
   CalendarCheck,
   CalendarDays,
 } from "lucide-react";
 
 import { DetailCalendar } from "@/components/detail/detail-calendar";
-import { CARD, CARD_BODY, CARD_HEAD, PILL, PILL_OUTLINE } from "@/components/detail/detail-card";
+import {
+  BOX,
+  CARD,
+  CARD_BODY,
+  CARD_HEAD,
+  Empty,
+  InfoRow,
+  LINES,
+  Line,
+  PILL,
+  PILL_OUTLINE,
+  ROW,
+} from "@/components/detail/detail-card";
 import {
   formatCurrency,
   formatMarathonDate,
@@ -16,13 +27,6 @@ import type { CalendarItem, MarathonDetailData } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
 // 대회 상세 — 대회 기간 · 접수 정보 · 캘린더 추가
-
-// 카드 3개가 같이 쓰는 모양: 위쪽 날짜 줄 · 아래 네모 칸과 그 안의 한 줄
-// 카드가 좁아지는 화면에서는 날짜가 한 줄에 들어가게 글씨를 조금 줄여요.
-const NARROW = "max-[359px]:text-[13px] lg:max-xl:text-[13px]";
-const LINES = cn("space-y-1 text-sm text-muted-foreground lg:max-xl:tracking-tight", NARROW);
-const BOX = "mt-6 divide-y overflow-hidden rounded-xl border bg-muted/20 text-sm";
-const ROW = cn("px-3 py-2.5 leading-5 break-keep wrap-anywhere text-muted-foreground", NARROW);
 
 export function DetailRegistration({ data }: { data: MarathonDetailData }) {
   const { marathon, status, additionalStatus, calendarItems } = data;
@@ -242,34 +246,25 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
         aria-labelledby="detail-calendar-title"
         className={cn(CARD, "lg:min-h-80")}
       >
-        <DetailCalendar slug={marathon.slug} name={marathon.name} items={calendarItems}>
-          {calendarItems.length > 0 ? (
-            <>
-              <div className={LINES}>
-                <Line color="text-red-400">카카오톡 캘린더에 일정을 담아 보세요.</Line>
-                <Line color="text-blue-400">
-                  {getReminderText(calendarItems)}
-                </Line>
-              </div>
-
-              <dl className={BOX}>
-                {calendarItems.map((item) => (
-                  <InfoRow key={item.kind} label={item.kind === "race" ? "대회일" : "접수일"}>
-                    {formatMarathonDate(item.date)}
-                    {item.time && ` ${item.time}`}
-                  </InfoRow>
-                ))}
-                {place && <InfoRow label="장소">{place}</InfoRow>}
-              </dl>
-            </>
-          ) : (
-            <Empty>
-              {status === "대회취소"
+        <DetailCalendar
+          slug={marathon.slug}
+          name={marathon.name}
+          items={calendarItems}
+          rows={[
+            ...calendarItems.map(({ kind, date, time }) => ({
+              label: kind === "race" ? "대회일" : "접수일",
+              value: `${formatMarathonDate(date)}${time ? ` ${time}` : ""}`,
+            })),
+            ...(place ? [{ label: "장소", value: place }] : []),
+          ]}
+          notice={
+            calendarItems.length > 0
+              ? getReminderText(calendarItems)
+              : status === "대회취소"
                 ? "취소된 대회라 추가할 수 없어요."
-                : "지난 대회라 추가할 수 없어요."}
-            </Empty>
-          )}
-        </DetailCalendar>
+                : "지난 대회라 추가할 수 없어요."
+          }
+        />
       </section>
     </div>
   );
@@ -284,28 +279,9 @@ function getReminderText([race, registration]: CalendarItem[]) {
   return "시작 시각이 나오지 않아 종일 일정으로 담겨요.";
 }
 
-/** "대회일 : 2027년 3월 6일(토) 09:00" · "10KM : 50,000원" */
-function InfoRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className={ROW}>
-      <dt className="inline">{label} : </dt>
-      <dd className="inline">{children}</dd>
-    </div>
-  );
-}
-
 /** "2월 1일(월)" — 좁은 화면에서 줄이 바뀌지 않게 연도는 빼요 */
 function formatRoundDate(date: string) {
   return formatMarathonDate(date).replace(/^\d+년 /, "");
-}
-
-function Line({ color, children }: { color: string; children: React.ReactNode }) {
-  return (
-    <p className="flex items-start gap-2">
-      <Asterisk className={cn("size-4.5 shrink-0", color)} aria-hidden="true" />
-      <span className="break-keep">{children}</span>
-    </p>
-  );
 }
 
 /** "07:00 : 36K 출발" (내용이 길면 시각 옆에서 줄이 바뀌어요) */
@@ -317,14 +293,6 @@ function ScheduleRow({ time, text }: { time: string; text: string }) {
         {time} :
       </span>
       <span className="min-w-0">{text}</span>
-    </div>
-  );
-}
-
-function Empty({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mt-6 flex min-h-24 flex-1 items-center justify-center rounded-xl border bg-muted/20 px-4 text-center text-sm text-muted-foreground first:mt-0">
-      {children}
     </div>
   );
 }

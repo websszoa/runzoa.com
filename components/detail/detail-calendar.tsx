@@ -5,8 +5,13 @@ import { ArrowUpRight, CalendarPlus, Check, LoaderCircle } from "lucide-react";
 import { useCalendarAdd } from "@/components/calendar/use-calendar-add";
 import { useKakaoCalendar } from "@/components/calendar/use-kakao-calendar";
 import {
+  BOX,
   CARD_BODY,
   CARD_HEAD,
+  Empty,
+  InfoRow,
+  LINES,
+  Line,
   PILL_OUTLINE,
 } from "@/components/detail/detail-card";
 import { CalendarAddDialog } from "@/components/dialog/dialog-calendar-add";
@@ -23,12 +28,14 @@ export function DetailCalendar({
   slug,
   name,
   items,
-  children,
+  rows,
+  notice,
 }: {
   slug: string;
   name: string;
   items: CalendarItem[]; // 비어 있으면 추가 버튼이 없어요 (지난 대회 · 취소된 대회)
-  children: React.ReactNode; // 추가할 일정 안내
+  rows: { label: string; value: string }[]; // 네모 칸에 보여줄 일정 · 장소
+  notice: string; // 알림 안내 (추가할 수 없으면 그 이유)
 }) {
   const calendar = useKakaoCalendar();
   const adder = useCalendarAdd(calendar);
@@ -75,7 +82,23 @@ export function DetailCalendar({
       </div>
 
       <div className={CARD_BODY}>
-        {children}
+        {items.length > 0 ? (
+          <>
+            <div className={LINES}>
+              <Line color="text-red-400">카카오톡 캘린더에 일정을 담아 보세요.</Line>
+              <Line color="text-blue-400">{notice}</Line>
+            </div>
+            <dl className={BOX}>
+              {rows.map(({ label, value }) => (
+                <InfoRow key={label} label={label}>
+                  {value}
+                </InfoRow>
+              ))}
+            </dl>
+          </>
+        ) : (
+          <Empty>{notice}</Empty>
+        )}
 
         {items.length > 0 && (
           // pt-6: 카드에 남는 자리가 없어도 위 네모 칸과 붙지 않게
