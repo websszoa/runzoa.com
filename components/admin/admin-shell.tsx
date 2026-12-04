@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, LayoutDashboard, Mail, MessageCircle, Users } from "lucide-react";
+import { Bell, CalendarDays, LayoutDashboard, Mail, MessageCircle, Users } from "lucide-react";
 
 import {
   MemberGate,
@@ -39,6 +39,12 @@ const MENU: MemberMenuItem<AdminData>[] = [
     label: "대회 목록",
     icon: CalendarDays,
     getBadge: ({ counts }) => format(counts.marathons["예정 대회"], "개"),
+  },
+  {
+    href: "/admin/alerts",
+    label: "토스 알림",
+    icon: Bell,
+    getBadge: ({ alertTotals }) => format(alertTotals.people, "명"),
   },
 ];
 

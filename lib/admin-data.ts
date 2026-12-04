@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import {
   ADMIN_PAGE_SIZE,
+  type AdminAlert,
   type AdminContact,
   type AdminData,
   type AdminListData,
@@ -22,6 +23,7 @@ import {
   type Marathon,
   searchMarathons,
 } from "@/lib/marathons";
+import { type AlertRace, getAlertOverview } from "@/lib/toss/registration-alerts";
 
 // 관리자 페이지 조회 (app/admin/data에서만 사용)
 // ⚠️ 여기서는 권한을 확인하지 않아요. checkAdmin()이 돌려준 supabase만 넘겨주세요.
@@ -47,6 +49,7 @@ export async function getAdminList(
   query: ListQuery,
 ): Promise<AdminListData> {
   if (list === "marathons") return getMarathonList(query);
+  if (list === "alerts") return getAlertList(query);
 
   const { table, columns, searchIn, toItem } = {
     contacts: {
@@ -101,6 +104,23 @@ function getMarathonList({ q, filter, page }: ListQuery): AdminListData<"maratho
     items: matched.slice(from, from + ADMIN_PAGE_SIZE).map((m) => toMarathon(m, now)),
     total: matched.length,
   };
+}
+
+// 토스 알림 표는 서버 전용이라 본인 권한이 아닌 서버 키로 읽어요. (대회별 개수만 내보내요)
+async function getAlertList({ q, filter, page }: ListQuery): Promise<AdminListData<"alerts">> {
+  const now = Date.now();
+  const { races } = await getAlertOverview(now);
+  const keyword = q.toLowerCase();
+  const matched = filterAlerts(races, filter)
+    .map((item) => toAlert(item, now))
+    .filter((item) => item.name.toLowerCase().includes(keyword));
+  const from = (page - 1) * ADMIN_PAGE_SIZE;
+  return { items: matched.slice(from, from + ADMIN_PAGE_SIZE), total: matched.length };
+}
+
+function filterAlerts(races: AlertRace[], filter: string): AlertRace[] {
+  if (filter === "전체") return races;
+  return races.filter((r) => r.tomorrowSent + r.todaySent > 0 === (filter === "발송함"));
 }
 
 /** 지난 대회는 최근 순, 나머지는 개최일이 가까운 순 */
@@ -162,6 +182,7 @@ export async function getAdminSummary(
     waitingContacts,
     recentMembers,
     recentSubscribers,
+    alerts,
   ] = await Promise.all([
     count("contacts", "status", ["대기중"]),
     count("contacts", "status", ["처리중"]),
@@ -190,6 +211,7 @@ export async function getAdminSummary(
       }),
     recent("profiles", MEMBER_COLUMNS),
     recent("newsletters", SUBSCRIBER_COLUMNS),
+    getAlertOverview(now),
   ]);
 
   const marathons = getRunningMarathons();
@@ -216,7 +238,13 @@ export async function getAdminSummary(
         접수미정: countMarathons("접수미정"),
         "지난 대회": countMarathons("지난 대회"),
       },
+      alerts: {
+        전체: alerts.races.length,
+        "발송 전": filterAlerts(alerts.races, "발송 전").length,
+        발송함: filterAlerts(alerts.races, "발송함").length,
+      },
     },
+    alertTotals: { people: alerts.people, requests: alerts.requests },
     newMembersThisMonth: newMembers,
     providers: [
       { label: "구글", count: google },
@@ -287,4 +315,10 @@ const toMarathon = (m: Marathon, now: number): AdminMarathon => ({
   date: m.event.startDate,
   place: [getRegionLabel(m), m.location.venue].filter(Boolean).join(" · "),
   status: getRegistrationStatus(m, now),
+});
+
+const toAlert = ({ race, ...item }: AlertRace, now: number): AdminAlert => ({
+  ...item,
+  name: race?.name ?? item.slug,
+  status: race ? getRegistrationStatus(race, now) : null,
 });

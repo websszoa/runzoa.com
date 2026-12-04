@@ -80,7 +80,7 @@ npx supabase logout         # 로그아웃
 | 링크 모음 (SNS 프로필용) | `/link` | `app/link/page.tsx` (헤더·푸터 없음) | **X (noindex)** |
 | 검색                                   | `/marathon/search?q=`                     | `app/marathon/search/page.tsx`                  | **X (noindex)** |
 | 마이페이지 (회원 전용) | `/mypage` · `/mypage/contacts` · `/mypage/newsletter` · `/mypage/withdrawal` | `app/mypage` | **X (noindex)** |
-| 관리자 페이지 (관리자 전용) | `/admin` · `/admin/contacts` · `/admin/members` · `/admin/newsletter` · `/admin/marathons` | `app/admin` | **X (noindex)** |
+| 관리자 페이지 (관리자 전용) | `/admin` · `/admin/contacts` · `/admin/members` · `/admin/newsletter` · `/admin/marathons` · `/admin/alerts` | `app/admin` | **X (noindex)** |
 | 뉴스레터 구독 취소 | `/unsubscribe?id=` | `app/unsubscribe/page.tsx` | **X (noindex)** |
 
 ### 규칙
@@ -187,6 +187,7 @@ npx supabase logout         # 로그아웃
 | 회원 관리 | 검색, 가입 정보 확인 |
 | 뉴스레터 | 검색, 구독 취소(처리 결과 메일 발송), 삭제 |
 | 대회 목록 | 검색, 접수 상태 확인 (대회 정보는 `data/marathons_연도.json`에서 고쳐요) |
+| 토스 알림 | 토스 미니앱 접수 알림의 대회별 신청자 수와 전날·당일 발송 수 (이름·연락처는 저장하지 않아요) |
 
 | 역할 | 파일 |
 | --- | --- |

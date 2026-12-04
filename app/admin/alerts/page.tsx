@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+
+import { AdminAlerts } from "@/components/admin/admin-alerts";
+import { AdminGate } from "@/components/admin/admin-shell";
+
+export const metadata: Metadata = {
+  title: "토스 알림 · 관리자",
+  robots: { index: false, follow: false }, // 관리자 전용이라 색인하지 않아요
+};
+
+export default function AdminAlertsRoute() {
+  return (
+    <AdminGate>
+      <AdminAlerts />
+    </AdminGate>
+  );
+}

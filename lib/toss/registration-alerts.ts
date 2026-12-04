@@ -18,15 +18,16 @@ const BATCH_SIZE = 200;
 const CONCURRENCY = 10;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// 앱인토스 콘솔 → 푸시알림에 등록한 발송 코드 (문구의 변수: raceName)
+// 앱인토스 콘솔 → 푸시알림에 등록한 발송 코드 (변수: 문구의 raceName, 눌렀을 때 열리는 대회 상세 주소의 slug)
+// 미니앱은 같은 알림동의문을 쓰는 예전 코드(-detail 없음)로 동의를 받으니, 콘솔에서 예전 캠페인도 지우지 마세요.
 const ALERTS = {
   tomorrow: {
-    templateSetCode: "runzoa-registration-tomorrow",
+    templateSetCode: "runzoa-registration-tomorrow-detail",
     sentColumn: "tomorrow_sent_for",
     daysBefore: 1,
   },
   today: {
-    templateSetCode: "runzoa-registration-today",
+    templateSetCode: "runzoa-registration-today-detail",
     sentColumn: "today_sent_for",
     daysBefore: 0,
   },
@@ -78,6 +79,74 @@ export async function unsubscribe(anonKey: string, slug: string): Promise<void> 
   if (error) throw error;
 }
 
+export type AlertRace = {
+  slug: string;
+  race: Marathon | undefined; // 대회 데이터에서 빠졌으면 undefined
+  openDate: string | null; // 알림 기준이 되는 접수 시작일
+  subscribers: number;
+  tomorrowSent: number;
+  todaySent: number;
+};
+
+/** 대회별 신청자 수와 발송 수 (관리자 페이지용 · 익명 키는 밖으로 내보내지 않아요) */
+export async function getAlertOverview(
+  now: number,
+): Promise<{ people: number; requests: number; races: AlertRace[] }> {
+  const db = createAdminClient();
+  const today = getKoreanToday(now);
+  const marathons = new Map(getAllMarathons().map((m) => [m.slug, m]));
+  const people = new Set<string>();
+  const races = new Map<string, AlertRace>();
+  let requests = 0;
+
+  // Supabase는 한 번에 가져오는 행 수가 정해져 있어서 끝까지 나눠 읽어요.
+  while (true) {
+    const { data: rows, error } = await db
+      .from(TABLE)
+      .select("anon_key, race_slug, tomorrow_sent_for, today_sent_for")
+      .order("anon_key")
+      .order("race_slug")
+      .range(requests, requests + 999);
+    if (error) throw error;
+    if (rows.length === 0) break;
+    requests += rows.length;
+
+    for (const row of rows) {
+      people.add(row.anon_key);
+      let item = races.get(row.race_slug);
+      if (!item) {
+        const race = marathons.get(row.race_slug);
+        const dates = race ? getStartDates(race).sort() : [];
+        item = {
+          slug: row.race_slug,
+          race,
+          openDate: dates.find((date) => date >= today) ?? dates.at(-1) ?? null,
+          subscribers: 0,
+          tomorrowSent: 0,
+          todaySent: 0,
+        };
+        races.set(row.race_slug, item);
+      }
+      item.subscribers += 1;
+      // 접수일이 바뀌기 전에 보낸 알림은 세지 않아요. (바뀐 날짜로 다시 보내요)
+      if (item.openDate && row.tomorrow_sent_for === item.openDate) item.tomorrowSent += 1;
+      if (item.openDate && row.today_sent_for === item.openDate) item.todaySent += 1;
+    }
+  }
+
+  return {
+    people: people.size,
+    requests,
+    // 접수 시작일이 가까운 순, 같은 날이면 신청자가 많은 순
+    races: [...races.values()].sort(
+      (a, b) =>
+        (a.openDate ?? "9999").localeCompare(b.openDate ?? "9999") ||
+        b.subscribers - a.subscribers ||
+        a.slug.localeCompare(b.slug),
+    ),
+  };
+}
+
 /** 내일(tomorrow) 또는 오늘(today) 접수를 시작하는 대회의 신청자에게 푸시를 보내요. */
 export async function sendRegistrationAlerts(kind: AlertKind, now: number) {
   const { templateSetCode, sentColumn, daysBefore } = ALERTS[kind];
@@ -116,7 +185,10 @@ export async function sendRegistrationAlerts(kind: AlertKind, now: number) {
         await Promise.all(
           claimed.slice(i, i + CONCURRENCY).map(async ({ anon_key }) => {
             try {
-              await sendTossMessage(anon_key, templateSetCode, { raceName: race.name });
+              await sendTossMessage(anon_key, templateSetCode, {
+                raceName: race.name,
+                slug: race.slug,
+              });
               sent += 1;
             } catch (error) {
               failedKeys.push(anon_key);

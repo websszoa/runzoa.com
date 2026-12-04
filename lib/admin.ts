@@ -53,12 +53,24 @@ export type AdminMarathon = {
   status: RegistrationStatus;
 };
 
+/** 토스 미니앱 접수 알림 (대회별) */
+export type AdminAlert = {
+  slug: string;
+  name: string;
+  status: RegistrationStatus | null; // 대회 데이터에서 빠졌으면 null
+  openDate: string | null;
+  subscribers: number;
+  tomorrowSent: number;
+  todaySent: number;
+};
+
 // 목록별 필터. 첫 번째가 기본값이에요.
 export const ADMIN_FILTERS = {
   contacts: ["전체", "대기중", "처리중", "처리완료"],
   members: ["전체", "활동", "탈퇴"],
   newsletter: ["전체", "구독중", "구독취소"],
   marathons: ["예정 대회", "접수중", "접수예정", "접수미정", "지난 대회"],
+  alerts: ["전체", "발송 전", "발송함"],
 } as const;
 
 export type AdminListName = keyof typeof ADMIN_FILTERS;
@@ -68,6 +80,7 @@ export type AdminListItems = {
   members: AdminMember;
   newsletter: AdminSubscriber;
   marathons: AdminMarathon;
+  alerts: AdminAlert;
 };
 
 export type AdminListData<K extends AdminListName = AdminListName> = {
@@ -83,6 +96,7 @@ export type AdminData = {
   provider: string;
   // 필터 이름별 개수: counts.contacts["대기중"]
   counts: { [K in AdminListName]: Record<(typeof ADMIN_FILTERS)[K][number], number> };
+  alertTotals: { people: number; requests: number }; // 토스 알림 신청자 수 · 신청 건수
   newMembersThisMonth: number;
   providers: { label: string; count: number }[];
   waitingContacts: AdminContact[]; // 아직 처리하지 않은 문의 (오래된 순)
