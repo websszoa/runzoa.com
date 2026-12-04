@@ -277,6 +277,23 @@ npx supabase logout         # 로그아웃
 - 사실과 다른 후기를 쓰지 않아요. 별점·리뷰 구조화 데이터도 넣지 않아요. (사용자가 직접 쓴 후기가 아니면 Google 정책 위반)
 - `good` / `bad` / `tips` 중 빈 칸은 화면에 나오지 않아요.
 
+## 토스 미니앱 접수 알림
+
+토스 미니앱(`runzoa-app`)에서 신청한 대회의 접수 전날과 당일에 토스 푸시를 보내요.
+
+| 역할 | 파일 |
+| --- | --- |
+| 신청 · 취소 (미니앱이 불러요) | `app/toss/registration-alerts/route.ts` |
+| 발송 (예약 작업이 불러요) | `app/toss/send-alerts/[kind]/route.ts`, 시간은 `vercel.json` (UTC 기준) |
+| 대상 대회 찾기 · 저장 · 삭제 | `lib/toss/registration-alerts.ts` |
+| 토스 서버 API · 인증서 | `lib/toss/api.ts` |
+| 테이블 | `sql/supabase-toss-alerts.sql` (SQL Editor에서 한 번 실행) |
+
+- **필요한 환경 변수:** `TOSS_MTLS_CERT`, `TOSS_MTLS_KEY`(인증서 파일을 base64 한 줄로 바꾼 값), `CRON_SECRET`(16자 이상의 임의 문자열)
+- **⚠️ 인증서는 2027년 12월 29일에 만료돼요.** 그 전에 앱인토스 콘솔에서 다시 발급해 환경 변수를 바꿔요. 인증서 파일은 git에 올리지 않아요.
+- 접수일은 보낼 때마다 `data/marathons_연도.json`에서 확인해요. 일정이 바뀌면 배포만 하면 돼요.
+- 문구는 앱인토스 콘솔의 푸시알림에서 관리해요. 새로 만들면 `lib/toss/registration-alerts.ts`의 발송 코드를 바꿔요.
+
 ## 글꼴
 
 한글 글꼴은 한 개가 300KB가 넘어서, 글자 묶음별로 나눠 두고 화면에 나온 글자만 받아요.

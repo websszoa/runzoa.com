@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 토스 mTLS 인증서 (절대 커밋하지 않기)
+*.key
+*.crt

@@ -115,6 +115,11 @@ const RUNNING_MARATHONS: readonly Marathon[] = ALL_MARATHONS.filter(
 ).sort((a, b) => a.event.startDate.localeCompare(b.event.startDate));
 const MARATHON_BY_SLUG = new Map(RUNNING_MARATHONS.map((m) => [m.slug, m]));
 
+/** 종목과 상관없이 데이터에 있는 대회 전체 (토스 미니앱은 자전거 등도 보여줘요) */
+export function getAllMarathons(): readonly Marathon[] {
+  return ALL_MARATHONS.filter((m) => m.slug?.trim() && m.name?.trim() && m.event.startDate);
+}
+
 /** 런조아에서 다루는 달리기 대회 전체 (개최일 순) */
 export function getRunningMarathons(): readonly Marathon[] {
   return RUNNING_MARATHONS;
