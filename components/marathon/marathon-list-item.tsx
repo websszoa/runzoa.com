@@ -16,6 +16,8 @@ import {
 // 대회 한 칸 (마라톤 페이지 · 월별 · 검색)
 // 날짜 │ 종류·접수 상태 배지, 대회명, 장소·참가비·종목·규모 (예전 runzoa.com 디자인) │ D-day + 화살표
 // 메인 섹션의 목록은 components/main/main-list-item.tsx에 따로 있어요.
+// 한 칸 전체를 누르면 상세 페이지로, 요일만 누르면 공식 사이트로 가요. (겉으로는 티 나지 않는 숨은 링크)
+// 링크 안에 링크를 넣을 수 없어서, 대회명 링크를 한 칸 크기로 늘리고(after:inset-0) 요일을 그 위에 올려요.
 // <li> 안에 넣고, 목록은 <MarathonRowList>로 감싸세요.
 // 데이터는 서버에서 toListData()로 만들어서 넘겨요. (브라우저 컴포넌트에서도 사용 가능)
 
@@ -31,10 +33,9 @@ export function MarathonListItem({
   const side = item.sideLabel ?? item.dday;
 
   return (
-    <Link
-      href={`/marathon/${item.slug}`}
+    <div
       className={cn(
-        "group flex min-w-0 items-center gap-2.5 px-3 py-4 transition-colors sm:gap-4 sm:px-5 sm:py-5",
+        "group relative flex min-w-0 items-center gap-2.5 px-3 py-4 transition-colors sm:gap-4 sm:px-5 sm:py-5",
         t.rowHover,
       )}
     >
@@ -46,9 +47,22 @@ export function MarathonListItem({
         <span className={cn("paperlogy-semibold text-base tabular-nums sm:text-lg", t.text)}>
           {item.startDate.slice(5).replace("-", ".")}
         </span>
-        <span className="nanum-regular text-[11px] text-muted-foreground">
-          {item.weekday}요일
-        </span>
+        {item.site ? (
+          <a
+            href={item.site}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-label={`${item.weekday}요일, ${item.name} 공식 사이트 (새 창)`}
+            className="relative z-1 mx-auto nanum-regular text-[11px] text-muted-foreground"
+          >
+            {item.weekday}요일
+          </a>
+        ) : (
+          <span className="nanum-regular text-[11px] text-muted-foreground">
+            {item.weekday}요일
+          </span>
+        )}
       </time>
 
       {/* 대회 정보 */}
@@ -69,7 +83,12 @@ export function MarathonListItem({
             item.cancelled && "text-muted-foreground line-through",
           )}
         >
-          {item.name}
+          <Link
+            href={`/marathon/${item.slug}`}
+            className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+          >
+            {item.name}
+          </Link>
         </h3>
         <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1.5 nanum-regular text-sm text-muted-foreground">
           <Info icon={MapPin} iconClass="text-pink-500">
@@ -110,7 +129,7 @@ export function MarathonListItem({
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </span>
       </div>
-    </Link>
+    </div>
   );
 }
 

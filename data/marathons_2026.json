@@ -4792,9 +4792,7 @@
       "latitude": 33.393797,
       "longitude": 126.731906
     },
-    "details": [
-      "무료 셔틀버스 운영"
-    ],
+    "details": ["무료 셔틀버스 운영"],
     "hosts": {
       "organizer": null,
       "manager": null,
@@ -5786,9 +5784,7 @@
       "latitude": 35.896542,
       "longitude": 127.77659
     },
-    "details": [
-      "26. 6. 12.(금) 23:59까지 : 전액 환불"
-    ],
+    "details": ["26. 6. 12.(금) 23:59까지 : 전액 환불"],
     "hosts": {
       "organizer": "락앤런",
       "manager": "락앤런",
@@ -6134,9 +6130,7 @@
       "latitude": 37.648032,
       "longitude": 127.681332
     },
-    "details": [
-      "제한시간 : 2시간 30분"
-    ],
+    "details": ["제한시간 : 2시간 30분"],
     "hosts": {
       "organizer": "소노벨",
       "manager": "소노벨",
@@ -6237,9 +6231,7 @@
       "latitude": 37.512608,
       "longitude": 127.102561
     },
-    "details": [
-      "협회 선수등록을 마친 자 등록 가능, 수영 테스트 통과"
-    ],
+    "details": ["협회 선수등록을 마친 자 등록 가능, 수영 테스트 통과"],
     "hosts": {
       "organizer": "대한철인3종협회",
       "manager": "대한철인3종협회",
@@ -6289,9 +6281,7 @@
       "latitude": 37.511311,
       "longitude": 130.813211
     },
-    "details": [
-      "제한시간 : 27KM(9시간), 40KM(11시간), 크루즈 숙소 포함"
-    ],
+    "details": ["제한시간 : 27KM(9시간), 40KM(11시간), 크루즈 숙소 포함"],
     "hosts": {
       "organizer": "OSK 아웃도어",
       "manager": "OSK 아웃도어",
@@ -6342,9 +6332,7 @@
       "latitude": 35.27864,
       "longitude": 128.036629
     },
-    "details": [
-      "대한육상연맹 미등록자만 참가 가능."
-    ],
+    "details": ["대한육상연맹 미등록자만 참가 가능."],
     "hosts": {
       "organizer": "진주시육상연맹",
       "manager": "진주시육상연맹",
@@ -6849,9 +6837,7 @@
       "latitude": 35.559523,
       "longitude": 129.066015
     },
-    "details": [
-      "컷오프 9봉 : 25시간, 5봉 : 12시간"
-    ],
+    "details": ["컷오프 9봉 : 25시간, 5봉 : 12시간"],
     "hosts": {
       "organizer": null,
       "manager": null,
@@ -6950,9 +6936,7 @@
       "latitude": 37.666862,
       "longitude": 128.7041195
     },
-    "details": [
-      "10km / HALF 남·여 트로피 및 시상금"
-    ],
+    "details": ["10km / HALF 남·여 트로피 및 시상금"],
     "hosts": {
       "organizer": "한국실업육상연맹",
       "manager": "평창군육상연맹",
@@ -7507,9 +7491,7 @@
       "latitude": 37.56578,
       "longitude": 126.978003
     },
-    "details": [
-      "입금자 기준 선착순 조기 마감"
-    ],
+    "details": ["입금자 기준 선착순 조기 마감"],
     "hosts": {
       "organizer": "YTN",
       "manager": null,
@@ -7810,9 +7792,7 @@
       "latitude": 37.822637,
       "longitude": 127.5902
     },
-    "details": [
-      "당첨자 발표 : 2026.6.2(화) 14:00"
-    ],
+    "details": ["당첨자 발표 : 2026.6.2(화) 14:00"],
     "hosts": {
       "organizer": "춘천레저, 태권도조직위원회",
       "manager": "굿러너컴퍼니",
@@ -8016,9 +7996,7 @@
       "latitude": 37.565056,
       "longitude": 126.8962112
     },
-    "details": [
-      "러너블에서 접수"
-    ],
+    "details": ["러너블에서 접수"],
     "hosts": {
       "organizer": "굿피플",
       "manager": "러너블",
@@ -8170,9 +8148,7 @@
       "latitude": null,
       "longitude": null
     },
-    "details": [
-      "2026년 8월 12일 이후 환불 불가."
-    ],
+    "details": ["2026년 8월 12일 이후 환불 불가."],
     "hosts": {
       "organizer": "락앤런",
       "manager": "락앤런",
@@ -8637,9 +8613,7 @@
       "latitude": 37.656136,
       "longitude": 126.7641415
     },
-    "details": [
-      "YES24, 러너블에서 접수"
-    ],
+    "details": ["YES24, 러너블에서 접수"],
     "hosts": {
       "organizer": "시포레",
       "manager": "HLL",
@@ -9304,9 +9278,7 @@
       "latitude": 37.560376,
       "longitude": 127.129912
     },
-    "details": [
-      "강동구민 : 6월 08일 접수, 일반시만 : 6월 11일 접수"
-    ],
+    "details": ["강동구민 : 6월 08일 접수, 일반시만 : 6월 11일 접수"],
     "hosts": {
       "organizer": "강동구육상연맹",
       "manager": "강동구육상연맹",
@@ -9607,9 +9579,7 @@
       "latitude": 37.45797,
       "longitude": 126.3578931
     },
-    "details": [
-      "참가 신청은 KREAM에서 진행되며 2026년 8월 6일 11시 KST 오픈."
-    ],
+    "details": ["참가 신청은 KREAM에서 진행되며 2026년 8월 6일 11시 KST 오픈."],
     "hosts": {
       "organizer": "SM ENTERTAINMENT",
       "manager": "SMRUN26 사무국 (f(x)IP)",
@@ -9704,9 +9674,7 @@
       "latitude": 35.961144,
       "longitude": 127.23347
     },
-    "details": [
-      "26일(금) 13시 ~ 21시 : 배번호 배부"
-    ],
+    "details": ["26일(금) 13시 ~ 21시 : 배번호 배부"],
     "hosts": {
       "organizer": "완주군",
       "manager": "완주군체육회",
@@ -9807,9 +9775,7 @@
       "latitude": 37.5261349,
       "longitude": 126.9223482
     },
-    "details": [
-      "브랜드 체험 부스, 완주 후 라이브 공연, 메달 각인 서비스"
-    ],
+    "details": ["브랜드 체험 부스, 완주 후 라이브 공연, 메달 각인 서비스"],
     "hosts": {
       "organizer": "뉴발란스",
       "manager": "뉴발란스",
@@ -10106,9 +10072,7 @@
       "latitude": 37.3305242,
       "longitude": 126.6894782
     },
-    "details": [
-      "대회일인 10월 5일(월)은 대체공휴일(개천절)입니다."
-    ],
+    "details": ["대회일인 10월 5일(월)은 대체공휴일(개천절)입니다."],
     "hosts": {
       "organizer": "시흥시체육회",
       "manager": "경기일보, 시흥시육상연맹",
@@ -10514,9 +10478,7 @@
       "latitude": 36.9445113,
       "longitude": 126.8634597
     },
-    "details": [
-      "환불 신청 기간 : 7월 15일(수) 15:00까지"
-    ],
+    "details": ["환불 신청 기간 : 7월 15일(수) 15:00까지"],
     "hosts": {
       "organizer": "평택시체육회",
       "manager": "경인일보",
@@ -10666,9 +10628,7 @@
       "latitude": 37.565056,
       "longitude": 126.8962112
     },
-    "details": [
-      "참가비는 한국유방건강재단에 전액 기부됩니다."
-    ],
+    "details": ["참가비는 한국유방건강재단에 전액 기부됩니다."],
     "hosts": {
       "organizer": "한국유방건강재단",
       "manager": null,
@@ -10827,9 +10787,7 @@
       "latitude": 37.3617068,
       "longitude": 128.6144079
     },
-    "details": [
-      "환불기간 7월 22일(수) 15시 까지"
-    ],
+    "details": ["환불기간 7월 22일(수) 15시 까지"],
     "hosts": {
       "organizer": "정선군",
       "manager": "로드스포츠",
@@ -10878,9 +10836,7 @@
       "latitude": 36.002008,
       "longitude": 127.0578737
     },
-    "details": [
-      "획득고도 1300M, 제한시간 5시간"
-    ],
+    "details": ["획득고도 1300M, 제한시간 5시간"],
     "hosts": {
       "organizer": "익산시",
       "manager": null,
@@ -11185,9 +11141,7 @@
       "latitude": 36.4917742,
       "longitude": 127.2717369
     },
-    "details": [
-      "만 14세 이상 참가 가능."
-    ],
+    "details": ["만 14세 이상 참가 가능."],
     "hosts": {
       "organizer": "세종시육상연맹",
       "manager": "세종시육상연맹",
@@ -11336,9 +11290,7 @@
       "latitude": 37.607934,
       "longitude": 127.1493351
     },
-    "details": [
-      "참가 취소는 2026년 8월 31일(월) 오후 3시까지 신청 가능"
-    ],
+    "details": ["참가 취소는 2026년 8월 31일(월) 오후 3시까지 신청 가능"],
     "hosts": {
       "organizer": "경기도",
       "manager": "경기역사문화유산원, 경기옛길센터",
@@ -11444,9 +11396,7 @@
       "latitude": 36.557828,
       "longitude": 129.4312471
     },
-    "details": [
-      "24K 누적고도 1,172m, 18K 누적고도 757m"
-    ],
+    "details": ["24K 누적고도 1,172m, 18K 누적고도 757m"],
     "hosts": {
       "organizer": "문화체육관광부, 한국관광공사, 코리아둘레길",
       "manager": "영덕군, 영덕문화관광재단",
@@ -11554,9 +11504,7 @@
       "latitude": null,
       "longitude": null
     },
-    "details": [
-      "정확한 정보는 추후 제공 예정"
-    ],
+    "details": ["정확한 정보는 추후 제공 예정"],
     "hosts": {
       "organizer": "데브시스터즈",
       "manager": "러너블",
@@ -11607,9 +11555,7 @@
       "latitude": 35.1691716,
       "longitude": 129.1362562
     },
-    "details": [
-      "5km 코스 기록측정용칩 제공 없음"
-    ],
+    "details": ["5km 코스 기록측정용칩 제공 없음"],
     "hosts": {
       "organizer": "부산일보사",
       "manager": "부산광역시육상연맹, 무브네이션",
@@ -11869,9 +11815,7 @@
       "latitude": 37.568382,
       "longitude": 126.897277
     },
-    "details": [
-      "출발: 상암월드컵공원, FULL: 올림픽 공원, 10K: 여의도 공원"
-    ],
+    "details": ["출발: 상암월드컵공원, FULL: 올림픽 공원, 10K: 여의도 공원"],
     "hosts": {
       "organizer": "JTBC, 대한육상연맹, 러너블",
       "manager": null,
@@ -12180,9 +12124,7 @@
       "latitude": 37.565056,
       "longitude": 126.8962112
     },
-    "details": [
-      "아직 정확한 정보는 나오지 않았어요!"
-    ],
+    "details": ["아직 정확한 정보는 나오지 않았어요!"],
     "hosts": {
       "organizer": "푸른메재단",
       "manager": "푸른메재단",
@@ -12232,9 +12174,7 @@
       "latitude": 37.5194497,
       "longitude": 126.8821883
     },
-    "details": [
-      "10km 제한시간 2시간, 5km 제한시간 1시간."
-    ],
+    "details": ["10km 제한시간 2시간, 5km 제한시간 1시간."],
     "hosts": {
       "organizer": "대한생활체육마라톤협회",
       "manager": "대한생활체육마라톤협회",
@@ -12384,9 +12324,7 @@
       "latitude": 37.670062,
       "longitude": 126.745987
     },
-    "details": [
-      "🔥 오픈 직후 빠르게 마감되는 인기 대회!"
-    ],
+    "details": ["🔥 오픈 직후 빠르게 마감되는 인기 대회!"],
     "hosts": {
       "organizer": "하이록스",
       "manager": "하이록스",
@@ -12641,9 +12579,7 @@
       "latitude": 37.4516483,
       "longitude": 127.0504116
     },
-    "details": [
-      "참가비 전액은 소아암 어린이돕기에 기부됩니다"
-    ],
+    "details": ["참가비 전액은 소아암 어린이돕기에 기부됩니다"],
     "hosts": {
       "organizer": "아시아투데이",
       "manager": "한국마라톤협회",
@@ -12694,9 +12630,7 @@
       "latitude": 35.141651,
       "longitude": 126.932147
     },
-    "details": [
-      "UTMB/ITRA 포인트 인증대회"
-    ],
+    "details": ["UTMB/ITRA 포인트 인증대회"],
     "hosts": {
       "organizer": "CUK스포츠",
       "manager": "CUK스포츠",
@@ -12747,9 +12681,7 @@
       "latitude": 36.595648,
       "longitude": 127.288525
     },
-    "details": [
-      "접수 마감 이후에는 참가 취소 및 정보수정이 불가합니다."
-    ],
+    "details": ["접수 마감 이후에는 참가 취소 및 정보수정이 불가합니다."],
     "hosts": {
       "organizer": "세종특별자치시육상연맹",
       "manager": "세종특별자치시장애인육상연맹",
@@ -12878,9 +12810,7 @@
       "latitude": 37.572576,
       "longitude": 126.976965
     },
-    "details": [
-      "하프 : 6.25일 오후 2시 접수, 10KM : 6.26일 오후 2시 접수"
-    ],
+    "details": ["하프 : 6.25일 오후 2시 접수, 10KM : 6.26일 오후 2시 접수"],
     "hosts": {
       "organizer": "MBN",
       "manager": "MBN",
@@ -13428,9 +13358,7 @@
       "latitude": 35.8347070259987,
       "longitude": 129.287433647256
     },
-    "details": [
-      "네이버 유니버셜 브랜드 스토어에서 판매합니다."
-    ],
+    "details": ["네이버 유니버셜 브랜드 스토어에서 판매합니다."],
     "hosts": {
       "organizer": "경상북도, 경주시",
       "manager": "경상북도문화관광공사",
@@ -13653,9 +13581,7 @@
       "latitude": 37.5128281139343,
       "longitude": 127.104399568076
     },
-    "details": [
-      "롯데백화점 온라인 몰에서 접수"
-    ],
+    "details": ["롯데백화점 온라인 몰에서 접수"],
     "hosts": {
       "organizer": "롯데백화점",
       "manager": null,
@@ -13707,9 +13633,7 @@
       "latitude": 37.524630704323,
       "longitude": 126.920336120685
     },
-    "details": [
-      "참가비 전액은 참가자 명의로 유니세프에 기부됩니다."
-    ],
+    "details": ["참가비 전액은 참가자 명의로 유니세프에 기부됩니다."],
     "hosts": {
       "organizer": "카카오뱅크, 유니세프",
       "manager": null,
@@ -13760,9 +13684,7 @@
       "latitude": 35.16913430208613,
       "longitude": 128.97318637650778
     },
-    "details": [
-      "환불신청기간 ~ 2026년 9월 10일(목) 18:00까지"
-    ],
+    "details": ["환불신청기간 ~ 2026년 9월 10일(목) 18:00까지"],
     "hosts": {
       "organizer": "사상구, 사상구체육회",
       "manager": "부산광역시육상연맹",
@@ -13820,9 +13742,7 @@
       "latitude": 37.45659085797083,
       "longitude": 126.76060470317374
     },
-    "details": [
-      "2026년 남동구 청년의 날을 기념해 진행되는 러닝 행사입니다."
-    ],
+    "details": ["2026년 남동구 청년의 날을 기념해 진행되는 러닝 행사입니다."],
     "hosts": {
       "organizer": "디지털조선일보",
       "manager": "아이스타트업랩",
@@ -14323,9 +14243,7 @@
       "latitude": 36.461547427252285,
       "longitude": 127.10906405906118
     },
-    "details": [
-      "악천후 시 2026년 10월 24일로 순연될 예정입니다."
-    ],
+    "details": ["악천후 시 2026년 10월 24일로 순연될 예정입니다."],
     "hosts": {
       "organizer": "빙그레",
       "manager": "XCWORKS",
@@ -14664,9 +14582,7 @@
       "latitude": 36.5933337482213,
       "longitude": 128.187358887971
     },
-    "details": [
-      "만 19세 이상 남녀 참가 가능."
-    ],
+    "details": ["만 19세 이상 남녀 참가 가능."],
     "hosts": {
       "organizer": "문경시체육회",
       "manager": "문경시사이클연맹",
@@ -14722,9 +14638,7 @@
       "latitude": null,
       "longitude": null
     },
-    "details": [
-      "만 19세 이상 남녀 참가 가능."
-    ],
+    "details": ["만 19세 이상 남녀 참가 가능."],
     "hosts": {
       "organizer": "상주시사이클연맹",
       "manager": "상주시사이클연맹",
@@ -14781,9 +14695,7 @@
       "latitude": 37.567418716091005,
       "longitude": 126.97787106803995
     },
-    "details": [
-      "4인 1조로 참가하며 제한시간은 8시간입니다."
-    ],
+    "details": ["4인 1조로 참가하며 제한시간은 8시간입니다."],
     "hosts": {
       "organizer": "옥스팜코리아",
       "manager": "옥스팜코리아",
@@ -14959,9 +14871,7 @@
       "latitude": 34.6142009,
       "longitude": 127.2986559
     },
-    "details": [
-      "선착순 1,500명 달성 시 즉시 마감."
-    ],
+    "details": ["선착순 1,500명 달성 시 즉시 마감."],
     "hosts": {
       "organizer": "전국마라톤협회",
       "manager": null,
@@ -15658,9 +15568,7 @@
       "latitude": 37.5650560057921,
       "longitude": 126.896211243867
     },
-    "details": [
-      "전 종목 기록칩이 제공되며 물품보관소와 탈의실을 운영합니다."
-    ],
+    "details": ["전 종목 기록칩이 제공되며 물품보관소와 탈의실을 운영합니다."],
     "hosts": {
       "organizer": "사회안전예방중앙회",
       "manager": "사회안전예방중앙회",
@@ -15992,9 +15900,7 @@
       "latitude": 36.6392628982389,
       "longitude": 127.483279186986
     },
-    "details": [
-      "5km와 10km 두 종목으로 진행되며 선착순 3,500명을 모집합니다."
-    ],
+    "details": ["5km와 10km 두 종목으로 진행되며 선착순 3,500명을 모집합니다."],
     "hosts": {
       "organizer": "청주청년회으소",
       "manager": "유고",
@@ -16605,7 +16511,7 @@
       "startTime": null,
       "endTime": null,
       "site": "https://bamseom.com",
-      "status": null,
+      "status": "접수마감",
       "price": {
         "HALF": 60000,
         "10km": 60000,
@@ -16795,9 +16701,7 @@
       "latitude": 37.520934,
       "longitude": 127.122959
     },
-    "details": [
-      "09.07(월) 당첨자 개별안내"
-    ],
+    "details": ["09.07(월) 당첨자 개별안내"],
     "hosts": {
       "organizer": "대한체육회",
       "manager": "대한체육회",
@@ -17033,9 +16937,7 @@
       "latitude": 37.3015478,
       "longitude": 127.0312944
     },
-    "details": [
-      "myPB 검색후 신청"
-    ],
+    "details": ["myPB 검색후 신청"],
     "hosts": {
       "organizer": null,
       "manager": null,
@@ -17428,9 +17330,7 @@
       "latitude": 36.382099,
       "longitude": 127.382775
     },
-    "details": [
-      "10km는 A조·B조로 운영되며, 모집인원 충원 시 조기 마감됩니다."
-    ],
+    "details": ["10km는 A조·B조로 운영되며, 모집인원 충원 시 조기 마감됩니다."],
     "hosts": {
       "organizer": "대전광역시 서구체육회",
       "manager": "대전광역시 서구육상연맹, JGMRUN(중검마련)",
@@ -21757,7 +21657,7 @@
       "startTime": null,
       "endTime": null,
       "site": "https://www.chiangmaimarathon.com/",
-      "status": null,
+      "status": "접수마감",
       "currency": "THB",
       "price": {
         "FULL(6.16~10.31)": 1500,
@@ -24621,9 +24521,7 @@
       "latitude": 37.8878119,
       "longitude": 127.6967141
     },
-    "details": [
-      "참가비 중 1인당 5,000원 기부."
-    ],
+    "details": ["참가비 중 1인당 5,000원 기부."],
     "hosts": {
       "organizer": "춘천시, 춘천레저태권도조직위원회",
       "manager": "춘천레저태권도조직위원회",
@@ -24682,9 +24580,7 @@
       "latitude": 37.4102033,
       "longitude": 127.1212796
     },
-    "details": [
-      "집결시간 오전 7시 30분, 출발시간 오전 8시 30분."
-    ],
+    "details": ["집결시간 오전 7시 30분, 출발시간 오전 8시 30분."],
     "hosts": {
       "organizer": null,
       "manager": null,
@@ -25341,7 +25237,7 @@
       "startTime": null,
       "endTime": null,
       "site": "https://mara1080.com/event/48ef8481-d64a-4806-85ed-27293c4ea478",
-      "status": null,
+      "status": "접수마감",
       "currency": "KRW",
       "price": {
         "4KM": 5000,
