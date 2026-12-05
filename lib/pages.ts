@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 
+import { getActiveInstagramEvents } from "@/lib/instagram-events";
 import { getCalendarSchedule } from "@/lib/kakao/event";
 import type { CalendarKind } from "@/lib/kakao/types";
 import {
@@ -133,7 +134,7 @@ export type LinkRace = {
   name: string;
   href: string;
   badge: string;
-  isToday: boolean; // 오늘 접수 시작
+  isToday: boolean; // 오늘 접수 시작 (이벤트는 오늘 응모 마감)
 };
 
 export async function getLinkPage() {
@@ -170,8 +171,22 @@ export async function getLinkPage() {
       ),
     );
 
+  // 인스타그램 무료 참가권 이벤트 (data/events.json · 응모 기간인 것만, 마감이 가까운 순)
+  const events = getActiveInstagramEvents(now)
+    .sort((a, b) => a.endDate.localeCompare(b.endDate))
+    .map(
+      (e): LinkRace => ({
+        slug: e.href, // 대회 slug가 없어서 게시물 주소를 key로 써요
+        name: e.name,
+        href: e.href,
+        badge: `참가권 ${e.tickets}장 · ${e.endDate === today ? "오늘" : formatShortDate(e.endDate)} 마감`,
+        isToday: e.endDate === today,
+      }),
+    );
+
   return {
     year: getMainYear(getUpcomingMarathons(now)),
+    events,
     upcoming: upcoming.map(({ m, schedule }): LinkRace => {
       const isToday = schedule.startDate === today;
       const time = schedule.startTime ? ` ${schedule.startTime}` : "";

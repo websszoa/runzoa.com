@@ -7,6 +7,7 @@ import { MainNewsletter } from "@/components/main/main-newsletter";
 import { MainOpenRegistration } from "@/components/main/main-open-registration";
 import { MainRegistrationSoon } from "@/components/main/main-registration-soon";
 import { MainInstagram, MainToss } from "@/components/main/main-social-banner";
+import { MainToday } from "@/components/main/main-today";
 import { MainThisMonth } from "@/components/main/main-this-month";
 import { MainRegistrationTba } from "@/components/main/main-registration-tba";
 
@@ -24,6 +25,8 @@ export default function Home() {
       <main className="flex-1">
         <MainHero />
         <MainEvent />
+        {/* 오늘 대회가 있는 날만 보여요 */}
+        <MainToday />
         <MainOpenRegistration />
         <MainInstagram />
         <MainRegistrationSoon />

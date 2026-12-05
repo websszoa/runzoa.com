@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BadgeCheck,
   CalendarCheck,
+  Gift,
   Home,
   Megaphone,
   Smartphone,
@@ -27,9 +28,30 @@ import { cn } from "@/lib/utils";
 // 링크 모음 (runzoa.com과 같은 디자인: 빨간 배경 + 프로필 + 대회 링크 + 달리는 러너)
 
 const RUNNERS = [
-  { icon: "🏃🏻‍♂️", message: "포기하고 싶다!!", duration: "22s", delay: "-2s", messageDelay: "-1s", className: "bottom-1.5 text-xl" },
-  { icon: "🏃🏽‍♀️", message: "달려!", duration: "29s", delay: "-11s", messageDelay: "-4s", className: "bottom-1 text-lg" },
-  { icon: "🏃🏿", message: "조금만 더!", duration: "36s", delay: "-20s", messageDelay: "-7s", className: "bottom-2 text-[22px]" },
+  {
+    icon: "🏃🏻‍♂️",
+    message: "포기하고 싶다!!",
+    duration: "22s",
+    delay: "-2s",
+    messageDelay: "-1s",
+    className: "bottom-1.5 text-xl",
+  },
+  {
+    icon: "🏃🏽‍♀️",
+    message: "달려!",
+    duration: "29s",
+    delay: "-11s",
+    messageDelay: "-4s",
+    className: "bottom-1 text-lg",
+  },
+  {
+    icon: "🏃🏿",
+    message: "조금만 더!",
+    duration: "36s",
+    delay: "-20s",
+    messageDelay: "-7s",
+    className: "bottom-2 text-[22px]",
+  },
 ];
 
 const SOCIAL_LINKS = [
@@ -50,7 +72,8 @@ const SOCIAL_LINKS = [
   },
 ];
 
-const focusClass = "outline-none focus-visible:ring-3 focus-visible:ring-white/70";
+const focusClass =
+  "outline-none focus-visible:ring-3 focus-visible:ring-white/70";
 const circleButtonClass = cn(
   "flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20",
   focusClass,
@@ -58,10 +81,16 @@ const circleButtonClass = cn(
 
 /** 외부 주소면 새 창으로 열어요 */
 const externalProps = (href: string) =>
-  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  href.startsWith("http")
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
 
-export function LinkPage({ data }: { data: Awaited<ReturnType<typeof getLinkPage>> }) {
-  const { year, upcoming, open, openTotal } = data;
+export function LinkPage({
+  data,
+}: {
+  data: Awaited<ReturnType<typeof getLinkPage>>;
+}) {
+  const { year, events, upcoming, open, openTotal } = data;
 
   return (
     // data-standalone: 사이트 헤더·푸터를 숨겨요 (app/globals.css)
@@ -84,7 +113,11 @@ export function LinkPage({ data }: { data: Awaited<ReturnType<typeof getLinkPage
 
       <div className="mx-auto w-full max-w-110 rounded-[2rem] border border-white/20 bg-white/10 px-5 py-7 backdrop-blur-sm sm:px-7 sm:py-9">
         <div className="mb-6 flex items-center justify-between">
-          <Link href="/" aria-label={`${APP_NAME} 홈으로`} className={circleButtonClass}>
+          <Link
+            href="/"
+            aria-label={`${APP_NAME} 홈으로`}
+            className={circleButtonClass}
+          >
             <Home className="size-4" aria-hidden="true" />
           </Link>
           <LinkCopyButton className={circleButtonClass} />
@@ -108,9 +141,12 @@ export function LinkPage({ data }: { data: Awaited<ReturnType<typeof getLinkPage
               <BadgeCheck className="size-4" />
             </span>
           </div>
-          <h1 className="mt-4 paperlogy-semibold text-2xl tracking-tight">@runzoa_official</h1>
+          <h1 className="mt-4 paperlogy-semibold text-2xl tracking-tight">
+            @runzoa_official
+          </h1>
           <p className="mt-2 break-keep nanum-regular text-sm leading-5.5 text-white/85">
-            &ldquo;{year && `${year} `}마라톤 일정&rdquo; &amp; &ldquo;접수중인 대회&rdquo;
+            &ldquo;{year && `${year} `}마라톤 일정&rdquo; &amp; &ldquo;접수중인
+            대회&rdquo;
             <br />
             지금 바로 확인하세요
           </p>
@@ -118,8 +154,36 @@ export function LinkPage({ data }: { data: Awaited<ReturnType<typeof getLinkPage
 
         <div className="mt-7 space-y-3">
           <MainLink title="런조아 홈" href="/" icon={Star} featured />
-          <MainLink title="토스 미니앱으로 보기" href={APP_TOSS_URL} icon={Smartphone} />
+          <MainLink
+            title="토스 미니앱으로 보기"
+            href={APP_TOSS_URL}
+            icon={Smartphone}
+          />
         </div>
+
+        {/* 응모 기간인 이벤트가 없으면 안 보여요 (data/events.json) */}
+        {events.length > 0 && (
+          <RaceSection
+            id="link-event-title"
+            title="이벤트 중인 대회"
+            icon={Gift}
+            total={events.length}
+            className="border-t border-white/25 pt-6"
+          >
+            {events.map((race) => (
+              <RaceLink
+                key={race.slug}
+                race={race}
+                icon={Gift}
+                iconClass={
+                  race.isToday
+                    ? "bg-purple-600 text-white"
+                    : "bg-white text-brand"
+                }
+              />
+            ))}
+          </RaceSection>
+        )}
 
         {upcoming.length > 0 && (
           <RaceSection
@@ -134,7 +198,11 @@ export function LinkPage({ data }: { data: Awaited<ReturnType<typeof getLinkPage
                 key={race.slug}
                 race={race}
                 icon={AlarmClock}
-                iconClass={race.isToday ? "bg-purple-600 text-white" : "bg-amber-300 text-red-700"}
+                iconClass={
+                  race.isToday
+                    ? "bg-purple-600 text-white"
+                    : "bg-amber-300 text-red-700"
+                }
               />
             ))}
           </RaceSection>
@@ -187,14 +255,21 @@ export function LinkPage({ data }: { data: Awaited<ReturnType<typeof getLinkPage
                 focusClass,
               )}
             >
-              <svg aria-hidden="true" className="size-4" viewBox="0 0 16 16" fill="currentColor">
+              <svg
+                aria-hidden="true"
+                className="size-4"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+              >
                 <path d={social.path} />
               </svg>
             </a>
           ))}
         </div>
 
-        <p className="mt-8 text-center nanum-regular text-xs text-white/70">{APP_COPYRIGHT}</p>
+        <p className="mt-8 text-center nanum-regular text-xs text-white/70">
+          {APP_COPYRIGHT}
+        </p>
       </div>
 
       {/* 아래쪽을 달리는 러너 */}
@@ -206,13 +281,24 @@ export function LinkPage({ data }: { data: Awaited<ReturnType<typeof getLinkPage
         {RUNNERS.map((runner) => (
           <div
             key={runner.message}
-            className={cn("detail-title-runner absolute left-0", runner.className)}
-            style={{ animationDuration: runner.duration, animationDelay: runner.delay }}
+            className={cn(
+              "detail-title-runner absolute left-0",
+              runner.className,
+            )}
+            style={{
+              animationDuration: runner.duration,
+              animationDelay: runner.delay,
+            }}
           >
-            <span className="promo-runner-message" style={{ animationDelay: runner.messageDelay }}>
+            <span
+              className="promo-runner-message"
+              style={{ animationDelay: runner.messageDelay }}
+            >
               {runner.message}
             </span>
-            <span className="detail-title-runner-icon block leading-none">{runner.icon}</span>
+            <span className="detail-title-runner-icon block leading-none">
+              {runner.icon}
+            </span>
           </div>
         ))}
       </div>
@@ -317,8 +403,12 @@ function RaceLink({
           <Icon className="size-4" aria-hidden="true" />
         </span>
         <span className="mt-0.5 min-w-0 flex-1">
-          <span className="block nanum-bold text-xs text-amber-200">[{race.badge}]</span>
-          <span className="block truncate nanum-regular text-sm">{race.name}</span>
+          <span className="block nanum-bold text-xs text-amber-200">
+            [{race.badge}]
+          </span>
+          <span className="block truncate nanum-regular text-sm">
+            {race.name}
+          </span>
         </span>
         <ArrowRight
           className="absolute right-4 size-4 text-white/70 transition-transform group-hover:translate-x-0.5"

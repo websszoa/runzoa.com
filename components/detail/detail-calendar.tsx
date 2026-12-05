@@ -103,7 +103,8 @@ export function DetailCalendar({
         {items.length > 0 && (
           // pt-6: 카드에 남는 자리가 없어도 위 네모 칸과 붙지 않게
           <div className="mt-auto pt-6">
-            <div className="space-y-2">
+            {/* 버튼이 두 개(대회일정 · 접수일정)면 한 줄에 반반 */}
+            <div className={cn("grid gap-2", items.length > 1 && "grid-cols-2")}>
               {items.map(({ kind, label }) => {
                 const added = adder.isAdded(slug, kind);
                 const loading = checking || adder.isAdding(slug, kind);
@@ -121,6 +122,7 @@ export function DetailCalendar({
                     onClick={() => adder.add({ slug, name, kind })}
                     className={cn(
                       BUTTON,
+                      items.length > 1 && "gap-1.5 px-2",
                       added
                         ? "bg-[#FDE041]/20 text-foreground"
                         : "bg-[#FDE041] text-black hover:bg-[#E6C721]",
