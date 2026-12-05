@@ -108,6 +108,7 @@ export function MarathonListPage({
           countLabel={countLabel}
           flatLabel={flatLabel}
           tone={tone}
+          filterable={kind === "all"}
         />
 
         <p className="mt-14 rounded-2xl bg-muted/40 px-5 py-4 nanum-regular text-sm text-muted-foreground">

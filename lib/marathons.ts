@@ -653,6 +653,7 @@ export type MarathonListData = {
   weekday: string; // "토"
   type: string; // "마라톤" | "트레일러닝"
   region: string; // 국내: 시·도 / 해외: 나라
+  overseas: boolean; // 해외 대회
   venue: string | null;
   scale: number | null;
   cancelled: boolean;
@@ -674,6 +675,7 @@ export function toListData(m: Marathon, now?: number): MarathonListData {
     weekday: getWeekday(m.event.startDate),
     type: m.info.type ?? "마라톤",
     region: getRegionLabel(m),
+    overseas: !isDomestic(m),
     venue: m.location.venue,
     scale: m.info.scale,
     cancelled: isCancelled(m),

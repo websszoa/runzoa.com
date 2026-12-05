@@ -22,11 +22,11 @@ export type StatusChip = {
   current?: boolean; // 지금 보고 있는 페이지면 강조
 };
 
-// 지금 보고 있는 페이지 칩: 배지 색의 연한 배경
+// 지금 보고 있는 페이지 칩: 배지 색의 연한 배경 (테두리 없음 — 크기가 안 변하게 투명하게만 해요)
 const CURRENT_CLASS: Record<string, string> = {
-  접수중: "border-brand/30 bg-brand/10",
-  접수예정: "border-blue-500/30 bg-blue-500/10",
-  접수미정: "border-emerald-600/30 bg-emerald-600/10",
+  접수중: "bg-brand/10",
+  접수예정: "bg-blue-500/10",
+  접수미정: "bg-emerald-600/10",
 };
 
 const CHIP_CLASS =
@@ -62,6 +62,7 @@ export function MarathonStatusChips({ chips }: { chips: StatusChip[] }) {
                         aria-current={chip.current ? "page" : undefined}
                         className={cn(
                           CHIP_CLASS,
+                          chip.current && "border-transparent hover:border-transparent",
                           chip.current && CURRENT_CLASS[chip.label],
                         )}
                       />
