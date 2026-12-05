@@ -81,10 +81,10 @@ export function MainToss() {
       tone="blue"
       eyebrow="RUNZOA IN TOSS"
       title="토스에서도 볼 수 있어요!"
-      description="앱을 따로 설치하지 않아도 토스에서 런조아를 바로 열고 대회 일정을 확인할 수 있어요."
+      description="토스 알림으로 마라톤 접수 시작 소식을 받아보세요!"
       chips={[
         { label: "설치 없이 바로", icon: Zap, iconClass: "text-amber-500" },
-        { label: "대회 일정 확인", icon: CalendarDays, iconClass: "text-blue-500" },
+        { label: "접수 일정 알림", icon: CalendarDays, iconClass: "text-blue-500" },
       ]}
       href={APP_TOSS_URL}
       buttonLabel="토스에서 런조아 열기"
