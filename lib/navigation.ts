@@ -13,6 +13,7 @@ import {
   Flame,
   House,
   Info,
+  Link2,
   LocateFixed,
   Mail,
   Megaphone,
@@ -138,6 +139,7 @@ export const FOOTER_INFO_GROUPS: FooterGroup[] = [
       { label: "Instagram", href: APP_INSTAGRAM_URL, icon: AtSign },
       { label: "Threads", href: APP_THREADS_URL, icon: MessageCircle },
       { label: "Toss", href: APP_TOSS_URL, icon: Smartphone },
+      { label: "Link", href: "/link", icon: Link2 }, // SNS 프로필용 링크 모음
     ],
   },
 ];

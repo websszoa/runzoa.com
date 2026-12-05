@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+import type { LinkRace, getLinkPage } from "@/lib/pages";
+import { LinkCopyButton } from "@/components/link/link-copy-button";
 import {
   AlarmClock,
   ArrowRight,
@@ -12,8 +15,6 @@ import {
   Star,
   type LucideIcon,
 } from "lucide-react";
-
-import { LinkCopyButton } from "@/components/link/link-copy-button";
 import {
   APP_COPYRIGHT,
   APP_EMAIL,
@@ -22,8 +23,6 @@ import {
   APP_THREADS_URL,
   APP_TOSS_URL,
 } from "@/lib/constants";
-import type { LinkRace, getLinkPage } from "@/lib/pages";
-import { cn } from "@/lib/utils";
 
 // 링크 모음 (runzoa.com과 같은 디자인: 빨간 배경 + 프로필 + 대회 링크 + 달리는 러너)
 
