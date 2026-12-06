@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { preload } from "react-dom";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
@@ -6,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthStatusToast } from "@/components/auth/auth-status-toast";
 import { PageBottomNav } from "@/components/page/page-bottom-nav";
 import { PageHeader } from "@/components/page/page-header";
+import { LoadingOverlay, PageLoading } from "@/components/page/page-loading";
 import { PageFooter } from "@/components/page/page-footer";
 import {
   APP_DESCRIPTION,
@@ -148,6 +150,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           />
           {/* Toaster 뒤에 있어야 로그인 결과 알림이 떠요 */}
           <AuthStatusToast />
+          {/* 로딩 화면 (처음 들어올 때 · 페이지 이동할 때 최소 0.5초)
+              주소를 읽어서 Suspense로 감싸요. 그 사이에는 같은 화면(fallback)이 보여요 */}
+          <Suspense fallback={<LoadingOverlay />}>
+            <PageLoading />
+          </Suspense>
         </ThemeProvider>
       </body>
     </html>

@@ -448,3 +448,70 @@ body:has(> [data-standalone]:not([style*="display: none"])) > :is(#site-header, 
     display: none;
   }
 }
+
+/* 로딩 화면 (components/page/page-loading.tsx · 예전 runzoa.com과 같은 디자인) */
+.page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  transition: opacity 300ms ease;
+}
+
+.page-loading--closing {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.page-loading-dot {
+  position: relative;
+  display: flex;
+  width: 60px;
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+
+  &::before {
+    content: "";
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--brand);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 0;
+    height: 0;
+    border: 10px solid #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: page-loading-pulse 1s -1s infinite ease;
+  }
+}
+
+@keyframes page-loading-pulse {
+  0% {
+    width: 0;
+    height: 0;
+  }
+  100% {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading {
+    transition: none;
+  }
+  .page-loading-dot::after {
+    animation: none;
+  }
+}
