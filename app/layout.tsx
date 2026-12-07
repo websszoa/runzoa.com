@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { preload } from "react-dom";
 import "./globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthStatusToast } from "@/components/auth/auth-status-toast";
@@ -18,6 +19,7 @@ import {
   APP_OG_IMAGE,
   APP_SITE_URL,
   APP_THREADS_URL,
+  GOOGLE_ANALYTICS_ID,
 } from "@/lib/constants";
 import { PRELOAD_FONT } from "@/lib/font-files";
 
@@ -157,6 +159,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Suspense>
         </ThemeProvider>
       </body>
+      {/* 구글 애널리틱스: 배포된 사이트에서만 켜요. (개발 중 방문이 통계에 섞이지 않게)
+          페이지 이동도 자동으로 기록돼요. (GA 관리 → 데이터 스트림 → 향상된 측정) */}
+      {process.env.NODE_ENV === "production" && <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} />}
     </html>
   );
 }

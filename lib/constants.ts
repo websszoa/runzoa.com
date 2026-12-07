@@ -10,6 +10,10 @@ export const APP_INSTAGRAM_URL = "https://www.instagram.com/runzoa_official";
 export const APP_THREADS_URL = "https://www.threads.com/@runzoa_official";
 export const APP_TOSS_URL = "https://tossminiapp.com/s/ZeWGJPQx";
 
+// 구글 애널리틱스 측정 ID (예전 runzoa.com과 같은 값이라 방문 기록이 이어져요)
+// 확인: analytics.google.com → 관리 → 데이터 스트림
+export const GOOGLE_ANALYTICS_ID = "G-SJT6ZMYPQJ";
+
 export const APP_DESCRIPTION =
   "국내외 마라톤 대회 정보, 코스 정보, 참가 신청, 마라톤 팁과 가이드를 제공하는 종합 마라톤 정보 사이트입니다.";
 export const APP_KEYWORDS =
