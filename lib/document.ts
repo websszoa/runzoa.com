@@ -161,7 +161,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
   eyebrow: "PRIVACY POLICY",
   title: "개인정보처리방침",
   description: `${APP_NAME}가 처리하는 개인정보의 항목과 목적, 보유 기간 및 이용자의 권리를 안내합니다.`,
-  effectiveDate: "2026년 12월 4일",
+  effectiveDate: "2026년 12월 8일",
   sections: [
     {
       id: "purpose",
@@ -287,6 +287,8 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       paragraphs: [
         "서비스는 로그인 상태 유지, 이용자 설정 저장, 오류 분석과 서비스 개선을 위해 쿠키 또는 유사한 저장 기술을 사용할 수 있습니다. 쿠키는 브라우저에 저장되는 작은 정보이며 이름이나 이메일을 직접 저장하지 않도록 최소화합니다.",
         "이용자는 브라우저 설정에서 쿠키 저장을 허용하거나 차단하고 기존 쿠키를 삭제할 수 있습니다. 필수 쿠키를 차단하면 로그인 등 일부 기능이 정상적으로 작동하지 않을 수 있습니다.",
+        "서비스는 방문 통계를 분석해 서비스를 개선하기 위해 Google LLC의 웹 분석 도구인 Google Analytics를 사용합니다. Google Analytics는 쿠키를 이용해 방문한 페이지, 페이지 이동 경로, 접속 일시, 브라우저·기기 정보, 대략적인 접속 지역(국가·도시)과 유입 경로 등 이용 기록을 개인을 직접 알아볼 수 없는 형태로 수집합니다. 이 정보는 Google의 서버(미국 등 국외)에서 처리되며, 이름·이메일 등 개인을 식별할 수 있는 정보와 결합하지 않고 광고 목적으로 이용하지 않습니다.",
+        "Google Analytics로 수집한 정보는 Google Analytics의 데이터 보관 설정에 따라 최대 14개월 동안 보관한 후 자동으로 삭제됩니다. 이용자는 브라우저에서 쿠키를 차단하거나, Google이 제공하는 Google 애널리틱스 차단 브라우저 부가기능(tools.google.com/dlpage/gaoptout)을 설치해 수집을 거부할 수 있습니다. Google의 정보 처리 방식은 Google 개인정보처리방침(policies.google.com/privacy)에서 확인할 수 있습니다.",
       ],
     },
     {
