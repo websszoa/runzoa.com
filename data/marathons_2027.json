@@ -3522,6 +3522,14 @@
         "10KM": 50000,
         "5KM": 40000
       },
+      "additional": [
+        {
+          "startDate": "2026-12-07",
+          "endDate": null,
+          "startTime": "15:00",
+          "endTime": null
+        }
+      ],
       "refund": {
         "endDate": null,
         "policy": null
