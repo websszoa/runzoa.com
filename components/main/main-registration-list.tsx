@@ -42,6 +42,18 @@ type Props = {
   items: RegistrationListItem[];
   promo?: RegistrationListPromo;
   tone?: SectionTone; // 섹션 색 (기본: 브랜드 빨강)
+  secondary?: RegistrationTableData; // 첫 번째 표 아래에 같은 디자인으로 하나 더 (없거나 비면 안 보여요)
+};
+
+// 표 하나에 필요한 값 (제목 줄 + 대회 목록)
+export type RegistrationTableData = {
+  statusText: string;
+  total: number;
+  viewAllHref: string;
+  viewAllLabel: string;
+  badge: string;
+  items: RegistrationListItem[];
+  promo?: RegistrationListPromo;
 };
 
 export function MainRegistrationList({
@@ -57,9 +69,10 @@ export function MainRegistrationList({
   items,
   promo,
   tone = "brand",
+  secondary,
 }: Props) {
   const t = TONES[tone];
-  if (items.length === 0) return null;
+  if (items.length === 0 && !secondary?.items.length) return null;
 
   return (
     <section
@@ -80,62 +93,104 @@ export function MainRegistrationList({
           </h2>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-2xl border bg-background sm:mt-12">
-          <div
-            className={cn(
-              "flex items-center gap-2 border-b px-5 py-3 nanum-regular text-xs text-muted-foreground sm:px-6",
-              t.bar,
-            )}
-          >
-            <CalendarCheck className={cn("size-4", t.text)} aria-hidden="true" />
-            <p className="flex items-center gap-1">
-              <time dateTime={today}>{today.replaceAll("-", ".")}</time>
-              {statusText}
-              <strong className={cn("nanum-bold", t.text)}>
-                {total.toLocaleString("ko-KR")}개
-              </strong>
-            </p>
-            <Link
-              href={viewAllHref}
-              className={cn(
-                "ml-auto inline-flex items-center gap-1 nanum-bold hover:underline",
-                t.text,
-              )}
-            >
-              {/* 화면에는 "전체보기"만, 검색엔진·화면낭독기에는 "OO 대회 전체보기"로 읽혀요 */}
-              <span className="sr-only">{viewAllLabel} </span>
-              전체보기
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
-          </div>
+        <RegistrationTable
+          className="mt-10 sm:mt-12"
+          today={today}
+          statusText={statusText}
+          total={total}
+          viewAllHref={viewAllHref}
+          viewAllLabel={viewAllLabel}
+          badge={badge}
+          items={items}
+          promo={promo}
+          tone={tone}
+        />
 
-          {/* 대회 한 칸의 디자인은 main-list-item.tsx에서 고쳐요 */}
-          <MainRowList
-            count={items.length}
-            extra={
-              promo && (
-                // 홀수일 때만: 2열(md 이상)에서 생기는 빈칸에 배너. 모바일(1열)에서는 숨김
-                <li className="hidden min-w-0 bg-background md:block">
-                  <PromoCell promo={promo} tone={tone} />
-                </li>
-              )
-            }
-          >
-            {items.map(({ item, sideLabel, openingLabel, badge: itemBadge }) => (
-              <li key={item.slug} className="min-w-0 bg-background">
-                <MainListItem
-                  item={item}
-                  badge={itemBadge ?? badge}
-                  sideLabel={sideLabel}
-                  openingLabel={openingLabel}
-                  tone={tone}
-                />
-              </li>
-            ))}
-          </MainRowList>
-        </div>
+        {/* 두 번째 표 (예: 접수중 아래 "추가 접수") — 대회가 없으면 안 보여요 */}
+        {secondary && secondary.items.length > 0 && (
+          <RegistrationTable
+            className="mt-6"
+            today={today}
+            {...secondary}
+            tone={tone}
+          />
+        )}
       </div>
     </section>
+  );
+}
+
+/** 표 하나: 제목 줄(날짜 · 개수 · 전체보기) + 2열 대회 목록 */
+function RegistrationTable({
+  className,
+  today,
+  statusText,
+  total,
+  viewAllHref,
+  viewAllLabel,
+  badge,
+  items,
+  promo,
+  tone,
+}: RegistrationTableData & { className?: string; today: string; tone: SectionTone }) {
+  const t = TONES[tone];
+  if (items.length === 0) return null;
+
+  return (
+    <div className={cn("overflow-hidden rounded-2xl border bg-background", className)}>
+      <div
+        className={cn(
+          "flex items-center gap-2 border-b px-5 py-3 nanum-regular text-xs text-muted-foreground sm:px-6",
+          t.bar,
+        )}
+      >
+        <CalendarCheck className={cn("size-4", t.text)} aria-hidden="true" />
+        <p className="flex items-center gap-1">
+          <time dateTime={today}>{today.replaceAll("-", ".")}</time>
+          {statusText}
+          <strong className={cn("nanum-bold", t.text)}>
+            {total.toLocaleString("ko-KR")}개
+          </strong>
+        </p>
+        <Link
+          href={viewAllHref}
+          className={cn(
+            "ml-auto inline-flex items-center gap-1 nanum-bold hover:underline",
+            t.text,
+          )}
+        >
+          {/* 화면에는 "전체보기"만, 검색엔진·화면낭독기에는 "OO 대회 전체보기"로 읽혀요 */}
+          <span className="sr-only">{viewAllLabel} </span>
+          전체보기
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+
+      {/* 대회 한 칸의 디자인은 main-list-item.tsx에서 고쳐요 */}
+      <MainRowList
+        count={items.length}
+        extra={
+          promo && (
+            // 홀수일 때만: 2열(md 이상)에서 생기는 빈칸에 배너. 모바일(1열)에서는 숨김
+            <li className="hidden min-w-0 bg-background md:block">
+              <PromoCell promo={promo} tone={tone} />
+            </li>
+          )
+        }
+      >
+        {items.map(({ item, sideLabel, openingLabel, badge: itemBadge }) => (
+          <li key={item.slug} className="min-w-0 bg-background">
+            <MainListItem
+              item={item}
+              badge={itemBadge ?? badge}
+              sideLabel={sideLabel}
+              openingLabel={openingLabel}
+              tone={tone}
+            />
+          </li>
+        ))}
+      </MainRowList>
+    </div>
   );
 }
 
