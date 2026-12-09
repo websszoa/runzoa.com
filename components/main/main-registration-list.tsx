@@ -194,7 +194,7 @@ function RegistrationTable({
   );
 }
 
-function PromoCell({
+export function PromoCell({
   promo,
   tone,
 }: {
