@@ -2,7 +2,7 @@ import { CalendarDays, MapPin, Users } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
-import { formatMarathonDate } from "@/lib/marathons";
+import { formatMarathonDate, getRegionLabel } from "@/lib/marathons";
 import type { MarathonDetailData } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export function DetailTitle({ data }: { data: MarathonDetailData }) {
   const { marathon, status, additionalStatus } = data;
-  const location = [marathon.location.region, marathon.location.venue]
+  const location = [getRegionLabel(marathon), marathon.location.venue]
     .filter(Boolean)
     .join(" · ");
 

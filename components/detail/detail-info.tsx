@@ -22,6 +22,7 @@ import {
   formatMarathonDate,
   formatMarathonPrices,
   getMarathonDistances,
+  getRegionLabel,
 } from "@/lib/marathons";
 import type { MarathonDetailData } from "@/lib/pages";
 
@@ -49,7 +50,7 @@ export function DetailInfo({ data }: { data: MarathonDetailData }) {
   const { marathon, dday } = data;
   const { info, event, registration, location, hosts } = marathon;
 
-  const place = [location.region, location.venue].filter(Boolean).join(" · ");
+  const place = [getRegionLabel(marathon), location.venue].filter(Boolean).join(" · ");
   const distances = getMarathonDistances(registration.price);
   const prices = Object.fromEntries(
     Object.entries(registration.price ?? {}).filter(([, price]) => price !== null),
