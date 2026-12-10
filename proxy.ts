@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import legacyRaceRedirects from "@/data/legacy_race_redirects.json";
 import { getMonthSummaries, getRunningMarathons } from "@/lib/marathons";
 
 // Cache Components에서는 페이지 안의 notFound()가 응답을 이미 200으로 보낸 뒤 실행돼요.
@@ -10,6 +11,11 @@ const VALID_SLUGS = new Set(getRunningMarathons().map((m) => m.slug));
 
 // /marathon/ 바로 아래의 고정 페이지 (대회 slug로 쓰면 안 되는 단어)
 const STATIC_PAGES = new Set(["open", "upcoming", "tba", "closed", "month", "search"]);
+
+// 예전 사이트의 지난 대회 주소 → 같은 대회의 최신 회차 (예: 2025 영덕 해변 마라톤 → 2026 페이지)
+// 예전 주소에 쌓인 검색 점수·외부 링크를 이어받아요. 같은 대회가 확실한 것만 넣었어요.
+// 목록에 없는 지난 대회는 그대로 404예요. (관련 없는 페이지로 보내면 구글이 소프트 404로 취급해요)
+const LEGACY_RACE_REDIRECTS = new Map(Object.entries(legacyRaceRedirects as Record<string, string>));
 
 export const config = {
   // 이미지 폴더(/marathon/cover/)는 페이지가 아니라서 검사하지 않아요.
@@ -39,6 +45,12 @@ export function proxy(request: NextRequest) {
       : second === undefined &&
         // 고정 페이지 또는 대회 상세: /marathon/open, /marathon/대회slug
         (STATIC_PAGES.has(first) ? first !== "month" : VALID_SLUGS.has(first)));
+
+  // 예전 대회 주소: 연결된 최신 회차 페이지가 지금도 있으면 영구 이동해요.
+  const legacyTarget = rest.length === 0 && second === undefined && LEGACY_RACE_REDIRECTS.get(first);
+  if (!valid && legacyTarget && VALID_SLUGS.has(legacyTarget)) {
+    return NextResponse.redirect(new URL(`/marathon/${legacyTarget}`, request.url), 308);
+  }
 
   if (!valid) {
     // 어떤 라우트와도 맞지 않는 주소로 rewrite → Next.js가 not-found 페이지를 404 상태로 보여줘요.
