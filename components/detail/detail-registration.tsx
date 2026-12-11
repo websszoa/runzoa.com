@@ -169,29 +169,6 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
                 )}
               </div>
 
-              {/* 접수 차수 (얼리버드 · 정규 접수 등) */}
-              {rounds.length > 0 && (
-                <dl className={BOX}>
-                  {rounds.map((round) => (
-                    <InfoRow key={round.name} label={round.name}>
-                      <span className="whitespace-nowrap">
-                        {formatRoundDate(round.startDate)}
-                        {round.startTime ? ` ${round.startTime}` : !round.endDate && "부터"}
-                      </span>
-                      {round.endDate && (
-                        <>
-                          {" "}
-                          <span className="whitespace-nowrap">
-                            ~ {formatRoundDate(round.endDate)}
-                            {round.endTime && ` ${round.endTime}`}
-                          </span>
-                        </>
-                      )}
-                    </InfoRow>
-                  ))}
-                </dl>
-              )}
-
               {prices.length > 0 && (
                 <dl className={BOX}>
                   {prices.map(([distance, price]) => (
@@ -202,6 +179,32 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
                     </InfoRow>
                   ))}
                 </dl>
+              )}
+
+              {/* 접수 차수 (얼리버드 · 정규 접수 등) — 가격표 아래, 빨강 · 파랑 별을 번갈아 */}
+              {rounds.length > 0 && (
+                <div className={cn("mt-6", LINES)}>
+                  {rounds.map((round, index) => (
+                    <Line
+                      key={round.name}
+                      color={index % 2 === 0 ? "text-red-400" : "text-blue-400"}
+                    >
+                      {round.name} :{" "}
+                      <span className="whitespace-nowrap">
+                        {`${formatRoundDate(round.startDate)}${round.startTime ? ` ${round.startTime}` : ""}`}
+                      </span>
+                      {round.endDate && (
+                        <>
+                          {" "}
+                          <span className="whitespace-nowrap">
+                            ~ {formatRoundDate(round.endDate)}
+                            {round.endTime && ` ${round.endTime}`}
+                          </span>
+                        </>
+                      )}
+                    </Line>
+                  ))}
+                </div>
               )}
 
               {additionals.map((add, index) => (
@@ -279,7 +282,7 @@ function getReminderText([race, registration]: CalendarItem[]) {
   return "시작 시각이 나오지 않아 종일 일정으로 담겨요.";
 }
 
-/** "2월 1일(월)" — 좁은 화면에서 줄이 바뀌지 않게 연도는 빼요 */
+/** "2월 1일(월)" — 차수 줄이 길어 연도는 빼요 (연도는 위 접수 시작에 있어요) */
 function formatRoundDate(date: string) {
   return formatMarathonDate(date).replace(/^\d+년 /, "");
 }
