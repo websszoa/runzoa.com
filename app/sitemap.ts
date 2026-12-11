@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/marathon/upcoming",
     "/marathon/tba",
     "/marathon/closed",
+    "/calendar",
     "/about",
     "/notice",
     "/geocoder",

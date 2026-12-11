@@ -4,6 +4,7 @@ import {
   AtSign,
   CalendarClock,
   CalendarDays,
+  CalendarHeart,
   CalendarX2,
   CircleAlert,
   ClipboardList,
@@ -106,6 +107,7 @@ export const FOOTER_FIND_GROUP: FooterGroup = {
     { label: "접수 예정", href: "/marathon/upcoming", icon: AlarmClock },
     { label: "접수 미정", href: "/marathon/tba", icon: CalendarClock },
     { label: "접수 마감", href: "/marathon/closed", icon: CalendarX2 },
+    { label: "캘린더 구독", href: "/calendar", icon: CalendarHeart },
   ],
 };
 

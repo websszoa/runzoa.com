@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, CalendarDays, LayoutDashboard, Mail, MessageCircle, Users } from "lucide-react";
+import { Bell, CalendarDays, CalendarSync, LayoutDashboard, Mail, MessageCircle, Users } from "lucide-react";
 
 import {
   MemberGate,
@@ -46,6 +46,7 @@ const MENU: MemberMenuItem<AdminData>[] = [
     icon: Bell,
     getBadge: ({ alertTotals }) => format(alertTotals.people, "명"),
   },
+  { href: "/admin/naver-calendar", label: "네이버 캘린더", icon: CalendarSync },
 ];
 
 export const useAdmin = () => useMemberData<AdminData>();

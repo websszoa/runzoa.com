@@ -515,3 +515,22 @@ body:has(> [data-standalone]:not([style*="display: none"])) > :is(#site-header, 
     animation: none;
   }
 }
+
+/* 캘린더 구독 페이지 배너 그림 (위아래로 천천히 떠 있어요) */
+@keyframes calendar-hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.calendar-hero-float {
+  animation: calendar-hero-float 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .calendar-hero-float {
+    animation: none;
+  }
+}

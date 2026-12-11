@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "crons": [
     { "path": "/toss/send-alerts/tomorrow", "schedule": "0 10 * * *" },
-    { "path": "/toss/send-alerts/today", "schedule": "0 23 * * *" }
+    { "path": "/toss/send-alerts/today", "schedule": "0 23 * * *" },
+    { "path": "/naver-calendar/sync", "schedule": "0 21 * * *" }
   ]
 }

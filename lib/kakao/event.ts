@@ -28,8 +28,8 @@ export function getCalendarSchedule(m: Marathon, kind: CalendarKind, now: number
   return { startDate, startTime, endTime: isOneDay ? (endTime ?? null) : null };
 }
 
-/** 대회 정보 줄 (톡캘린더 일정의 설명과 추가 완료 창이 같이 써요) */
-function getDetails(m: Marathon, kind: CalendarKind): SavedEntry[] {
+/** 대회 정보 줄 (톡캘린더·네이버 공유 캘린더 일정의 설명과 추가 완료 창이 같이 써요) */
+export function getCalendarDetails(m: Marathon, kind: CalendarKind): SavedEntry[] {
   const isRegistration = kind === "registration";
   const { venue, address } = m.location;
   const { distances, priceLabel } = toListData(m);
@@ -56,7 +56,7 @@ export function buildKakaoEvent(m: Marathon, kind: CalendarKind, now: number) {
 
   const isRegistration = kind === "registration";
   const description = [
-    ...getDetails(m, kind).map(({ label, value }) => `${label} : ${value}`),
+    ...getCalendarDetails(m, kind).map(({ label, value }) => `${label} : ${value}`),
     "",
     "* 일정은 변경될 수 있으니 공식 홈페이지에서 꼭 확인해 주세요.",
     `${APP_NAME}에서 보기 : ${APP_SITE_URL}/marathon/${m.slug}`,
@@ -131,7 +131,7 @@ export function describeKakaoEvent(
   now: number,
 ): SavedEntry[] {
   // 창에는 간단히 보여줘요. (톡캘린더 일정의 설명에는 모두 들어가요)
-  const [title, ...details] = getDetails(m, kind).filter(
+  const [title, ...details] = getCalendarDetails(m, kind).filter(
     ({ label }) => !["주소", "종목", "참가비"].includes(label),
   );
 

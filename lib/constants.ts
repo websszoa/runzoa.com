@@ -10,6 +10,14 @@ export const APP_INSTAGRAM_URL = "https://www.instagram.com/runzoa_official";
 export const APP_THREADS_URL = "https://www.threads.com/@runzoa_official";
 export const APP_TOSS_URL = "https://tossminiapp.com/s/ZeWGJPQx";
 
+// 네이버 공유 캘린더 공개 링크 (/calendar 페이지의 구독 버튼)
+// 네이버 캘린더 → 캘린더 설정 → "공개" 링크를 넣으세요. null이면 "링크 준비 중"으로 보여요.
+// ⚠️ 초대장 링크(m.calendar.naver.com/invite/...)는 1명만 참여할 수 있고 일정 수정 권한까지 줘서 쓰면 안 돼요.
+export const NAVER_CALENDAR_URLS: Record<"registration" | "race", string | null> = {
+  registration: "https://naver.me/GM3r9Hqc", // 런조아 접수일정 마라톤 모음
+  race: "https://naver.me/GjyTtobQ", // 런조아 대회일정 마라톤 모음
+};
+
 // 구글 애널리틱스 측정 ID (예전 runzoa.com과 같은 값이라 방문 기록이 이어져요)
 // 확인: analytics.google.com → 관리 → 데이터 스트림
 export const GOOGLE_ANALYTICS_ID = "G-SJT6ZMYPQJ";
