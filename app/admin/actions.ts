@@ -7,6 +7,7 @@ import { checkAdmin } from "@/lib/auth/admin";
 import { CONTACT_STATUSES, type ContactStatus } from "@/lib/contact";
 import { sendContactReplyEmail } from "@/lib/email/contact-emails";
 import { sendUnsubscribedEmail } from "@/lib/email/unsubscribe";
+import { type DraftMarathon, getDraftMarathons } from "@/lib/marathons";
 import { cancelSubscription } from "@/lib/newsletter-unsubscribe";
 
 // 관리자 작업: 문의 답변·삭제, 구독 취소·삭제
@@ -138,4 +139,11 @@ function fail(message: string): AdminActionResult {
 function dbError(label: string, error: unknown): AdminActionResult {
   console.error(`${label} 실패:`, error);
   return fail("처리하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+}
+
+/** 메인 "작성 중인 대회" 섹션 (관리자만 받아요 · 비회원 페이지에는 목록이 들어가지 않아요) */
+export async function getDraftMarathonList(): Promise<DraftMarathon[] | null> {
+  const admin = await checkAdmin();
+  if (admin.status !== 200) return null;
+  return getDraftMarathons();
 }

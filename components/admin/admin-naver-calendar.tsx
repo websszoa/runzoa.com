@@ -120,24 +120,6 @@ export function AdminNaverCalendar() {
       id="admin-naver-calendar"
       title="네이버 공유 캘린더"
       description="런조아 전용 네이버 계정의 공유 캘린더에 접수 시작일과 대회일을 따로 넣어요. 하루 한 번 자동으로 넣고, 대회를 추가한 뒤 바로 넣고 싶으면 '지금 넣기'를 눌러 주세요."
-      action={
-        status?.connected &&
-        (status.calendars.registration.calendarId || status.calendars.race.calendarId) && (
-          <Button
-            type="button"
-            onClick={sync}
-            disabled={pending}
-            className="h-11 rounded-lg bg-brand px-4 nanum-bold text-brand-foreground hover:bg-brand/90"
-          >
-            {pending ? (
-              <LoaderCircle className="animate-spin" aria-hidden="true" />
-            ) : (
-              <CalendarSync aria-hidden="true" />
-            )}
-            지금 넣기
-          </Button>
-        )
-      }
     >
       {error ? (
         <p className="py-6 nanum-regular text-sm text-destructive">{error}</p>
@@ -162,7 +144,7 @@ export function AdminNaverCalendar() {
                 ? `연결됨 · ${status.email ?? "네이버 계정"}`
                 : "연결된 네이버 계정이 없어요"}
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <a
                 href="/admin/naver-calendar/connect"
                 className={cn(buttonVariants({ variant: "outline" }), "h-10 rounded-lg nanum-bold")}
@@ -171,16 +153,32 @@ export function AdminNaverCalendar() {
                 {status.connected ? "다시 연결" : "전용 계정 연결"}
               </a>
               {status.connected && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={disconnect}
-                  disabled={pending}
-                  className="h-10 rounded-lg nanum-bold text-muted-foreground"
-                >
-                  <Unlink aria-hidden="true" />
-                  해제
-                </Button>
+                <>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={disconnect}
+                    disabled={pending}
+                    className="h-10 rounded-lg nanum-bold text-muted-foreground"
+                  >
+                    <Unlink aria-hidden="true" />
+                    해제
+                  </Button>
+                  {/* 캘린더 ID가 없으면 눌렀을 때 안내 토스트가 떠요 */}
+                  <Button
+                    type="button"
+                    onClick={sync}
+                    disabled={pending}
+                    className="h-10 rounded-lg bg-brand px-4 nanum-bold text-brand-foreground hover:bg-brand/90"
+                  >
+                    {pending ? (
+                      <LoaderCircle className="animate-spin" aria-hidden="true" />
+                    ) : (
+                      <CalendarSync aria-hidden="true" />
+                    )}
+                    지금 넣기
+                  </Button>
+                </>
               )}
             </div>
           </div>

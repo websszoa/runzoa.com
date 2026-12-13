@@ -6192,7 +6192,7 @@
       "startTime": null,
       "endTime": null,
       "site": "https://register.runczech.com/2027/vodafone-prague-marathon-2027?lang=en",
-      "status": null,
+      "status": "접수마감",
       "currency": "EUR",
       "price": {
         "FULL": 120,
@@ -6797,7 +6797,7 @@
       }
     },
     "registration": {
-      "startDate": "2026-11-31",
+      "startDate": "2026-11-30",
       "endDate": "2027-01-31",
       "startTime": null,
       "endTime": null,
@@ -7122,6 +7122,64 @@
     ],
     "hosts": {
       "organizer": "Wings for Life World Run",
+      "manager": null,
+      "sponsor": null,
+      "phone": null,
+      "email": null,
+      "instagram": null
+    }
+  },
+  {
+    "slug": "gyeonggi-marathon-2027",
+    "name": "제25회 경기마라톤대회",
+    "description": "경기마라톤대회는 경기도 수원에서 열리는 봄철 마라톤 대회로, 수원화성과 융·건릉 등 역사적인 명소를 배경으로 달리는 것이 특징입니다. 2026년 제24회 대회에서는 풀코스, 하프코스, 10KM, 5KM 종목이 운영되었으며 수원종합운동장에서 출발했습니다. 2027년 제25회 대회는 4월 개최가 예상되지만 정확한 개최일, 참가 종목, 접수 일정과 참가비는 공식 발표를 기다리고 있습니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null
+    },
+    "event": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": null,
+      "schedule": {}
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": null,
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "FULL": null,
+        "HALF": null,
+        "10KM": null,
+        "5KM": null
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경기",
+      "area": "수원시",
+      "venue": "수원종합운동장 (2026년 기준)",
+      "naver": "수원종합운동장",
+      "address": "경기도 수원시 장안구 경수대로 893",
+      "latitude": null,
+      "longitude": null
+    },
+    "details": [],
+    "hosts": {
+      "organizer": "경기일보사, 경기도육상연맹",
       "manager": null,
       "sponsor": null,
       "phone": null,

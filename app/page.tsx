@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { MainCalendar } from "@/components/main/main-calendar";
+import { MainDraftMarathons } from "@/components/main/main-draft-marathons";
 import { MainEvent } from "@/components/main/main-event";
 import { MainHero } from "@/components/main/main-hero";
 import { MainNewsletter } from "@/components/main/main-newsletter";
@@ -35,6 +36,8 @@ export default function Home() {
         <MainCalendar />
         <MainThisMonth />
         <MainNewsletter />
+        {/* 관리자만: 개최일이 비어 페이지가 없는 대회 */}
+        <MainDraftMarathons />
       </main>
     </>
   );

@@ -120,6 +120,27 @@ export function getAllMarathons(): readonly Marathon[] {
   return ALL_MARATHONS.filter((m) => m.slug?.trim() && m.name?.trim() && m.event.startDate);
 }
 
+/** 작성 중인 대회: slug·이름은 있는데 개최일이 비어 있어서 페이지가 만들어지지 않은 항목 (메인 관리자 섹션) */
+export type DraftMarathon = { slug: string; name: string; region: string; type: string; missing: string[] };
+
+export function getDraftMarathons(): DraftMarathon[] {
+  return ALL_MARATHONS.filter((m) => m.slug?.trim() && m.name?.trim() && !m.event.startDate).map(
+    (m) => ({
+      slug: m.slug,
+      name: m.name,
+      region: getRegionLabel(m),
+      type: m.info.type ?? "종목 미정",
+      // 채워야 할 값 (개최일은 항상 비어 있어요)
+      missing: [
+        "개최일",
+        ...(m.registration.startDate ? [] : ["접수일"]),
+        ...(m.location.venue ? [] : ["장소"]),
+        ...(Object.keys(m.registration.price ?? {}).length ? [] : ["종목"]),
+      ],
+    }),
+  );
+}
+
 /** 런조아에서 다루는 달리기 대회 전체 (개최일 순) */
 export function getRunningMarathons(): readonly Marathon[] {
   return RUNNING_MARATHONS;
