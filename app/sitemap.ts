@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CONTACT_ITEMS.map((item) => item.href),
     "/terms",
     "/privacy",
+    "/privacy/app",
     "/policy",
   ].map((path) => ({ url: url(path) }));
 
