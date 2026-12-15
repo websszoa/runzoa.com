@@ -8,6 +8,7 @@ import {
   ArrowRight,
   BadgeCheck,
   CalendarCheck,
+  CalendarHeart,
   Gift,
   Home,
   Megaphone,
@@ -157,6 +158,11 @@ export function LinkPage({
             title="토스 미니앱으로 보기"
             href={APP_TOSS_URL}
             icon={Smartphone}
+          />
+          <MainLink
+            title="네이버 캘린더로 일정 구독하기"
+            href="/calendar"
+            icon={CalendarHeart}
           />
         </div>
 
