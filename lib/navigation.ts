@@ -2,13 +2,25 @@ import type { LucideIcon } from "lucide-react";
 import {
   AlarmClock,
   AtSign,
+  Calendar1,
+  CalendarCheck2,
+  CalendarChevronsRight,
   CalendarClock,
   CalendarDays,
   CalendarHeart,
+  CalendarPlus,
+  CalendarRange,
+  CalendarSearch,
   CalendarX2,
   CircleAlert,
+  ClipboardCheck,
+  ClipboardCheckIcon,
   ClipboardList,
+  ClipboardMinus,
+  ClipboardPen,
+  ClipboardPenLine,
   ClipboardPlus,
+  ClipboardType,
   FilePenLine,
   FileText,
   Flame,
@@ -26,7 +38,11 @@ import {
   UserRound,
 } from "lucide-react";
 
-import { APP_INSTAGRAM_URL, APP_THREADS_URL, APP_TOSS_URL } from "@/lib/constants";
+import {
+  APP_INSTAGRAM_URL,
+  APP_THREADS_URL,
+  APP_TOSS_URL,
+} from "@/lib/constants";
 
 // 없는 페이지로 링크하면 검색엔진이 404를 수집해요.
 
@@ -91,35 +107,47 @@ export const SHEET_NAVIGATION: NavItem[][] = [
 // "월별 일정" 그룹은 데이터로 자동 생성해요. (components/page/page-footer.tsx)
 // https://로 시작하는 주소는 새 창으로 열려요.
 // ==========================================================
-export type FooterLink = { label: string; href: string; icon: LucideIcon };
+export type FooterLink = {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  count?: number; // 이름 옆 숫자 (월별 일정: 그달 개최 대회 수)
+};
 export type FooterGroup = {
   title: string; // 화면에 보이는 영문 제목
   label: string; // 화면 낭독기용 한글 이름
   links: FooterLink[];
 };
 
-export const FOOTER_FIND_GROUP: FooterGroup = {
-  title: "Explore",
-  label: "대회 찾기",
-  links: [
-    { label: "대회 일정", href: "/marathon", icon: CalendarDays },
-    { label: "접수 중", href: "/marathon/open", icon: Flame },
-    { label: "접수 예정", href: "/marathon/upcoming", icon: AlarmClock },
-    { label: "접수 미정", href: "/marathon/tba", icon: CalendarClock },
-    { label: "접수 마감", href: "/marathon/closed", icon: CalendarX2 },
-    { label: "캘린더 구독", href: "/calendar", icon: CalendarHeart },
-  ],
-};
-
-export const FOOTER_INFO_GROUPS: FooterGroup[] = [
+// 월별 일정(Monthly) 다음에 이 순서로 보여요.
+export const FOOTER_GROUPS: FooterGroup[] = [
+  {
+    title: "Explore",
+    label: "대회 찾기",
+    links: [
+      { label: "대회일정", href: "/marathon", icon: CalendarSearch },
+      { label: "접수중", href: "/marathon/open", icon: CalendarCheck2 },
+      {
+        label: "접수예정",
+        href: "/marathon/upcoming",
+        icon: CalendarChevronsRight,
+      },
+      { label: "접수미정", href: "/marathon/tba", icon: CalendarClock },
+      { label: "접수마감", href: "/marathon/closed", icon: CalendarX2 },
+    ],
+  },
   {
     title: "Support",
     label: "고객지원",
     links: [
       { label: "등록문의", href: "/contact", icon: ClipboardPlus },
-      { label: "문의사항", href: "/contact/inquiry", icon: MessageCircleQuestion },
-      { label: "불편신고", href: "/contact/complaint", icon: CircleAlert },
-      { label: "수정요청", href: "/contact/correction", icon: FilePenLine },
+      {
+        label: "문의사항",
+        href: "/contact/inquiry",
+        icon: ClipboardCheck,
+      },
+      { label: "불편신고", href: "/contact/complaint", icon: ClipboardMinus },
+      { label: "수정요청", href: "/contact/correction", icon: ClipboardType },
       { label: "좌표변환", href: "/geocoder", icon: LocateFixed },
     ],
   },
@@ -127,21 +155,31 @@ export const FOOTER_INFO_GROUPS: FooterGroup[] = [
     title: "Policy",
     label: "정책",
     links: [
-      { label: "소개", href: "/about", icon: Info },
-      { label: "공지사항", href: "/notice", icon: Megaphone },
-      { label: "이용약관", href: "/terms", icon: FileText },
+      { label: "소개", href: "/about", icon: ClipboardPen },
+      { label: "공지사항", href: "/notice", icon: ClipboardPenLine },
+      { label: "이용약관", href: "/terms", icon: ClipboardList },
       { label: "운영정책", href: "/policy", icon: ClipboardList },
-      { label: "개인정보", href: "/privacy", icon: ShieldCheck },
+      { label: "개인정보", href: "/privacy", icon: ClipboardCheck },
+    ],
+  },
+  {
+    title: "Subscribe",
+    label: "소식 받기",
+    links: [
+      { label: "이메일 구독", href: "/newsletter", icon: CalendarRange },
+      { label: "네이버 캘린더", href: "/calendar", icon: CalendarHeart },
+      { label: "카카오 캘린더", href: "/calendar/kakao", icon: CalendarPlus },
+      { label: "토스 미니앱", href: "/toss", icon: Calendar1 },
     ],
   },
   {
     title: "Social",
     label: "소셜 미디어",
     links: [
-      { label: "Instagram", href: APP_INSTAGRAM_URL, icon: AtSign },
-      { label: "Threads", href: APP_THREADS_URL, icon: MessageCircle },
-      { label: "Toss", href: APP_TOSS_URL, icon: Smartphone },
-      { label: "Link", href: "/link", icon: Link2 }, // SNS 프로필용 링크 모음
+      { label: "인스타그램", href: APP_INSTAGRAM_URL, icon: AtSign },
+      { label: "쓰레드", href: APP_THREADS_URL, icon: MessageCircle },
+      { label: "토스", href: APP_TOSS_URL, icon: Smartphone },
+      { label: "링크", href: "/link", icon: Link2 }, // SNS 프로필용 링크 모음
     ],
   },
 ];

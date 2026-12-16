@@ -2,7 +2,7 @@ import "server-only";
 
 import { Resend } from "resend";
 
-const DEFAULT_FROM = "RUNZOA <noreply@runzoa.com>";
+export const DEFAULT_FROM = "RUNZOA <noreply@runzoa.com>";
 
 /** 메일 보내기 (Resend). 실패하면 에러를 던져요. */
 export async function sendEmail({

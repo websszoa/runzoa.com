@@ -19,7 +19,6 @@ type Status = MyPageData["newsletter"] | "비회원" | "확인 중";
 // 마우스를 올렸을 때 버튼이 움직이면 가장자리에서 깜박여서, 색과 화살표만 바꿔요.
 const BUTTON =
   "group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand px-6 nanum-bold text-sm text-brand-foreground transition-colors duration-300 ease-out hover:bg-brand/90";
-const STATUS = "flex h-11 items-center gap-2 px-1 nanum-bold text-sm";
 
 async function fetchStatus(): Promise<Status> {
   if (!hasLoginCookie()) return "비회원";
@@ -73,31 +72,23 @@ export function NewsletterSubscribe({
           구독 상태 확인 중
         </button>
       ) : status === "구독중" ? (
-        <>
-          <Link href="/mypage/newsletter" className={BUTTON}>
-            <MailCheck className="size-4" aria-hidden="true" />
-            구독 관리하기
-            {arrow}
-          </Link>
-          <p className={cn(STATUS, "text-emerald-700 dark:text-emerald-400")}>
-            <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            구독하고 있어요
-          </p>
-        </>
+        // 구독 중이면 상태를 버튼에 바로 보여줘요. (누르면 마이페이지 구독 관리)
+        <Link
+          href="/mypage/newsletter"
+          className={BUTTON}
+        >
+          <MailCheck className="size-4" aria-hidden="true" />
+          구독 중이에요
+          <span className="h-3.5 w-px bg-brand-foreground/40" aria-hidden="true" />
+          <span className="nanum-regular text-brand-foreground/90">관리하기</span>
+          {arrow}
+        </Link>
       ) : (
-        <>
-          <NewsletterButton source={source} onSubscribed={refresh} className={BUTTON}>
-            <HandHeart className="size-4" aria-hidden="true" />
-            {label}
-            {arrow}
-          </NewsletterButton>
-          {(status === "미구독" || status === "구독취소") && (
-            <p className={cn(STATUS, "text-muted-foreground")}>
-              <span className="size-2 rounded-full bg-gray-400" aria-hidden="true" />
-              구독하고 있지 않아요
-            </p>
-          )}
-        </>
+        <NewsletterButton source={source} onSubscribed={refresh} className={BUTTON}>
+          <HandHeart className="size-4" aria-hidden="true" />
+          {label}
+          {arrow}
+        </NewsletterButton>
       )}
     </div>
   );

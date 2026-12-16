@@ -6,6 +6,7 @@ import { z } from "zod";
 import { checkAdmin } from "@/lib/auth/admin";
 import { CONTACT_STATUSES, type ContactStatus } from "@/lib/contact";
 import { sendContactReplyEmail } from "@/lib/email/contact-emails";
+import { removeContact } from "@/lib/email/newsletter-contacts";
 import { sendUnsubscribedEmail } from "@/lib/email/unsubscribe";
 import { type DraftMarathon, getDraftMarathons } from "@/lib/marathons";
 import { cancelSubscription } from "@/lib/newsletter-unsubscribe";
@@ -88,8 +89,25 @@ export async function deleteContact(id: string): Promise<AdminActionResult> {
   return deleteRow("contacts", id, "문의");
 }
 
+/** 구독자 삭제. Resend 받는 사람 목록에서도 지워요. */
 export async function deleteSubscriber(id: string): Promise<AdminActionResult> {
-  return deleteRow("newsletters", id, "구독자");
+  const admin = await checkAdmin();
+  if (admin.status !== 200) return NO_PERMISSION;
+  if (!idSchema.safeParse(id).success) return BAD_INPUT;
+
+  const { data: row } = await admin.supabase
+    .from("newsletters")
+    .select("email")
+    .eq("id", id)
+    .maybeSingle();
+  const result = await deleteRow("newsletters", id, "구독자");
+  if (result.success && row?.email) {
+    const email: string = row.email;
+    after(() =>
+      removeContact(email).catch((error) => console.error("Resend 연락처 삭제 실패:", error)),
+    );
+  }
+  return result;
 }
 
 /**

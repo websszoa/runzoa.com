@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarDays, Check, LoaderCircle, TriangleAlert } from "lucide-react";
+import { CalendarCheck, CalendarDays, Check, Heart, LoaderCircle, Sparkles, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import { ElapsedTime } from "@/components/calendar/elapsed-time";
 import type { KakaoCalendar } from "@/components/calendar/use-kakao-calendar";
@@ -19,7 +19,7 @@ import { startLogin } from "@/lib/auth/start-login";
 // ⚠️ 카카오로 로그인했어도 톡캘린더 동의는 따로 받아야 해서, 체크하라는 안내를 크게 보여줘요.
 
 export function KakaoCalendarDialog({ calendar }: { calendar: KakaoCalendar }) {
-  const { state, refresh, reset, dialogOpen, setDialogOpen, notice } = calendar;
+  const { state, refresh, reset, dialogOpen, setDialogOpen, notice, justConnected } = calendar;
   const [movingSince, setMovingSince] = useState<number | null>(null);
   const [disconnecting, setDisconnecting] = useState(false);
 
@@ -78,6 +78,20 @@ export function KakaoCalendarDialog({ calendar }: { calendar: KakaoCalendar }) {
   const isGuest = state.status === "guest";
   const isConnected = state.status === "connected";
   const moving = movingSince !== null;
+
+  // 방금 연결하고 돌아왔으면 구독 완료처럼 완료 창을 보여줘요. (상태 확인 중에도)
+  if (justConnected && (isConnected || state.status === "checking")) {
+    return (
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogLayout
+          title="톡캘린더 연결이 완료됐어요! 🎉"
+          description="이제 대회 상세 페이지에서 노란 버튼을 누르면 접수일과 대회일이 내 톡캘린더에 담겨요."
+        >
+          <KakaoCalendarSuccess onClose={() => setDialogOpen(false)} />
+        </DialogLayout>
+      </Dialog>
+    );
+  }
 
   return (
     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -223,5 +237,28 @@ export function KakaoCalendarDialog({ calendar }: { calendar: KakaoCalendar }) {
         )}
       </DialogLayout>
     </Dialog>
+  );
+}
+
+/** 연결 완료 그림 (뉴스레터 구독 완료와 같은 애니메이션 · app/globals.css의 contact-success-*) */
+function KakaoCalendarSuccess({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="space-y-5">
+      <div
+        aria-hidden="true"
+        className="relative mx-auto flex h-36 w-52 items-center justify-center overflow-hidden"
+      >
+        <span className="contact-success-cloud absolute bottom-5 left-5 h-7 w-16 rounded-full bg-amber-100" />
+        <span className="contact-success-cloud contact-success-cloud--right absolute right-3 bottom-8 h-6 w-14 rounded-full bg-yellow-100" />
+        <div className="contact-success-mail relative z-10 flex size-20 items-center justify-center rounded-[1.6rem] border border-yellow-200 bg-linear-to-br from-white to-yellow-50 shadow-[0_12px_30px_rgba(234,179,8,0.18)]">
+          <CalendarCheck className="size-10 text-[#191919]" />
+        </div>
+        <Sparkles className="contact-success-spark absolute top-6 left-8 size-5 text-amber-400" />
+        <Heart className="contact-success-spark contact-success-spark--two absolute top-4 right-8 size-4 fill-rose-300 text-rose-300" />
+      </div>
+      <Button type="button" onClick={onClose} className={DIALOG_YELLOW_BUTTON}>
+        확인
+      </Button>
+    </div>
   );
 }

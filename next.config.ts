@@ -19,7 +19,6 @@ const LEGACY_REDIRECTS = [
   { source: "/support", destination: "/contact" },
   { source: "/new", destination: "/notice" },
   { source: "/news", destination: "/notice" },
-  { source: "/newsletter", destination: "/" }, // 구독하기가 홈 맨 아래에 있어요
   { source: "/calendar-add", destination: "/calendar" }, // 예전 "카카오 캘린더에 추가" 페이지
 ];
 

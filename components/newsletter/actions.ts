@@ -3,6 +3,7 @@
 import { after } from "next/server";
 import { z } from "zod";
 
+import { syncContactQuietly } from "@/lib/email/newsletter-contacts";
 import { sendNewsletterEmails } from "@/lib/email/newsletter-emails";
 import {
   NEWSLETTER_SOURCES,
@@ -48,7 +49,8 @@ export async function subscribeNewsletter(
     };
   }
 
-  // 메일은 응답을 보낸 뒤에 발송해요.
+  // 메일 발송과 Resend 받는 사람 목록 추가는 응답을 보낸 뒤에 해요.
   after(() => sendNewsletterEmails(data, from.data, newsletterId));
+  after(() => syncContactQuietly(data.email.toLowerCase(), true));
   return { success: true };
 }

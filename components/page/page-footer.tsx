@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { Calendar } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import {
   APP_COPYRIGHT,
   APP_DESCRIPTION,
@@ -15,11 +15,7 @@ import {
   getKoreanToday,
   getMonthSummaries,
 } from "@/lib/marathons";
-import {
-  FOOTER_FIND_GROUP,
-  FOOTER_INFO_GROUPS,
-  type FooterGroup,
-} from "@/lib/navigation";
+import { FOOTER_GROUPS, type FooterGroup } from "@/lib/navigation";
 
 const MONTH_LINK_COUNT = 5;
 
@@ -27,7 +23,9 @@ const MONTH_LINK_COUNT = 5;
 // 모든 페이지 하단에서 월별 페이지로 가는 내부 링크가 생겨서 SEO에 유리해요.
 // 달이 바뀌어야 하므로 1시간마다 갱신해요.
 // (아이콘은 캐시에 저장할 수 없어서 PageFooter에서 붙여요)
-async function getMonthLinks(): Promise<{ label: string; href: string }[]> {
+async function getMonthLinks(): Promise<
+  { label: string; href: string; count: number }[]
+> {
   "use cache";
   cacheLife("hours");
 
@@ -39,6 +37,7 @@ async function getMonthLinks(): Promise<{ label: string; href: string }[]> {
   return months.map((s) => ({
     label: formatMonthLabel(s.month),
     href: `/marathon/month/${s.month}`,
+    count: s.count, // 그달에 개최되는 대회 수
   }));
 }
 
@@ -48,15 +47,15 @@ export async function PageFooter() {
   const monthGroup: FooterGroup = {
     title: "Monthly",
     label: "월별 일정",
-    links: monthLinks.map((link) => ({ ...link, icon: Calendar })),
+    links: monthLinks.map((link) => ({ ...link, icon: CalendarDays })),
   };
-  const groups = [monthGroup, FOOTER_FIND_GROUP, ...FOOTER_INFO_GROUPS].filter(
+  const groups = [monthGroup, ...FOOTER_GROUPS].filter(
     (g) => g.links.length > 0,
   );
 
   return (
     <footer id="site-footer" className="border-t bg-muted/20">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[4fr_6fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,250px)_minmax(0,1fr)] lg:gap-16 lg:px-8">
         {/* 로고 · 슬로건 · 소개 · 연락처 */}
         <div>
           <Link
@@ -66,13 +65,13 @@ export async function PageFooter() {
           >
             {APP_ENG_NAME}
           </Link>
-          <p className="mt-2 nanum-regular text-[15px] text-foreground">
+          <p className="mt-2 nanum-regular text-[15px] text-muted-foreground">
             {APP_SLOGAN}
           </p>
           <p className="mt-2 max-w-lg break-keep nanum-regular text-sm leading-6 text-muted-foreground">
-            {APP_DESCRIPTION}
+            항상 방문해 주셔서 감사합니다. 😊😍😃
           </p>
-          <address className="mt-4 flex flex-col gap-3 nanum-regular text-sm not-italic text-muted-foreground sm:flex-row sm:items-center sm:gap-5">
+          <address className="mt-4 flex flex-col gap-2 nanum-regular text-sm not-italic text-muted-foreground">
             <a
               href={`tel:${APP_PHONE.replaceAll("-", "")}`}
               className="flex items-center gap-2 transition-colors hover:text-foreground"
@@ -83,20 +82,20 @@ export async function PageFooter() {
               href={`mailto:${APP_EMAIL}`}
               className="flex items-center gap-2 transition-colors hover:text-foreground"
             >
-              이메일 문의 <span className="text-foreground">{APP_EMAIL}</span>
+              이메일 <span className="text-foreground">{APP_EMAIL}</span>
             </a>
           </address>
         </div>
 
-        {/* 메뉴 (첫 번째 "월별 일정"만 칸을 넓혀서 오른쪽 여백을 더 줘요) */}
-        <div className="grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-[1.3fr_repeat(4,1fr)] sm:gap-2">
+        {/* 메뉴 6칸: Monthly · Explore · Support · Policy · Subscribe · Social (넓은 화면에서는 글자 길이만큼 칸을 쓰고 사이를 고르게 벌려요) */}
+        <div className="grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-6">
           {groups.map(({ title, label, links }) => (
             <nav key={title} aria-label={label}>
               <p className="paperlogy-medium text-xs tracking-[0.16em] uppercase text-brand">
                 {title}
               </p>
               <ul className="mt-4 space-y-3">
-                {links.map(({ label, href, icon: Icon }) => (
+                {links.map(({ label, href, icon: Icon, count }) => (
                   <li key={href}>
                     <Link
                       href={href}
@@ -111,6 +110,11 @@ export async function PageFooter() {
                         className="size-4 shrink-0 text-brand"
                       />
                       {label}
+                      {count !== undefined && (
+                        <span className="text-xs text-muted-foreground/70 tabular-nums">
+                          ({count.toLocaleString("ko-KR")})
+                        </span>
+                      )}
                     </Link>
                   </li>
                 ))}

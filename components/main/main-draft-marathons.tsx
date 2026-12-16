@@ -6,9 +6,8 @@ import { CalendarCheck, MapPin, Tag } from "lucide-react";
 import { getDraftMarathonList } from "@/app/admin/actions";
 import { MainRowList } from "@/components/main/main-list-item";
 import { hasLoginCookie } from "@/lib/auth/login-cookie";
-import { getBadgeColor, StatusBadge } from "@/components/marathon/marathon-status-badge";
+import { StatusBadge } from "@/components/marathon/marathon-status-badge";
 import { TONES } from "@/components/marathon/marathon-tones";
-import { Badge } from "@/components/ui/badge";
 import type { DraftMarathon } from "@/lib/marathons";
 import { cn } from "@/lib/utils";
 
@@ -38,24 +37,11 @@ export function MainDraftMarathons() {
 
   return (
     <section
-      aria-labelledby="draft-marathons-title"
+      aria-label="작성 중인 대회 (관리자만 보여요)"
       className={cn("bg-linear-to-b to-background", t.section)}
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          {/* 접수중 섹션과 같은 디자인 (관리자만 보여요) */}
-          <Badge className={cn("nanum-bold", getBadgeColor("작성중"))}>작성중</Badge>
-          <h2
-            id="draft-marathons-title"
-            className="mt-2 break-keep paperlogy-semibold text-balance text-3xl leading-[1.15] tracking-tight sm:text-5xl"
-          >
-            개최일이 비어 있어
-            <br />
-            페이지가 없는 대회예요!
-          </h2>
-        </div>
-
-        <div className="mt-10 overflow-hidden rounded-2xl border bg-background sm:mt-12">
+        <div className="overflow-hidden rounded-2xl border bg-background">
           <div
             className={cn(
               "flex items-center gap-2 border-b px-5 py-3 nanum-regular text-xs text-muted-foreground sm:px-6",
