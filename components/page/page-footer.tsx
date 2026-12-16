@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Mail, Smartphone } from "lucide-react";
 import {
   APP_COPYRIGHT,
-  APP_DESCRIPTION,
   APP_EMAIL,
   APP_ENG_NAME,
   APP_NAME,
   APP_PHONE,
-  APP_SLOGAN,
 } from "@/lib/constants";
 import {
   formatMonthLabel,
@@ -55,7 +53,7 @@ export async function PageFooter() {
 
   return (
     <footer id="site-footer" className="border-t bg-muted/20">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,250px)_minmax(0,1fr)] lg:gap-16 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-16 xl:grid-cols-[minmax(0,310px)_minmax(0,1fr)] xl:gap-16 lg:px-8">
         {/* 로고 · 슬로건 · 소개 · 연락처 */}
         <div>
           <Link
@@ -65,24 +63,25 @@ export async function PageFooter() {
           >
             {APP_ENG_NAME}
           </Link>
-          <p className="mt-2 nanum-regular text-[15px] text-muted-foreground">
-            {APP_SLOGAN}
-          </p>
           <p className="mt-2 max-w-lg break-keep nanum-regular text-sm leading-6 text-muted-foreground">
-            항상 방문해 주셔서 감사합니다. 😊😍😃
+            🏃 대회 찾는 건 런조아가, 달리는 건 여러분이! <br />
+            🏃‍♂️ 대회 날 까먹기 전에, 카톡 캘린더에 쏙! <br />
+            🏃🏻 접수 시작 놓치기 전에, 토스 미니앱 알림 켜두기!
           </p>
           <address className="mt-4 flex flex-col gap-2 nanum-regular text-sm not-italic text-muted-foreground">
             <a
               href={`tel:${APP_PHONE.replaceAll("-", "")}`}
               className="flex items-center gap-2 transition-colors hover:text-foreground"
             >
-              대표번호 <span className="text-foreground">{APP_PHONE}</span>
+              <Smartphone aria-label="대표번호" className="size-4 shrink-0" />
+              <span className="text-foreground">{APP_PHONE}</span>
             </a>
             <a
               href={`mailto:${APP_EMAIL}`}
               className="flex items-center gap-2 transition-colors hover:text-foreground"
             >
-              이메일 <span className="text-foreground">{APP_EMAIL}</span>
+              <Mail aria-label="이메일" className="size-4 shrink-0" />
+              <span className="text-foreground">{APP_EMAIL}</span>
             </a>
           </address>
         </div>

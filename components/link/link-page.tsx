@@ -161,7 +161,7 @@ export function LinkPage({
           />
           <MainLink
             title="네이버 캘린더로 일정 구독하기"
-            href="/calendar"
+            href="/calendar/naver"
             icon={CalendarHeart}
           />
         </div>

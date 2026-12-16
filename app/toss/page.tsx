@@ -30,6 +30,7 @@ export default function TossRoute() {
   return (
     <SubscribeGuide
       id="toss"
+      href="/toss"
       icon={Smartphone}
       eyebrow="TOSS MINI APP"
       title="토스에서 접수 알림 받으세요"

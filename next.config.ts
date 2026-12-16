@@ -19,7 +19,8 @@ const LEGACY_REDIRECTS = [
   { source: "/support", destination: "/contact" },
   { source: "/new", destination: "/notice" },
   { source: "/news", destination: "/notice" },
-  { source: "/calendar-add", destination: "/calendar" }, // 예전 "카카오 캘린더에 추가" 페이지
+  { source: "/calendar-add", destination: "/calendar/kakao" }, // 예전 "카카오 캘린더에 추가" 페이지
+  { source: "/calendar", destination: "/calendar/naver" }, // 네이버 캘린더 페이지 주소 변경 (2026-12)
 ];
 
 // 포스터 파일이 없는 대회 (기본 이미지 runzoa.webp를 보여줘요 → lib/constants.ts)

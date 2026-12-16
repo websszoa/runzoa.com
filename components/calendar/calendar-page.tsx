@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { PageTitle } from "@/components/page/page-title";
+import { SubscribeNav } from "@/components/subscribe/subscribe-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { NAVER_CALENDAR_URLS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -14,7 +15,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-// 캘린더 구독 페이지 (/calendar)
+// 네이버 캘린더 구독 페이지 (/calendar/naver)
 // 런조아 전용 네이버 계정의 공유 캘린더 2개(접수일정 · 대회일정)를 소개하고 배너의 버튼으로 구독 링크에 보내요.
 // 캘린더에 일정을 넣는 일은 lib/naver/shared-calendar.ts가 해요. (관리자 → 네이버 캘린더)
 
@@ -82,6 +83,7 @@ export function CalendarPage() {
         title="마라톤 일정, 캘린더로 받아보세요"
         description="한 번만 구독하면 런조아에 올라오는 국내 마라톤의 접수 시작일과 대회일이 내 네이버 캘린더에 자동으로 들어가요."
       />
+      <SubscribeNav href="/calendar/naver" />
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
         <CalendarHero />

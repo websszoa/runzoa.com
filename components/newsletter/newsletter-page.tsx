@@ -4,6 +4,7 @@ import { CalendarCheck, CalendarDays, CircleAlert, Flame, Mail, MailX } from "lu
 import { NewsletterSample } from "@/components/newsletter/newsletter-sample";
 import { NewsletterSubscribe } from "@/components/newsletter/newsletter-subscribe";
 import { PageTitle } from "@/components/page/page-title";
+import { SubscribeNav } from "@/components/subscribe/subscribe-nav";
 import { getNewsletterSampleDates } from "@/lib/email/newsletter-issue";
 
 // 뉴스레터 페이지 (/newsletter)
@@ -41,6 +42,7 @@ export async function NewsletterPage() {
         title="러닝 소식을 메일로 받아보세요"
         description="새로운 대회 일정부터 접수 오픈 소식까지, 런조아가 필요한 정보만 한눈에 정리해 드려요."
       />
+      <SubscribeNav href="/newsletter" />
 
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12 lg:px-8">
         {/* 왼쪽: 메일 샘플 (모바일에서는 구독 영역 아래) */}

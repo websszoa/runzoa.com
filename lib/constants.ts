@@ -10,7 +10,7 @@ export const APP_INSTAGRAM_URL = "https://www.instagram.com/runzoa_official";
 export const APP_THREADS_URL = "https://www.threads.com/@runzoa_official";
 export const APP_TOSS_URL = "https://tossminiapp.com/s/ZeWGJPQx";
 
-// 네이버 공유 캘린더 공개 링크 (/calendar 페이지의 구독 버튼)
+// 네이버 공유 캘린더 공개 링크 (/calendar/naver 페이지의 구독 버튼)
 // 네이버 캘린더 → 캘린더 설정 → "공개" 링크를 넣으세요. null이면 "링크 준비 중"으로 보여요.
 // ⚠️ 초대장 링크(m.calendar.naver.com/invite/...)는 1명만 참여할 수 있고 일정 수정 권한까지 줘서 쓰면 안 돼요.
 export const NAVER_CALENDAR_URLS: Record<"registration" | "race", string | null> = {

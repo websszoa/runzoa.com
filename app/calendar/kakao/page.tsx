@@ -31,6 +31,7 @@ export default function KakaoCalendarRoute() {
   return (
     <SubscribeGuide
       id="kakao-calendar"
+      href="/calendar/kakao"
       icon={CalendarPlus}
       eyebrow="KAKAOTALK CALENDAR"
       title="원하는 대회만 톡캘린더에 담으세요"

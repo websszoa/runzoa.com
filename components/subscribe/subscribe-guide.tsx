@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { ArrowRight } from "lucide-react";
 
 import { PageTitle } from "@/components/page/page-title";
+import { SubscribeNav } from "@/components/subscribe/subscribe-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,7 @@ export type SubscribeNote = { icon: LucideIcon; content: React.ReactNode };
 
 export function SubscribeGuide({
   id,
+  href,
   icon,
   eyebrow,
   title,
@@ -23,6 +25,7 @@ export function SubscribeGuide({
   notes,
 }: {
   id: string; // 제목 연결용 (페이지마다 다르게)
+  href: string; // 지금 페이지 주소 (탭 메뉴 강조용)
   icon: LucideIcon;
   eyebrow: string;
   title: string;
@@ -41,6 +44,7 @@ export function SubscribeGuide({
   return (
     <main className="w-full flex-1">
       <PageTitle icon={icon} eyebrow={eyebrow} title={title} description={description} />
+      <SubscribeNav href={href} />
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
         {/* 소개 배너 */}
