@@ -34,14 +34,29 @@ export default function KakaoCalendarRoute() {
       href="/calendar/kakao"
       icon={CalendarPlus}
       eyebrow="KAKAOTALK CALENDAR"
+      screens={[
+        {
+          src: "/calendar/kakao-calendar-screen-month.webp",
+          label: "달력",
+          alt: "카카오 톡캘린더 월간 달력에 런조아 접수 일정이 표시된 화면",
+        },
+        {
+          src: "/calendar/kakao-calendar-screen-alarm.webp",
+          label: "카톡 알림",
+          alt: "카카오톡 톡캘린더 채널로 접수 하루 전과 10분 전 알림이 온 화면",
+        },
+      ]}
       title="원하는 대회만 톡캘린더에 담으세요"
       description="접수 시작일과 대회일을 카카오 톡캘린더에 저장하면 카카오톡으로 알림이 와요."
       hero={{
-        title: "대회 상세에서 버튼 한 번이면 끝!",
+        badge: "KAKAOTALK CALENDAR",
+        title: ["원하는 대회 접수알림, 대회알림을 선택합니다", "상세페이지에서 확인하세요!"],
         description:
           "처음 한 번만 런조아 로그인과 카카오 연결이 필요하고, 그다음부터는 바로 추가돼요.",
-        action: { label: "접수 예정 대회 보기", href: "/marathon/upcoming" },
-        className: "bg-linear-to-br from-emerald-600/12 via-background to-lime-100/70 dark:to-lime-500/10",
+        actions: [{ label: "접수 예정 대회 보기", href: "/marathon/upcoming", icon: CalendarPlus }],
+        // 카카오 버튼만 노란색 (#FEE500)
+        tone: "brand",
+        button: "bg-[#fee500] text-[#191919] hover:bg-[#f5dc00]",
       }}
       steps={[
         {

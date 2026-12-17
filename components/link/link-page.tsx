@@ -9,6 +9,7 @@ import {
   BadgeCheck,
   CalendarCheck,
   CalendarHeart,
+  CalendarPlus,
   Gift,
   Home,
   Megaphone,
@@ -22,7 +23,6 @@ import {
   APP_INSTAGRAM_URL,
   APP_NAME,
   APP_THREADS_URL,
-  APP_TOSS_URL,
 } from "@/lib/constants";
 
 // 링크 모음 (runzoa.com과 같은 디자인: 빨간 배경 + 프로필 + 대회 링크 + 달리는 러너)
@@ -155,14 +155,19 @@ export function LinkPage({
         <div className="mt-7 space-y-3">
           <MainLink title="런조아 홈" href="/" icon={Star} featured />
           <MainLink
-            title="토스 미니앱으로 보기"
-            href={APP_TOSS_URL}
-            icon={Smartphone}
-          />
-          <MainLink
             title="네이버 캘린더로 일정 구독하기"
             href="/calendar/naver"
             icon={CalendarHeart}
+          />
+          <MainLink
+            title="카카오 캘린더에 대회 담기"
+            href="/calendar/kakao"
+            icon={CalendarPlus}
+          />
+          <MainLink
+            title="토스 미니앱으로 접수 알림 받기"
+            href="/toss"
+            icon={Smartphone}
           />
         </div>
 

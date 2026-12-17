@@ -4,10 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 
 import type { SampleDate } from "@/lib/email/newsletter-issue";
-import { cn } from "@/lib/utils";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 // 뉴스레터 샘플 (/newsletter 왼쪽)
-// 날짜를 고르면 그날 보냈을 메일을 그대로 보여줘요. (HTML은 app/newsletter/sample/route.ts)
+// 제목 오른쪽 셀렉트에서 날짜를 고르면 그날 보냈을 메일을 그대로 보여줘요. (HTML은 app/newsletter/sample/route.ts)
 
 export function NewsletterSample({ dates }: { dates: SampleDate[] }) {
   const [selected, setSelected] = useState(
@@ -16,6 +22,10 @@ export function NewsletterSample({ dates }: { dates: SampleDate[] }) {
   const [loading, setLoading] = useState(true);
   const [height, setHeight] = useState(1200);
   const frame = useRef<HTMLIFrameElement>(null);
+  const options = dates.map(({ date, label, isThisWeek }) => ({
+    value: date,
+    label: isThisWeek ? `${label} · 이번 주` : label,
+  }));
 
   const select = (date: string) => {
     if (date === selected) return;
@@ -39,46 +49,23 @@ export function NewsletterSample({ dates }: { dates: SampleDate[] }) {
 
   return (
     <section aria-labelledby="newsletter-sample-title" className="min-w-0">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 id="newsletter-sample-title" className="paperlogy-semibold text-2xl">
+      {/* 제목 · 날짜 고르기 (월요일마다 보내요) */}
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="newsletter-sample-title" className="paperlogy-semibold text-xl whitespace-nowrap sm:text-2xl">
           이런 메일을 받아요
         </h2>
-        <p className="nanum-regular text-xs text-muted-foreground">
-          날짜를 고르면 그날 보내는 메일을 미리 볼 수 있어요.
-        </p>
-      </div>
-
-      {/* 날짜 (월요일마다 보내요) */}
-      <div
-        role="tablist"
-        aria-label="뉴스레터 날짜"
-        className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
-      >
-        {dates.map(({ date, label, isThisWeek }) => {
-          const active = date === selected;
-          return (
-            <button
-              key={date}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => select(date)}
-              className={cn(
-                "shrink-0 cursor-pointer rounded-full border px-3.5 py-2 nanum-bold text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                active
-                  ? "border-brand bg-brand text-brand-foreground"
-                  : "bg-background text-muted-foreground hover:border-brand/40 hover:text-foreground",
-              )}
-            >
-              {label}
-              {isThisWeek && (
-                <span className={cn("ml-1", active ? "text-brand-foreground/80" : "text-brand")}>
-                  이번 주
-                </span>
-              )}
-            </button>
-          );
-        })}
+        <Select items={options} value={selected} onValueChange={(next) => next && select(next)}>
+          <SelectTrigger aria-label="뉴스레터 날짜" className="w-auto min-w-44 nanum-regular">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent alignItemWithTrigger={false} className="max-h-72 nanum-regular">
+            {options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="relative mt-4 overflow-hidden rounded-2xl border bg-[#f8f8f9]">

@@ -1,5 +1,14 @@
+import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { ArrowRight, Gift, Heart, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  BellRing,
+  Gift,
+  Heart,
+  Megaphone,
+  MessageCircle,
+  type LucideIcon,
+} from "lucide-react";
 
 import {
   EVENT_DESCRIPTION,
@@ -7,6 +16,7 @@ import {
   getActiveInstagramEvents,
   getEventTitle,
 } from "@/lib/instagram-events";
+import { APP_INSTAGRAM_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 // 메인 "접수중" 위: 인스타그램 무료 참가권 이벤트 배너
@@ -19,6 +29,36 @@ const STEP =
 // PC 티켓의 양옆 절취선 홈 (노란 부분 높이 8.5rem 위치를 동그랗게 파내요)
 const NOTCH =
   "lg:[mask:radial-gradient(circle_10px_at_0_8.5rem,#0000_96%,#000)_left/51%_100%_no-repeat,radial-gradient(circle_10px_at_100%_8.5rem,#0000_96%,#000)_right/51%_100%_no-repeat]";
+
+// PC에서 티켓이 3장보다 적으면 빈자리를 채우는 안내 티켓 (점선 테두리로 진짜 티켓과 구분해요)
+// events.json은 토스 미니앱도 읽어서, 여기서만 만들어요.
+const TICKET_SLOTS = 3;
+type FillerTicket = {
+  icon: LucideIcon;
+  eyebrow: string;
+  title: string;
+  description: string;
+  action: string;
+  href: string;
+};
+const FILLER_TICKETS: FillerTicket[] = [
+  {
+    icon: Megaphone,
+    eyebrow: "주최 측이신가요?",
+    title: "우리 대회도 이벤트 열기",
+    description: "참가권 이벤트로 대회를 알려 보세요",
+    action: "제휴 문의",
+    href: "/contact/inquiry",
+  },
+  {
+    icon: BellRing,
+    eyebrow: "COMING SOON",
+    title: "다음 이벤트 먼저 알림받기",
+    description: "인스타그램을 팔로우해 주세요",
+    action: "팔로우하기",
+    href: APP_INSTAGRAM_URL,
+  },
+];
 
 // 아래를 달리는 러너 (뒤의 세 명은 모바일에서 안 보여요)
 const RUNNERS = [
@@ -42,6 +82,7 @@ export async function MainEvent() {
   if (events.length === 0) return null;
 
   const total = events.reduce((sum, event) => sum + event.tickets, 0);
+  const fillers = FILLER_TICKETS.slice(0, Math.max(0, TICKET_SLOTS - events.length));
 
   return (
     <section
@@ -98,6 +139,14 @@ export async function MainEvent() {
           {events.map((event) => (
             <li key={event.href} className="lg:w-[156px] lg:even:-translate-y-5 xl:w-[184px]">
               <EventTicket event={event} />
+            </li>
+          ))}
+          {fillers.map((filler) => (
+            <li
+              key={filler.href}
+              className="max-lg:hidden lg:w-[156px] lg:even:-translate-y-5 xl:w-[184px]"
+            >
+              <FillerTicketCard ticket={filler} />
             </li>
           ))}
         </ul>
@@ -174,6 +223,46 @@ function EventTicket({ event }: { event: InstagramEvent }) {
         </span>
       </span>
     </a>
+  );
+}
+
+/** 빈자리 안내 티켓 (PC 전용 · 진짜 티켓과 같은 크기) */
+function FillerTicketCard({ ticket }: { ticket: FillerTicket }) {
+  const { icon: Icon, eyebrow, title, description, action, href } = ticket;
+  const external = href.startsWith("https://");
+  const className =
+    "group flex flex-col overflow-hidden rounded-3xl border-2 border-dashed border-white/45 bg-white/10 text-center text-white outline-none backdrop-blur-sm transition-[translate,background-color,border-color] duration-300 hover:-translate-y-2 hover:border-white/80 hover:bg-white/15 focus-visible:ring-3 focus-visible:ring-amber-300 motion-reduce:transition-none";
+  const content = (
+    <>
+      <span className="flex h-34 flex-col items-center justify-center gap-3 border-b-2 border-dashed border-white/45">
+        <span className="nanum-bold text-sm text-white/85">{eyebrow}</span>
+        <Icon className="size-10" strokeWidth={1.5} aria-hidden="true" />
+      </span>
+      <span className="flex flex-col gap-4 px-4 pt-5 pb-4">
+        <span>
+          <span className="flex h-12 items-center justify-center paperlogy-semibold text-base leading-6 break-keep">
+            <span className="text-balance">{title}</span>
+          </span>
+          <span className="mt-2 block break-keep nanum-regular text-[13px] leading-5 text-white/80">
+            {description}
+          </span>
+        </span>
+        <span className="flex h-10 items-center justify-center gap-1 rounded-full border border-white/70 nanum-bold text-sm transition-colors duration-300 group-hover:bg-white group-hover:text-brand">
+          {action}
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </span>
+      </span>
+    </>
+  );
+
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title} (새 창)`} className={className}>
+      {content}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
   );
 }
 

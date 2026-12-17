@@ -33,13 +33,20 @@ export default function TossRoute() {
       href="/toss"
       icon={Smartphone}
       eyebrow="TOSS MINI APP"
+      screens={[
+        { src: "/toss/toss-screen-home.webp", label: "홈", alt: "토스 런조아 미니앱 홈에서 지금 대회 현황을 보여주는 화면" },
+        { src: "/toss/toss-screen-alarm.webp", label: "접수 알림", alt: "토스 런조아 미니앱에서 대회별 접수 알림을 신청한 화면" },
+        { src: "/toss/toss-screen-push.webp", label: "푸시 알림", alt: "잠금 화면에 토스로 대회 접수 시작 알림이 온 화면" },
+        { src: "/toss/toss-screen-intro.webp", label: "미니앱 소개", alt: "토스 앱의 런조아 미니앱 소개와 시작하기 화면" },
+      ]}
       title="토스에서 접수 알림 받으세요"
       description="앱을 따로 설치하지 않아도 토스 안에서 대회 일정과 접수 정보를 바로 볼 수 있어요."
       hero={{
-        title: "접수 시작, 토스 푸시로 알려드려요!",
+        badge: "TOSS MINI APP",
+        title: ["접수 시작,", "토스 푸시로 알려드려요!"],
         description: "관심 있는 대회에 알림을 신청하면 접수가 열리기 전에 토스로 알려드려요.",
-        action: { label: "토스 미니앱 열기", href: APP_TOSS_URL },
-        className: "bg-linear-to-br from-blue-600/10 via-background to-sky-100/70 dark:to-sky-500/10",
+        actions: [{ label: "토스 미니앱 열기", href: APP_TOSS_URL, icon: Smartphone }],
+        tone: "blue",
       }}
       steps={[
         {
