@@ -14,6 +14,8 @@ import { sendTossMessage } from "@/lib/toss/api";
 // 보낼 때마다 data/*.json의 접수일을 다시 확인해서, 일정이 바뀌면 바뀐 날짜로 보내요.
 
 const TABLE = "toss_registration_alerts";
+// 날짜별 발송 수 (신청 정보가 지워져도 남아요). sql/supabase-toss-alert-stats.sql
+const STATS_FUNCTION = "add_toss_alert_stats";
 const BATCH_SIZE = 200;
 const CONCURRENCY = 10;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -211,7 +213,26 @@ export async function sendRegistrationAlerts(kind: AlertKind, now: number) {
     }
   }
 
+  // 발송 통계에 더해요. 통계를 못 남겨도 발송 결과에는 영향이 없어요.
+  if (sent > 0) {
+    const { error } = await db.rpc(STATS_FUNCTION, {
+      p_sent_on: getKoreanToday(now),
+      p_kind: kind,
+      p_count: sent,
+    });
+    if (error) console.error(`토스 알림 발송 통계 저장 실패 (${kind}, ${sent}건):`, error.message);
+  }
+
   return { date, races: races.length, sent, failed };
+}
+
+/** 지금까지 보낸 토스 접수 알림 수 (전날 + 당일). 통계 테이블이 없으면 null */
+export async function getTotalAlertsSent(): Promise<number | null> {
+  const { data, error } = await createAdminClient()
+    .from("toss_alert_stats")
+    .select("tomorrow_sent, today_sent");
+  if (error) return null;
+  return data.reduce((sum, row) => sum + row.tomorrow_sent + row.today_sent, 0);
 }
 
 /** 알림이 끝난 신청 정보를 지워요. (접수 시작일이나 대회일이 지난 대회, 1년이 지난 신청) */

@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/newsletter",
     "/toss",
     "/about",
+    "/advertise",
     "/notice",
     "/geocoder",
     ...CONTACT_ITEMS.map((item) => item.href),

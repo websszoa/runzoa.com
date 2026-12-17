@@ -38,6 +38,9 @@ function getSlugsWithoutCover(): string[] {
 
 const nextConfig: NextConfig = {
   devIndicators: false, // 개발 화면 왼쪽 아래의 Next.js 버튼 숨기기 (오류 창은 그대로 떠요)
+  // 휴대폰에서 내부 IP(예: http://172.30.1.25:3000)로 개발 서버를 열 때 필요해요.
+  // 없으면 개발용 자바스크립트가 막혀서 버튼·슬라이드 같은 동작이 하나도 안 돼요. (배포에는 영향 없음)
+  allowedDevOrigins: ["172.30.*.*", "192.168.*.*", "10.*.*.*"],
   env: { SLUGS_WITHOUT_COVER: getSlugsWithoutCover().join(",") },
   async redirects() {
     return LEGACY_REDIRECTS.map((rule) => ({ ...rule, permanent: true }));

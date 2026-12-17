@@ -18,8 +18,8 @@ const STATIC_PAGES = new Set(["open", "upcoming", "tba", "closed", "month", "sea
 const LEGACY_RACE_REDIRECTS = new Map(Object.entries(legacyRaceRedirects as Record<string, string>));
 
 export const config = {
-  // 이미지 폴더(/marathon/cover/)는 페이지가 아니라서 검사하지 않아요.
-  matcher: ["/marathon/((?!cover/).+)", "/marathon-calendar"],
+  // 이미지 폴더(/marathon/cover/, /marathon/event/)는 페이지가 아니라서 검사하지 않아요.
+  matcher: ["/marathon/((?!cover/|event/).+)", "/marathon-calendar"],
 };
 
 export function proxy(request: NextRequest) {
