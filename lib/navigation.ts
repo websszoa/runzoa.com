@@ -14,7 +14,6 @@ import {
   CalendarX2,
   ClipboardCheck,
   ClipboardList,
-  ClipboardMinus,
   ClipboardPen,
   ClipboardPenLine,
   ClipboardPlus,
@@ -140,8 +139,9 @@ export const FOOTER_GROUPS: FooterGroup[] = [
         href: "/contact/inquiry",
         icon: ClipboardCheck,
       },
-      { label: "불편신고", href: "/contact/complaint", icon: ClipboardMinus },
+      // 불편신고(/contact/complaint)는 페이지는 그대로 두고 푸터 링크만 뺐어요
       { label: "수정요청", href: "/contact/correction", icon: ClipboardType },
+      { label: "광고문의", href: "/advertise", icon: Megaphone },
       { label: "좌표변환", href: "/geocoder", icon: LocateFixed },
     ],
   },
