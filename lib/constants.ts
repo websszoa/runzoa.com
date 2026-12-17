@@ -29,11 +29,12 @@ export const APP_KEYWORDS =
 
 // 기본 공유 이미지 (카카오톡·SNS에 링크를 보낼 때)
 // 페이지에서 openGraph를 따로 지정하면 layout 값이 통째로 사라지므로 images에 이 값을 다시 넣어주세요.
+// 사이트 기본 공유 미리보기 이미지 (1200×630 가로, public/runzoa.jpg)
 export const APP_OG_IMAGE = {
-  url: "/icons/icon512.png",
-  width: 512,
-  height: 512,
-  alt: `${APP_NAME} 로고`,
+  url: "/runzoa.jpg",
+  width: 1200,
+  height: 630,
+  alt: `${APP_NAME} RUNZOA.COM`,
 };
 
 // 대회 포스터(커버) 이미지: runzoa.com 저장소(GitHub Pages)에 있는 파일을 그대로 써요.

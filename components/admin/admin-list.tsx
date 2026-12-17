@@ -28,6 +28,7 @@ export function AdminList<K extends AdminListName>({
   searchPlaceholder,
   emptyText,
   renderItem,
+  filterAside,
 }: {
   list: K;
   title: string;
@@ -36,6 +37,8 @@ export function AdminList<K extends AdminListName>({
   emptyText: string;
   /** 한 줄. 내용을 바꾼 뒤에는 refresh를 불러 목록과 개수를 새로 불러와요. */
   renderItem: (item: AdminListItems[K], refresh: () => void) => React.ReactNode;
+  /** 필터 버튼 줄 오른쪽에 보여줄 내용 (예: 토스 알림 누적 발송 수) */
+  filterAside?: React.ReactNode;
 }) {
   const { data: summary, reload: reloadSummary } = useAdmin();
   const filters: readonly string[] = ADMIN_FILTERS[list];
@@ -109,23 +112,26 @@ export function AdminList<K extends AdminListName>({
           </Button>
         </form>
 
-        <div role="group" aria-label={`${title} 필터`} className="flex flex-wrap gap-2">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              type="button"
-              aria-pressed={query.filter === filter}
-              onClick={() => setQuery((current) => ({ ...current, filter, page: 1 }))}
-              className={cn(
-                "h-9 cursor-pointer rounded-full border px-3.5 text-sm transition-colors",
-                query.filter === filter
-                  ? "border-brand/20 bg-brand/10 nanum-bold text-brand"
-                  : "nanum-regular text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              {filter} {counts[filter].toLocaleString("ko-KR")}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div role="group" aria-label={`${title} 필터`} className="flex flex-wrap gap-2">
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={query.filter === filter}
+                onClick={() => setQuery((current) => ({ ...current, filter, page: 1 }))}
+                className={cn(
+                  "h-9 cursor-pointer rounded-full border px-3.5 text-sm transition-colors",
+                  query.filter === filter
+                    ? "border-brand/20 bg-brand/10 nanum-bold text-brand"
+                    : "nanum-regular text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                {filter} {counts[filter].toLocaleString("ko-KR")}
+              </button>
+            ))}
+          </div>
+          {filterAside}
         </div>
       </div>
 

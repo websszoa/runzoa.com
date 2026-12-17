@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     images: [APP_OG_IMAGE],
   },
   twitter: {
-    card: "summary", // 기본 공유 이미지가 정사각형이라 작은 카드를 써요 (대회 상세는 큰 카드)
+    card: "summary_large_image", // 기본 공유 이미지가 가로(1200×630)라 큰 카드로 보여줘요
     images: [APP_OG_IMAGE],
   },
   icons: {

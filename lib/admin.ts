@@ -96,7 +96,8 @@ export type AdminData = {
   provider: string;
   // 필터 이름별 개수: counts.contacts["대기중"]
   counts: { [K in AdminListName]: Record<(typeof ADMIN_FILTERS)[K][number], number> };
-  alertTotals: { people: number; requests: number }; // 토스 알림 신청자 수 · 신청 건수
+  // 토스 알림 신청자 수 · 신청 건수 · 누적 발송 수 (발송 통계 테이블이 없으면 sent는 null)
+  alertTotals: { people: number; requests: number; sent: number | null };
   newMembersThisMonth: number;
   providers: { label: string; count: number }[];
   waitingContacts: AdminContact[]; // 아직 처리하지 않은 문의 (오래된 순)

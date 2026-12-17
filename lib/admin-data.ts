@@ -23,7 +23,11 @@ import {
   type Marathon,
   searchMarathons,
 } from "@/lib/marathons";
-import { type AlertRace, getAlertOverview } from "@/lib/toss/registration-alerts";
+import {
+  type AlertRace,
+  getAlertOverview,
+  getTotalAlertsSent,
+} from "@/lib/toss/registration-alerts";
 
 // 관리자 페이지 조회 (app/admin/data에서만 사용)
 // ⚠️ 여기서는 권한을 확인하지 않아요. checkAdmin()이 돌려준 supabase만 넘겨주세요.
@@ -183,6 +187,7 @@ export async function getAdminSummary(
     recentMembers,
     recentSubscribers,
     alerts,
+    alertsSent,
   ] = await Promise.all([
     count("contacts", "status", ["대기중"]),
     count("contacts", "status", ["처리중"]),
@@ -212,6 +217,7 @@ export async function getAdminSummary(
     recent("profiles", MEMBER_COLUMNS),
     recent("newsletters", SUBSCRIBER_COLUMNS),
     getAlertOverview(now),
+    getTotalAlertsSent(),
   ]);
 
   const marathons = getRunningMarathons();
@@ -244,7 +250,7 @@ export async function getAdminSummary(
         발송함: filterAlerts(alerts.races, "발송함").length,
       },
     },
-    alertTotals: { people: alerts.people, requests: alerts.requests },
+    alertTotals: { people: alerts.people, requests: alerts.requests, sent: alertsSent },
     newMembersThisMonth: newMembers,
     providers: [
       { label: "구글", count: google },

@@ -13,7 +13,7 @@ import { formatKoreanDate } from "@/components/member/member-panel";
 const format = (count: number) => count.toLocaleString("ko-KR");
 
 export function AdminAlerts() {
-  const { people, requests } = useAdmin().data.alertTotals;
+  const { people, requests, sent } = useAdmin().data.alertTotals;
 
   return (
     <AdminList
@@ -22,6 +22,14 @@ export function AdminAlerts() {
       description={`지금 ${format(people)}명이 접수 알림 ${format(requests)}건을 신청했어요. 취소하거나 접수 시작일이 지난 신청은 빠져요.`}
       searchPlaceholder="대회명"
       emptyText="해당하는 알림 신청이 없어요."
+      filterAside={
+        sent !== null && (
+          // 필터 버튼(선택 안 된 상태)과 같은 모양이에요. 누를 수는 없어요.
+          <p className="inline-flex h-9 items-center rounded-full border px-3.5 nanum-regular text-sm text-muted-foreground">
+            총 누적 발송 {format(sent)}
+          </p>
+        )
+      }
       renderItem={(alert) => (
         <li key={alert.slug} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
           <div className="min-w-0 flex-1 basis-60">

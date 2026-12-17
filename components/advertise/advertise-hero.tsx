@@ -3,18 +3,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { ADVERTISE_CONTACT_HREF } from "@/components/advertise/advertise-section-title";
-import { APP_ENG_NAME, APP_NAME, DEFAULT_COVER_URL, getMarathonCoverUrl } from "@/lib/constants";
+import { DEFAULT_COVER_URL, getMarathonCoverUrl } from "@/lib/constants";
 import { getRunningMarathons, isDomestic } from "@/lib/marathons";
 
-// 광고 안내(/advertise) 첫 화면: 전용 헤더 + 큰 문구 + 버튼
+// 광고 안내(/advertise) 첫 화면: 큰 문구 + 버튼 (고정 헤더는 page.tsx에서 따로 넣어요)
 // 배경은 2027년 국내 대회 포스터를 기울여 깔고 어둡게 덮어요.
-
-// 헤더 메뉴 (페이지 아래 섹션 id로 이동해요)
-const MENU = [
-  { label: "함께한 대회", href: "#cases" },
-  { label: "광고 상품", href: "#products" },
-  { label: "진행 과정", href: "#process" },
-];
 
 export function AdvertiseHero() {
   // 포스터가 없는 대회는 빼요
@@ -40,38 +33,13 @@ export function AdvertiseHero() {
         </div>
         <div className="absolute inset-0 bg-neutral-950/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-neutral-950)_75%)]" />
+        {/* 위쪽 가운데에 은은한 빨간 빛 (contact 섹션과 같아요) */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_oklab,var(--color-brand)_22%,transparent),transparent)]" />
       </div>
 
-      {/* 헤더 (사이트 기본 헤더 대신) */}
-      <header className="flex h-16 w-full items-center justify-between gap-6 px-4 sm:h-20 sm:px-6 lg:px-10">
-        <Link
-          href="/"
-          aria-label={`${APP_NAME} 홈으로`}
-          className="paperlogy-black text-2xl uppercase leading-none text-white"
-        >
-          {APP_ENG_NAME}
-        </Link>
-        <nav aria-label="광고 안내 메뉴" className="flex items-center gap-1 sm:gap-2">
-          {MENU.map(({ label, href }) => (
-            <a
-              key={href}
-              href={href}
-              className="rounded-md px-3 py-2 nanum-regular text-sm text-white/70 transition-colors hover:text-white max-md:hidden"
-            >
-              {label}
-            </a>
-          ))}
-          <Link
-            href={ADVERTISE_CONTACT_HREF}
-            className="ml-1 inline-flex h-9 items-center rounded-full border border-white/25 px-4 nanum-bold text-sm transition-colors hover:bg-white/10"
-          >
-            문의하기
-          </Link>
-        </nav>
-      </header>
 
       {/* 가운데 문구 */}
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 pt-10 pb-24 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 pt-26 pb-24 sm:pt-30 text-center sm:px-6 lg:px-8">
         <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 paperlogy-medium text-sm text-white/90 backdrop-blur-sm">
           <span className="size-2 rounded-full bg-brand" aria-hidden="true" />
           RUNZOA PARTNERSHIP
