@@ -78,9 +78,6 @@ export function AdvertiseContact() {
           >
             {APP_EMAIL}
           </a>
-          <p className="mt-2 nanum-regular text-sm text-white/50">
-            전화 문의도 환영해요.
-          </p>
         </div>
       </section>
 
