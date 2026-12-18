@@ -8517,5 +8517,161 @@
       "email": null,
       "instagram": null
     }
+  },
+  {
+    "slug": "adnoc-abu-dhabi-marathon-2027",
+    "name": "2027 아부다비 마라톤",
+    "description": "2027 ADNOC 아부다비 마라톤은 12월 18일 토요일 아랍에미리트 아부다비의 코니시 해안도로에서 개최되는 국제 마라톤대회입니다. 아부다비 스포츠위원회와 ADNOC가 함께하는 제9회 대회로, 풀마라톤, 2인 마라톤 릴레이, 10KM, 5KM, 2.5KM 종목으로 진행됩니다. 2026년 대회에는 149개국에서 40,000명 이상이 참가했습니다. 2027년 참가 접수는 2026년 12월 13일 개시가 발표되었으며, 공식 홈페이지에서 온라인으로 신청할 수 있습니다. 종목별 할인 참가비가 안내되어 있으나 할인 종료 시점과 최종 결제 금액은 접수 페이지에서 확인해야 합니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-12-18",
+      "endDate": "2027-12-18",
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.adnocabudhabimarathon.com/marathon/",
+      "schedule": {}
+    },
+    "registration": {
+      "startDate": "2026-12-13",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.adnocabudhabimarathon.com/marathon/",
+      "status": null,
+      "currency": "AED",
+      "price": {
+        "FULL": 280,
+        "10KM": 137,
+        "5KM": 67,
+        "2.5KM": 31
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "아랍에미리트",
+      "region": "아부다비",
+      "area": "아부다비",
+      "venue": "Abu Dhabi Corniche",
+      "naver": "Abu Dhabi Corniche",
+      "address": "Corniche Road, Abu Dhabi, United Arab Emirates",
+      "latitude": null,
+      "longitude": null
+    },
+    "details": [
+      "2027년 12월 18일(토) 아랍에미리트 아부다비에서 개최됩니다.",
+      "대회 장소는 아부다비 코니시 해안도로이며 정확한 출발 지점은 추후 확인이 필요합니다.",
+      "2027년 제9회 ADNOC 아부다비 마라톤으로 개최됩니다.",
+      "참가 종목은 풀마라톤, 2인 마라톤 릴레이, 10KM, 5KM, 2.5KM입니다.",
+      "풀마라톤 거리는 42.195KM이며 일반 표시 참가비는 400 AED입니다.",
+      "10KM 일반 표시 참가비는 195 AED입니다.",
+      "5KM 일반 표시 참가비는 95 AED입니다.",
+      "2.5KM 일반 표시 참가비는 69 AED입니다.",
+      "공식 홈페이지에는 풀마라톤 280 AED, 10KM 137 AED의 할인 가격이 표시되어 있습니다.",
+      "공식 홈페이지에는 5KM 67 AED, 2.5KM 31 AED의 할인 가격이 표시되어 있습니다.",
+      "할인 가격은 변동될 수 있으므로 참가 신청 시 최종 결제 금액을 확인해야 합니다.",
+      "서비스 수수료, 거래 수수료 및 부가가치세는 결제 단계에서 별도로 계산됩니다.",
+      "2인 마라톤 릴레이 참가비는 별도 확인이 필요합니다.",
+      "2026년 12월 13일 공식 발표를 통해 2027년 참가 접수 개시가 안내되었습니다.",
+      "2027년 접수 마감일과 종목별 출발시간은 아직 확인되지 않았습니다.",
+      "2027년 참가 취소 및 환불 규정은 공식 확인이 필요합니다.",
+      "2026년 대회에는 149개국에서 40,000명 이상이 참가했습니다.",
+      "2027년 모집 정원은 공식적으로 확인되지 않았습니다.",
+      "2027년 10월 23일에는 알다나 10KM 사전 대회가 개최될 예정입니다.",
+      "2027년 11월 13일에는 알아인 하프마라톤 사전 대회가 개최될 예정입니다.",
+      "대회 문의는 공식 이메일 info@adnocabudhabimarathon.com으로 가능합니다."
+    ],
+    "hosts": {
+      "organizer": "Abu Dhabi Sports Council, ADNOC",
+      "manager": null,
+      "sponsor": "ADNOC",
+      "phone": null,
+      "email": "info@adnocabudhabimarathon.com",
+      "instagram": null
+    }
+  },
+  {
+    "slug": "yeongdeok-beach-marathon-2027",
+    "name": "제23회 영덕해변 전국 마라톤대회",
+    "description": "2027 제23회 영덕해변전국마라톤대회는 6월 13일 일요일 경상북도 영덕군 고래불해수욕장에서 개최됩니다. 동해안의 아름다운 해변도로를 따라 달리는 대회로 하프, 10KM, 5KM 총 3개 종목이 진행됩니다. 오전 8시 30분 하프코스를 시작으로 10KM와 5KM가 순차적으로 출발하며, 선착순 4,000명을 모집합니다. 참가비는 하프 45,000원, 10KM 40,000원, 5KM 30,000원이며, 참가 접수는 2027년 1월 1일부터 시작됩니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 4000,
+      "park": null,
+      "souvenir": "기본 기념품 없음, 10,000원 추가 시 고글 또는 티셔츠 선택 가능",
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-06-13",
+      "endDate": "2027-06-13",
+      "startTime": "07:30",
+      "endTime": "12:30",
+      "site": "http://www.runmp.kr/s1p1/3495",
+      "schedule": {
+        "07:30": "대회 알림",
+        "08:00": "개식행사",
+        "08:30": "하프코스 출발",
+        "08:40": "10KM 코스 출발",
+        "08:50": "5KM 코스 출발",
+        "12:30": "폐회"
+      }
+    },
+    "registration": {
+      "startDate": "2027-01-01",
+      "endDate": "2027-03-25",
+      "startTime": null,
+      "endTime": "16:00",
+      "site": "http://www.runmp.kr/s1p1/3495",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": 45000,
+        "10KM": 40000,
+        "5KM": 30000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경북",
+      "area": "영덕군",
+      "venue": "고래불해수욕장",
+      "naver": "고래불해수욕장",
+      "address": "경상북도 영덕군 병곡면 병곡리 고래불해수욕장",
+      "latitude": 36.5715172,
+      "longitude": 129.4190152
+    },
+    "details": [
+      "모든 종목의 교통통제는 낮 12시까지이며, 제한시간 이후에는 도로통제가 해제됩니다.",
+      "하프와 10KM는 기록칩과 웹기록증이 제공되며, 5KM는 기록칩과 웹기록증이 제공되지 않습니다.",
+      "완주 메달은 모든 종목 완주자에게 제공됩니다.",
+      "기본 참가비에는 기념품이 포함되지 않으며, 10,000원 추가 시 고글 또는 티셔츠를 선택할 수 있습니다.",
+      "30명 이상 단체 참가 시 행사 당일 팀 텐트와 팀명 현수막이 제공됩니다.",
+      "30~39명 단체 참가 시 참가 지원금 150,000원이 지원됩니다.",
+      "40~49명 단체 참가 시 참가 지원금 250,000원이 지원됩니다.",
+      "50명 이상 단체 참가 시 참가 지원금 350,000원이 지원됩니다.",
+      "단체 참가 지원금은 무료 참가자를 제외하고 산정됩니다.",
+      "모집 인원 충원 시 접수 기간과 관계없이 조기 마감됩니다.",
+      "제한시간 이후 발생하는 주행 중 사고는 주최 측에서 책임지지 않는다고 안내되어 있습니다."
+    ],
+    "hosts": {
+      "organizer": "영덕군육상연맹",
+      "manager": "영덕군육상연맹",
+      "sponsor": "영덕군, 영덕군체육회, 영덕경찰서, 영덕소방서, 영덕군자원봉사센터, 고래불운영위원회",
+      "phone": "010-5944-2686",
+      "email": "pwr2020@daum.net",
+      "instagram": null
+    }
   }
 ]
