@@ -1903,7 +1903,6 @@
       "instagram": null
     }
   },
-
   {
     "slug": "okinawa-marathon-2027",
     "name": "제31회 오키나와 마라톤",
@@ -2749,22 +2748,8 @@
       "endDate": null,
       "startTime": "12:10",
       "endTime": null,
-      "rounds": [
-        {
-          "name": "100K 숙박",
-          "startDate": "2026-12-15",
-          "startTime": "12:10"
-        },
-        {
-          "name": "100K 비숙박",
-          "startDate": "2026-12-15",
-          "startTime": "12:10"
-        },
-        { "name": "36K", "startDate": "2026-12-14", "startTime": "12:10" },
-        { "name": "10K", "startDate": "2026-12-14", "startTime": "12:10" }
-      ],
       "site": "https://www.jejutrail.com/home",
-      "status": null,
+      "status": "접수마감",
       "currency": "KRW",
       "price": {
         "100K 숙박": 600000,
@@ -3315,7 +3300,7 @@
     },
     "registration": {
       "startDate": "2026-11-30",
-      "endDate": "2026-01-21",
+      "endDate": "2027-01-21",
       "startTime": "09:00",
       "endTime": null,
       "site": "https://jbrun31.com/event/registration/",
@@ -6365,7 +6350,7 @@
       "startTime": null,
       "endTime": null,
       "site": "https://register.runczech.com/2027/vodafone-prague-marathon-2027?lang=en",
-      "status": "접수마감",
+      "status": null,
       "currency": "EUR",
       "price": {
         "FULL": 120,
@@ -8066,7 +8051,6 @@
       "instagram": null
     }
   },
-
   {
     "slug": "pohang-unification-marathon-2027",
     "name": "제25회 통일기원 포항마라톤대회",
@@ -8098,7 +8082,7 @@
       "startTime": "10:00",
       "endTime": "17:00",
       "site": "https://www.phrun.co.kr/",
-      "status": null,
+      "status": "접수마감",
       "currency": "KRW",
       "price": {
         "HALF": 40000,
