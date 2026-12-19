@@ -5,7 +5,6 @@ import {
   MarathonPageHeader,
   type Crumb,
 } from "@/components/marathon/marathon-page-header";
-import { MarathonStatusChips } from "@/components/marathon/marathon-status-chips";
 import type { SectionTone } from "@/components/marathon/marathon-tones";
 import { APP_SITE_URL } from "@/lib/constants";
 import type { ListPageKind, MarathonListPageData } from "@/lib/pages";
@@ -69,35 +68,12 @@ export function MarathonListPage({
         }}
       />
 
-      {/* 페이지 헤더 (공통 디자인) + 접수 상태 칩 (마우스를 올리면 설명 툴팁) */}
+      {/* 페이지 헤더 (공통 디자인) */}
       <MarathonPageHeader
         crumbs={crumbs}
         heading={heading}
         description={description}
-      >
-        <MarathonStatusChips
-          chips={[
-            {
-              label: "접수중",
-              count: data.counts.open,
-              href: "/marathon/open",
-              current: kind === "open",
-            },
-            {
-              label: "접수예정",
-              count: data.counts.upcoming,
-              href: "/marathon/upcoming",
-              current: kind === "upcoming",
-            },
-            {
-              label: "접수미정",
-              count: data.counts.tba,
-              href: "/marathon/tba",
-              current: kind === "tba",
-            },
-          ]}
-        />
-      </MarathonPageHeader>
+      />
 
       {/* 본문: 목록 (가로 폭·여백은 runzoa.com 마라톤 찾기와 동일) */}
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -109,6 +85,7 @@ export function MarathonListPage({
           flatLabel={flatLabel}
           tone={tone}
           filterable={kind === "all"}
+          showOpeningDday={kind === "all"}
         />
 
         <p className="mt-14 rounded-2xl bg-muted/40 px-5 py-4 nanum-regular text-sm text-muted-foreground">

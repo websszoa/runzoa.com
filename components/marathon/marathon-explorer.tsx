@@ -3,15 +3,17 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { ArrowRight, CalendarDays, LayoutGrid, List } from "lucide-react";
+import { ArrowRight, CalendarDays, Globe, LayoutGrid, List, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { MarathonListData } from "@/lib/marathons";
 import { MarathonCard } from "@/components/marathon/marathon-card";
 import {
   DEFAULT_FILTERS,
   MarathonFilterBar,
+  OVERSEAS,
   filterMarathons,
   getFilterOptions,
+  keepValidFilters,
   readFilters,
   writeFilters,
   type MarathonFilters,
@@ -27,6 +29,7 @@ import {
 //    (useSearchParams를 쓰면 이 부분이 서버 HTML에서 빠져서 쓰지 않아요)
 
 type ViewMode = "list" | "grid";
+type Scope = "domestic" | "overseas"; // 국내 · 해외 탭 (옵션 설정이 있는 /marathon에서만)
 
 export function MarathonExplorer({
   items,
@@ -36,6 +39,7 @@ export function MarathonExplorer({
   flatLabel,
   tone = "brand",
   filterable = false,
+  showOpeningDday = false,
 }: {
   items: MarathonListData[];
   today: string; // "2026-12-02" (한국 시간, 서버에서 계산)
@@ -44,19 +48,38 @@ export function MarathonExplorer({
   flatLabel?: string; // 있으면 월별로 묶지 않고 한 상자로 (예: "마감이 가까운 순")
   tone?: SectionTone;
   filterable?: boolean; // 옵션 설정(종류·지역·종목 등)을 보여줄지
+  showOpeningDday?: boolean; // 접수예정 배지 옆에 접수 시작 D-day (파란 테두리) — 대회일정 /marathon만
 }) {
   const t = TONES[tone];
   const [view, setView] = useState<ViewMode>("list");
   const [filters, setFilters] = useState<MarathonFilters>(DEFAULT_FILTERS);
-  const options = useMemo(() => getFilterOptions(items), [items]);
+  const [scope, setScope] = useState<Scope>("domestic"); // 기본은 국내
+
+  // 국내·해외 탭으로 먼저 나눠요. (탭이 없는 페이지는 전체)
+  const scopedItems = useMemo(
+    () =>
+      filterable
+        ? items.filter((item) => (scope === "overseas" ? item.overseas : !item.overseas))
+        : items,
+    [filterable, items, scope],
+  );
+  const options = useMemo(() => getFilterOptions(scopedItems), [scopedItems]);
+  const hasOverseas = useMemo(() => items.some((item) => item.overseas), [items]);
 
   // 1) 화면이 뜬 뒤 주소의 보기 방식과 옵션을 읽어요.
+  //    ?scope=overseas 또는 예전 링크 ?region=해외 → 해외 탭
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 서버 HTML은 전체 목록으로 고정하고, 주소 값은 화면이 뜬 뒤에 반영해요
     setView(params.get("view") === "grid" ? "grid" : "list");
-    if (filterable) setFilters(readFilters(params, options));
-  }, [filterable, options]);
+    if (!filterable) return;
+    const overseas = params.get("scope") === "overseas" || params.get("region") === OVERSEAS;
+    if (params.get("region") === OVERSEAS) params.delete("region");
+    const nextScope: Scope = overseas ? "overseas" : "domestic";
+    setScope(nextScope);
+    const nextItems = items.filter((item) => (overseas ? item.overseas : !item.overseas));
+    setFilters(readFilters(params, getFilterOptions(nextItems)));
+  }, [filterable, items]);
 
   // 2) 보기 방식과 옵션을 주소에 남겨요. (공유용 / canonical은 각 페이지 주소)
   const changeView = (next: ViewMode) => {
@@ -70,12 +93,25 @@ export function MarathonExplorer({
     setFilters(next);
     updateUrl((params) => writeFilters(params, next));
   };
+  const changeScope = (next: Scope) => {
+    if (next === scope) return;
+    setScope(next);
+    // 다른 탭에 없는 값(예: 국내 "서울" → 해외)은 기본값으로 돌려요
+    const nextItems = items.filter((item) => (next === "overseas" ? item.overseas : !item.overseas));
+    const nextFilters = keepValidFilters(filters, getFilterOptions(nextItems));
+    setFilters(nextFilters);
+    updateUrl((params) => {
+      if (next === "overseas") params.set("scope", "overseas");
+      else params.delete("scope");
+      writeFilters(params, nextFilters);
+    });
+  };
 
   const visibleItems = useMemo(
-    () => (filterable ? filterMarathons(items, filters) : items),
-    [filterable, items, filters],
+    () => (filterable ? filterMarathons(scopedItems, filters) : scopedItems),
+    [filterable, scopedItems, filters],
   );
-  const isFiltered = visibleItems.length !== items.length;
+  const isFiltered = visibleItems.length !== scopedItems.length;
 
   // 월별로 묶기 (flatLabel이 있으면 한 상자)
   const groups = useMemo(() => {
@@ -107,10 +143,31 @@ export function MarathonExplorer({
           </p>
         </div>
 
+        <div className="flex shrink-0 flex-wrap items-center gap-2 self-end">
+        {filterable && hasOverseas && (
+          <div
+            role="group"
+            aria-label="국내 · 해외"
+            className="flex w-fit rounded-full border bg-background p-1"
+          >
+            <ViewButton
+              active={scope === "domestic"}
+              onClick={() => changeScope("domestic")}
+              label="국내"
+              icon={<MapPin className="size-4" aria-hidden="true" />}
+            />
+            <ViewButton
+              active={scope === "overseas"}
+              onClick={() => changeScope("overseas")}
+              label="해외"
+              icon={<Globe className="size-4" aria-hidden="true" />}
+            />
+          </div>
+        )}
         <div
           role="group"
           aria-label="보기 방식"
-          className="flex w-fit shrink-0 self-end rounded-full border bg-background p-1"
+          className="flex w-fit rounded-full border bg-background p-1"
         >
           <ViewButton
             active={view === "list"}
@@ -125,18 +182,20 @@ export function MarathonExplorer({
             icon={<LayoutGrid className="size-4" aria-hidden="true" />}
           />
         </div>
+        </div>
       </div>
 
-      {filterable && items.length > 0 && (
+      {filterable && scopedItems.length > 0 && (
         <MarathonFilterBar
           filters={filters}
           options={options}
           resultCount={visibleItems.length}
           onChange={changeFilters}
+          overseas={scope === "overseas"}
         />
       )}
 
-      {items.length > 0 && visibleItems.length === 0 && (
+      {scopedItems.length > 0 && visibleItems.length === 0 && (
         <div className="rounded-2xl border border-dashed px-6 py-16 text-center">
           <p className="nanum-bold text-base">조건에 맞는 대회가 없어요.</p>
           <p className="mt-1 nanum-regular text-sm text-muted-foreground">
@@ -214,7 +273,7 @@ export function MarathonExplorer({
                   <MarathonRowList>
                     {groupItems.map((item) => (
                       <li key={item.slug} className="min-w-0 bg-background">
-                        <MarathonListItem item={item} tone={tone} />
+                        <MarathonListItem item={item} tone={tone} showOpeningDday={showOpeningDday} />
                       </li>
                     ))}
                   </MarathonRowList>
@@ -222,7 +281,7 @@ export function MarathonExplorer({
                   <ol className="grid grid-cols-1 gap-4 p-4 sm:p-5 xl:grid-cols-2">
                     {groupItems.map((item) => (
                       <li key={item.slug}>
-                        <MarathonCard item={item} />
+                        <MarathonCard item={item} showOpeningDday={showOpeningDday} />
                       </li>
                     ))}
                   </ol>

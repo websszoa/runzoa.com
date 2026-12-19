@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, MapPin, Tag } from "lucide-react";
 
-import { StatusBadge } from "@/components/marathon/marathon-status-badge";
+import { StatusBadge, getStatusLabel } from "@/components/marathon/marathon-status-badge";
 import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
 import type { MarathonListData } from "@/lib/marathons";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,7 @@ export function MainListItem({
   tone?: SectionTone;
 }) {
   const t = TONES[tone];
-  const badgeLabel = badge ?? (item.cancelled ? "대회취소" : item.status);
+  const badgeLabel = badge ?? getStatusLabel(item);
   const side = sideLabel ?? item.sideLabel ?? item.dday;
 
   return (

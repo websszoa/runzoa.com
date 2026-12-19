@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { MarathonListData } from "@/lib/marathons";
 import { Badge } from "@/components/ui/badge";
-import { StatusBadge } from "@/components/marathon/marathon-status-badge";
+import { StatusBadge, getStatusLabel } from "@/components/marathon/marathon-status-badge";
 import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
 import {
   ArrowRight,
@@ -24,12 +24,14 @@ import {
 export function MarathonListItem({
   item,
   tone = "brand",
+  showOpeningDday = false,
 }: {
   item: MarathonListData;
   tone?: SectionTone;
+  showOpeningDday?: boolean; // 접수예정 배지 옆에 접수 시작 D-day (파란 테두리) — 대회일정 /marathon만
 }) {
   const t = TONES[tone];
-  const statusLabel = item.cancelled ? "대회취소" : item.status;
+  const statusLabel = getStatusLabel(item);
   const side = item.sideLabel ?? item.dday;
 
   return (
@@ -75,6 +77,12 @@ export function MarathonListItem({
             {item.type}
           </Badge>
           {statusLabel && <StatusBadge label={statusLabel} />}
+          {showOpeningDday && item.openingDday && (
+            <Badge variant="outline" className="border-blue-500/50 nanum-bold tabular-nums text-blue-500">
+              <span className="sr-only">접수 시작 </span>
+              {item.openingDday}
+            </Badge>
+          )}
         </div>
         <h3
           className={cn(

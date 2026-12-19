@@ -60,7 +60,7 @@ export async function getMarathonListPage(kind: ListPageKind) {
     mainYear: getMainYear(list),
     total: list.length,
     topRegions: stats.topRegions,
-    // 접수 상태별 개수 (상태 칩)
+    // 접수 상태별 개수 (/marathon 소개 문구)
     counts: {
       open: getOpenRegistrations(now).length,
       upcoming: getUpcomingRegistrations(now).length,
@@ -283,22 +283,23 @@ function getRelatedMarathons(current: Marathon, now: number) {
   const today = getKoreanToday(now);
   const upcoming = getUpcomingMarathons(now).filter((m) => m.slug !== current.slug);
 
-  // 1) 왼쪽: 같은 지역에서 곧 열리는 대회 (해외 대회는 해외끼리)
+  // 1) 왼쪽: 같은 지역에서 곧 열리는 대회 (해외 대회는 해외끼리) — 지금 접수 중인 대회만
+  const openNow = upcoming.filter((m) => getRegistrationStatus(m, now) === "접수중");
   const sameRegion = (m: Marathon) =>
     isDomestic(current)
       ? isDomestic(m) && m.location.region === current.location.region
       : !isDomestic(m);
   const regionLabel = isDomestic(current) ? (current.location.region ?? "같은 지역") : "해외";
-  let regionList = upcoming.filter(sameRegion).slice(0, RELATED_MAX);
+  let regionList = openNow.filter(sameRegion).slice(0, RELATED_MAX);
   const regionFilled = regionList.length < RELATED_MIN_SAME_REGION;
   if (regionFilled) {
-    // 같은 지역 대회가 적으면 날짜가 가까운 다른 대회로 채워요
+    // 같은 지역 대회가 적으면 날짜가 가까운 다른 접수 중 대회로 채워요
     const used = new Set(regionList.map((m) => m.slug));
-    regionList = [...regionList, ...upcoming.filter((m) => !used.has(m.slug))].slice(0, RELATED_MAX);
+    regionList = [...regionList, ...openNow.filter((m) => !used.has(m.slug))].slice(0, RELATED_MAX);
   }
   const regionSlugs = new Set(regionList.map((m) => m.slug));
 
-  // 2) 오른쪽: 같은 달에 열리는 다른 대회
+  // 2) 오른쪽: 같은 달에 열리는 다른 대회 (접수 중인 대회가 먼저)
   //    지난 대회 페이지면 "이번 달"을 보여주고, 그 달에 남은 대회가 없으면 다음 달로 넘어가요.
   const eventMonth = current.event.startDate.slice(0, 7);
   const startMonth = current.event.startDate >= today ? eventMonth : today.slice(0, 7);
@@ -330,7 +331,13 @@ function getRelatedMarathons(current: Marathon, now: number) {
       title: `${Number(monthKey.slice(5))}월에 열리는 다른 대회`,
       monthKey,
       monthLabel: formatMonthLabel(monthKey),
-      items: monthList.slice(0, RELATED_MAX).map((m) => toListData(m, now)),
+      // 접수 중인 대회를 먼저, 나머지는 개최일 순으로 뒤에 채워요
+      items: [
+        ...monthList.filter((m) => getRegistrationStatus(m, now) === "접수중"),
+        ...monthList.filter((m) => getRegistrationStatus(m, now) !== "접수중"),
+      ]
+        .slice(0, RELATED_MAX)
+        .map((m) => toListData(m, now)),
     },
     nextEdition: nextEdition
       ? { slug: nextEdition.slug, name: nextEdition.name, startDate: nextEdition.event.startDate }

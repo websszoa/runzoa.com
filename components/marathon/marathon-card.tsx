@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
+import { getBadgeColor, getStatusLabel } from "@/components/marathon/marathon-status-badge";
 import { DEFAULT_COVER_URL, getMarathonCoverUrl } from "@/lib/constants";
 import type { MarathonListData } from "@/lib/marathons";
 import { cn } from "@/lib/utils";
@@ -23,11 +23,17 @@ import { cn } from "@/lib/utils";
 // 대회 카드 (카드 보기) — runzoa.com 카드와 같은 디자인
 // 포스터 썸네일 + 일정·접수·장소·종목·가격·규모 6줄. <li> 안에 넣어서 사용하세요.
 
-export function MarathonCard({ item }: { item: MarathonListData }) {
+export function MarathonCard({
+  item,
+  showOpeningDday = false,
+}: {
+  item: MarathonListData;
+  showOpeningDday?: boolean; // 접수예정 배지 옆에 접수 시작 D-day (파란 테두리) — 대회일정 /marathon만
+}) {
   const [src, setSrc] = useState(() => getMarathonCoverUrl(item.slug));
   const [imageLoading, setImageLoading] = useState(true);
   const href = `/marathon/${item.slug}`;
-  const statusLabel = item.cancelled ? "대회취소" : item.status;
+  const statusLabel = getStatusLabel(item);
   const place = [item.region, item.venue].filter(Boolean).join(", ");
 
   return (
@@ -54,6 +60,12 @@ export function MarathonCard({ item }: { item: MarathonListData }) {
           )}
           {statusLabel && (
             <Badge className={cn("nanum-bold", getBadgeColor(statusLabel))}>{statusLabel}</Badge>
+          )}
+          {showOpeningDday && item.openingDday && (
+            <Badge variant="outline" className="border-blue-500/50 nanum-bold tabular-nums text-blue-500">
+              <span className="sr-only">접수 시작 </span>
+              {item.openingDday}
+            </Badge>
           )}
         </div>
 

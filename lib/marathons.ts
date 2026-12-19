@@ -369,6 +369,15 @@ export function getOpeningLabel(m: Marathon, now: number): string {
   return days === 0 ? "오늘 접수 시작" : `접수 D-${days}`;
 }
 
+/** 접수예정 대회의 접수 시작 D-day: "D-3" / "D-DAY" (추가 접수 예정이면 추가 접수 시작일). 아니면 undefined */
+function getOpeningDday(m: Marathon, now: number): string | undefined {
+  if (getRegistrationStatus(m, now) !== "접수예정") return undefined;
+  const { startDate } = getActiveRegistration(m, now);
+  if (!startDate) return undefined;
+  const days = daysFromToday(startDate, now);
+  return days === 0 ? "D-DAY" : `D-${days}`;
+}
+
 function daysFromToday(date: string, now: number): number {
   const today = kstTime(getKoreanToday(now), "00:00");
   return Math.max(0, Math.round((kstTime(date, "00:00") - today) / 86_400_000));
@@ -680,7 +689,9 @@ export type MarathonListData = {
   scale: number | null;
   cancelled: boolean;
   status?: RegistrationStatus; // 시간에 따라 바뀌는 값이라 캐시하는 화면에서만 넣어요
+  additional?: boolean; // 지금 상태(접수중·접수예정)가 추가 접수 일정 때문이면 true → 배지 "추가접수"·"추가접수예정"
   dday?: string; // "D-3" / "오늘 개최"
+  openingDday?: string; // 접수예정이면 접수 시작까지 "D-3" / "D-DAY" (대회일정 목록 배지 옆)
   sideLabel?: string; // 오른쪽 작은 글씨를 바꿀 때 ("마감 D-3", "접수 D-5") — 없으면 dday
   // 카드 보기용 (runzoa.com 카드와 같은 정보)
   eventDateLabel: string; // "2026년 12월 5일(토)"
@@ -688,6 +699,19 @@ export type MarathonListData = {
   distances: string[]; // ["HALF", "10KM", "5KM"]
   priceLabel: string; // "30,000원 ~ 50,000원"
 };
+
+/**
+ * 목록용 종목: 같은 거리의 일반 종목이 있으면 "5KM(학생부)", "5KM 학생부", "5KM_학생" 같은 변형은 빼요.
+ * (예: HALF, 10KM, 5KM, 5KM(학생부) → HALF, 10KM, 5KM / 일반 3KM가 없으면 "3KM(학생)"은 남겨요)
+ * 상세 페이지 참가비 표에는 모두 그대로 나와요.
+ */
+function hideDistanceVariants(distances: string[]): string[] {
+  const plain = new Set(distances.map((d) => d.replace(/\s+/g, "").toUpperCase()));
+  return distances.filter((d) => {
+    const base = d.match(/^(\d+(?:\.\d+)?\s*KM|HALF|FULL)(?=[\s(_])/i)?.[1];
+    return !base || !plain.has(base.replace(/\s+/g, "").toUpperCase());
+  });
+}
 
 export function toListData(m: Marathon, now?: number): MarathonListData {
   return {
@@ -705,17 +729,19 @@ export function toListData(m: Marathon, now?: number): MarathonListData {
     eventDateLabel: formatMarathonDate(m.event.startDate),
     registrationStartLabel: formatMarathonDate(m.registration.startDate),
     // 데이터마다 10km · 10KM, Half · HALF가 섞여 있어서 대문자로 맞춰요.
-    distances: [
+    distances: hideDistanceVariants([
       ...new Set(
         getMarathonDistances(m.registration.price).map((d) =>
           d.replace(/(?<=\d\s*)km|^(half|full)$/gi, (unit) => unit.toUpperCase()),
         ),
       ),
-    ],
+    ]),
     priceLabel: formatMarathonPrices(m.registration.price, m.registration.currency ?? "KRW"),
     ...(now !== undefined && {
       status: getRegistrationStatus(m, now),
+      additional: ["접수중", "접수예정"].includes(getAdditionalRegistrationStatus(m, now) ?? ""),
       dday: getEventDdayLabel(m, now),
+      openingDday: getOpeningDday(m, now),
     }),
   };
 }

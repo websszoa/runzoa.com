@@ -70,6 +70,14 @@ export const SERVICE_MENU: NavItem[] = [
   },
 ];
 
+// 상단·하단 메뉴 숫자 원 색 (접수 상태 배지 색과 같아요: components/marathon/marathon-status-badge.tsx)
+// 숫자는 lib/menu-counts.ts에서 계산해요.
+export const MENU_COUNT_CLASS: Record<string, string> = {
+  "/marathon/open": "bg-brand text-brand-foreground",
+  "/marathon/upcoming": "bg-blue-500 text-white",
+  "/marathon/tba": "bg-emerald-600 text-white",
+};
+
 // 모바일 하단 메뉴 (홈 · 접수중 · 접수예정 · 접수미정)
 export const BOTTOM_MENU: NavItem[] = [
   { label: "홈", href: "/", icon: House },

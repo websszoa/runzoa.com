@@ -27,9 +27,11 @@ import type { MarathonListData } from "@/lib/marathons";
 // 대회 목록 옵션 (종류 · 접수 상태 · 개최 월 · 지역 · 종목 · 규모 · 정렬)
 // PC는 목록 위 상자, 모바일은 아래에서 올라오는 창으로 보여줘요. (예전 runzoa.com 마라톤 리스트와 같은 방식)
 // 주소 값(type, status, region, scale)은 예전 /marathon-list와 같아서 예전 링크의 조건도 그대로 적용돼요.
+// 국내·해외는 목록 위 탭(marathon-explorer.tsx)에서 먼저 나누고, 여기에는 그 대회만 들어와요.
+// 그래서 "개최 지역"은 국내면 시·도, 해외면 나라별로 나와요.
 
 const ALL = "all";
-const OVERSEAS = "해외";
+export const OVERSEAS = "해외"; // 예전 링크 ?region=해외 → 해외 탭으로 열어요
 
 const FILTER_KEYS = ["type", "status", "month", "region", "distance", "scale", "sort"] as const;
 type FilterKey = (typeof FILTER_KEYS)[number];
@@ -80,13 +82,11 @@ const SCALES = [
   { value: "2만명 이상", matches: (n: number) => n >= 20_000 },
 ];
 
-const regionOf = (item: MarathonListData) => (item.overseas ? OVERSEAS : item.region);
-
-/** 목록에 실제로 있는 값만 선택지로 만들어요. */
+/** 목록에 실제로 있는 값만 선택지로 만들어요. (해외 대회의 region은 나라 이름이에요) */
 export function getFilterOptions(items: MarathonListData[]): FilterOptions {
   const unique = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, "ko"));
-  const regions = unique(items.filter((item) => !item.overseas).map((item) => item.region));
-  if (items.some((item) => item.overseas)) regions.push(OVERSEAS);
+  const regions = unique(items.map((item) => item.region));
+  const overseasOnly = items.length > 0 && items.every((item) => item.overseas);
   const toOption = (value: string) => ({ value, label: value });
 
   return {
@@ -102,7 +102,7 @@ export function getFilterOptions(items: MarathonListData[]): FilterOptions {
         label: `${month.slice(0, 4)}년 ${Number(month.slice(5))}월`,
       })),
     ],
-    region: [{ value: ALL, label: "모든 지역" }, ...regions.map(toOption)],
+    region: [{ value: ALL, label: overseasOnly ? "모든 나라" : "모든 지역" }, ...regions.map(toOption)],
     distance: [
       { value: ALL, label: "모든 종목" },
       ...DISTANCES.map(({ value, label }) => ({ value, label })),
@@ -129,7 +129,7 @@ export function filterMarathons(
       (filters.type === ALL || item.type === filters.type) &&
       (!status || item.status === status) &&
       (filters.month === ALL || item.startDate.startsWith(filters.month)) &&
-      (filters.region === ALL || regionOf(item) === filters.region) &&
+      (filters.region === ALL || item.region === filters.region) &&
       (!distance || item.distances.some((name) => distance.test(name))) &&
       (!scale || (item.scale !== null && scale(item.scale))),
   );
@@ -154,16 +154,27 @@ export function writeFilters(params: URLSearchParams, filters: MarathonFilters) 
   }
 }
 
+/** 선택지에 없는 값은 기본값으로 (국내↔해외 탭을 바꿨을 때) */
+export function keepValidFilters(filters: MarathonFilters, options: FilterOptions): MarathonFilters {
+  const next = { ...filters };
+  for (const key of FILTER_KEYS) {
+    if (!options[key].some((option) => option.value === next[key])) next[key] = DEFAULT_FILTERS[key];
+  }
+  return next;
+}
+
 export function MarathonFilterBar({
   filters,
   options,
   resultCount,
   onChange,
+  overseas = false,
 }: {
   filters: MarathonFilters;
   options: FilterOptions;
   resultCount: number;
   onChange: (next: MarathonFilters) => void;
+  overseas?: boolean; // 해외 탭이면 "개최 지역" 대신 "개최 국가"
 }) {
   const [open, setOpen] = useState(false);
   const activeCount = FILTER_KEYS.filter((key) => filters[key] !== DEFAULT_FILTERS[key]).length;
@@ -172,7 +183,7 @@ export function MarathonFilterBar({
   const renderSelect = (key: FilterKey) => (
     <FilterSelect
       key={key}
-      label={LABELS[key]}
+      label={key === "region" && overseas ? "개최 국가" : LABELS[key]}
       value={filters[key]}
       options={options[key]}
       onChange={(value) => onChange({ ...filters, [key]: value })}

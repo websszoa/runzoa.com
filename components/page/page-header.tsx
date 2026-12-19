@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
 import { APP_ENG_NAME, APP_NAME, APP_SLOGAN } from "@/lib/constants";
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { getMenuCounts } from "@/lib/menu-counts";
+import { PageHeaderNav } from "@/components/page/page-header-nav";
 import { PageThemeToggle } from "@/components/page/page-theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import {
-  SERVICE_MENU,
   SHEET_NAVIGATION,
   SHEET_ROW_CLASS,
 } from "@/lib/navigation";
@@ -27,10 +27,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-
 // 서버 컴포넌트입니다. 메뉴 링크가 처음 HTML에 바로 들어가서 검색엔진이 읽을 수 있어요.
 // 로그인 상태에 따라 바뀌는 부분만 브라우저 컴포넌트예요. (components/auth/header-account.tsx)
-export function PageHeader() {
+export async function PageHeader() {
+  const counts = await getMenuCounts();
+
   return (
     <header
       id="site-header"
@@ -45,24 +46,7 @@ export function PageHeader() {
           {APP_ENG_NAME}
         </Link>
 
-        {/* 모바일에서는 CSS로만 숨겨요. HTML에는 남아 있어서 검색엔진이 링크를 수집할 수 있어요. */}
-        <nav
-          aria-label="주요 메뉴"
-          className="hidden items-center gap-1 md:flex"
-        >
-          {SERVICE_MENU.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "rounded-md px-3 py-2 nanum-regular text-sm transition-colors hover:bg-muted",
-                item.textClass ?? "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <PageHeaderNav counts={counts} />
 
         <AuthProvider>
           <Sheet>

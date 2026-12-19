@@ -73,28 +73,18 @@
       "startTime": "10:00",
       "endTime": "23:59",
       "site": "https://daegumarathon.daegu.go.kr",
-      "status": "접수마감",
+      "status": null,
       "price": {
-        "풀코스": 90000,
+        "FULL": 90000,
         "10km": 60000,
         "건강달리기": 30000
       },
       "additional": [
         {
-          "distance": "풀코스",
-          "startDate": "2026-11-23",
-          "endDate": "2026-11-24",
+          "startDate": "2026-12-22",
+          "endDate": "2026-12-22",
           "startTime": "10:00",
-          "endTime": "23:59",
-          "memo": "풀코스 2차 접수"
-        },
-        {
-          "distance": "10KM",
-          "startDate": "2026-11-30",
-          "endDate": "2026-12-01",
-          "startTime": "10:00",
-          "endTime": "23:59",
-          "memo": "풀코스 2차 접수"
+          "endTime": "18:00"
         }
       ]
     },
@@ -1051,12 +1041,9 @@
       "status": null,
       "price": {
         "5KM": 35000,
-        "10KM(티셔츠)": 50000,
-        "10KM(마라톤화)": 99000,
-        "HALF(티셔츠)": 50000,
-        "HALF(마라톤화)": 99000,
-        "FULL(티셔츠)": 55000,
-        "FULL(마라톤화)": 104000
+        "10KM": 50000,
+        "HALF": 50000,
+        "FULL": 55000
       },
       "refund": {
         "endDate": null,
@@ -1801,7 +1788,7 @@
       "startTime": null,
       "endTime": null,
       "site": "http://ysmarathon.co.kr/",
-      "status": null,
+      "status": "접수마감",
       "currency": "KRW",
       "price": {
         "FULL": 60000,
@@ -2141,11 +2128,11 @@
       "country": "한국",
       "region": "대구",
       "area": "수성구",
-      "venue": "대구육상진흥센터",
-      "naver": "대구육상진흥센터",
-      "address": "대구광역시 수성구 미술관로 88",
-      "latitude": 35.8282666,
-      "longitude": 128.6789763
+      "venue": "대구스타디움",
+      "naver": "대구스타디움",
+      "address": "대구광역시 수성구 노변동 650",
+      "latitude": 35.8301134,
+      "longitude": 128.6921155
     },
     "details": [
       "선착순 2,000명 입금자순 접수.",
@@ -2512,7 +2499,7 @@
   },
   {
     "slug": "hope-young-run-2027",
-    "name": "2027 희망 청춘런",
+    "name": "2027 낭만러너 마라톤",
     "description": "2027 희망 청춘 런은 2월 20일 서울 영등포구 신정교 하부 영롱이억새구장에서 개최되는 마라톤 대회입니다. 안양천 일대를 배경으로 하프, 10KM, 5KM 세 종목이 진행되며, 겨울의 끝자락에서 새로운 도전과 희망을 함께 나누는 러닝 대회입니다.",
     "info": {
       "type": "마라톤",
@@ -2561,6 +2548,7 @@
       "longitude": 126.8806441
     },
     "details": [
+      "2027 희망 청춘 런에서 2027 낭만러너 마라톤으로 대회명 변경",
       "하프, 10KM, 5KM 순서로 출발.",
       "넷타임 기록 측정, 건타임 기준 입상 순위 결정.",
       "탈의실 및 물품보관소 운영.",
@@ -8943,6 +8931,74 @@
       "phone": null,
       "email": null,
       "instagram": "seoulrace"
+    }
+  },
+  {
+    "slug": "seoul-half-marathon-2027",
+    "name": "2027 서울하프마라톤",
+    "description": "2027 서울하프마라톤은 4월 25일 일요일 오전 7시 30분 서울 광화문광장에서 출발할 예정인 도심 마라톤대회입니다. 서울특별시와 조선일보사, 서울특별시체육회가 공동 주최하며 약 22,000명의 러너가 참가할 계획입니다. 하프마라톤과 10KM 두 종목으로 진행되며, 서울 도심의 주요 도로를 달리는 봄철 대표 러닝 행사입니다. 2027년 개최 계획은 확인되었으나 정확한 접수 시작일과 참가비 등 세부 대회 요강은 아직 공식 발표되지 않았습니다. 2026년 참가비는 하프 80,000원, 10KM 70,000원이었습니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 22000,
+      "park": null,
+      "souvenir": null,
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-04-25",
+      "endDate": "2027-04-25",
+      "startTime": "07:30",
+      "endTime": null,
+      "site": "https://www.seoulhalfmarathon.com/",
+      "schedule": {
+        "07:30": "하프 및 10KM 그룹별 출발 시작"
+      }
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.seoulhalfmarathon.com/",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": null,
+        "10KM": null
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "서울",
+      "area": "종로구",
+      "venue": "광화문광장",
+      "naver": "광화문광장",
+      "address": "서울특별시 종로구 세종대로 175",
+      "latitude": null,
+      "longitude": null
+    },
+    "details": [
+      "서울시 개최 계획에 따라 준비 중이며, 최종 대회 운영계획은 변경될 수 있습니다.",
+      "하프와 10KM는 그룹별로 약 5분 간격으로 출발하며, 오전 8시 15분경 출발 완료가 계획되어 있습니다.",
+      "10KM 도착지는 여의도공원으로 계획되어 있으며, 하프 도착지는 추후 확인이 필요합니다.",
+      "2026년 기준 하프 참가 자격은 대회일 현재 만 18세 이상이며, 10KM는 연령 제한 없이 참가할 수 있었습니다.",
+      "2026년 기준 하프 제한시간은 2시간 30분, 10KM는 1시간 30분이었습니다.",
+      "2026년에는 하프와 10KM 참가 신청일 및 참가비 결제 기간이 각각 구분되어 운영되었습니다.",
+      "2026년에는 참가 신청 후 지정된 결제 기간에 참가비를 결제해야 최종 참가자로 인정되었습니다.",
+      "2026년에는 대한육상연맹 등록선수 및 등록 말소 후 2년이 지나지 않은 선수의 마스터스 부문 참가가 제한되었습니다.",
+      "2027년 참가 자격, 제한시간, 기록 측정, 시상 및 환불 규정은 공식 요강 발표 후 확인이 필요합니다."
+    ],
+    "hosts": {
+      "organizer": "서울특별시, 조선일보사, 서울특별시체육회",
+      "manager": null,
+      "sponsor": "TV조선",
+      "phone": "02-724-6333",
+      "email": "seoulhalf@chosun.com",
+      "instagram": "seoulhalfmarathon"
     }
   }
 ]
