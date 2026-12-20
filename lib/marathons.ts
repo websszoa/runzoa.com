@@ -3,6 +3,7 @@
 // 파일을 지울 때는 반대로 import와 ALL_MARATHONS에서 그 줄을 지우세요.
 import marathons2026 from "@/data/marathons_2026.json";
 import marathons2027 from "@/data/marathons_2027.json";
+import { getMarathonCoverUrl } from "@/lib/constants";
 
 // ==========================================================
 // 타입 (data/*.json 구조)
@@ -79,6 +80,8 @@ export type Marathon = {
     email: string | null;
     instagram: string | null;
   };
+  /** 포스터 이미지 주소 (img.runzoa.com). 한 장이면 한 개, 여러 장이면 상세페이지에서 슬라이드 */
+  images?: string[];
 };
 
 // ==========================================================
@@ -103,6 +106,11 @@ const ALL_MARATHONS = [
   ...marathons2026,
   ...marathons2027,
 ] as unknown as Marathon[];
+
+/** 상세페이지 이미지 목록 — JSON의 images, 비어 있으면 대표 포스터(없으면 기본 이미지) 한 장 */
+export function getMarathonImages(m: Marathon): string[] {
+  return m.images?.length ? m.images : [getMarathonCoverUrl(m.slug)];
+}
 
 // 여러 곳에서 자주 부르기 때문에 한 번만 걸러서 정렬해 둬요.
 const RUNNING_MARATHONS: readonly Marathon[] = ALL_MARATHONS.filter(

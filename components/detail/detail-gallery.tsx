@@ -29,7 +29,6 @@ export function DetailGallery({
   images: string[];
   siteUrl: string | null;
 }) {
-
   return (
     <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border bg-background">
       {/* 인스타그램 링크 */}
@@ -78,6 +77,10 @@ export function DetailGallery({
   );
 }
 
+// 슬라이드 좌우 버튼: 배경 없이 흰색 화살표만, 마우스를 올리면 보여요
+const SLIDE_BUTTON_CLASS =
+  "z-20 text-white! opacity-0 drop-shadow-md transition-opacity group-hover:opacity-100 focus-visible:opacity-100 [&_svg]:size-7!";
+
 /** 포스터 여러 장 — shadcn 캐러셀 + 아래 점 표시 */
 function PosterSlider({ name, images }: { name: string; images: string[] }) {
   const [api, setApi] = useState<CarouselApi>();
@@ -112,31 +115,42 @@ function PosterSlider({ name, images }: { name: string; images: string[] }) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="z-20 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100" />
-        <CarouselNext className="z-20 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100" />
-      </Carousel>
+        <CarouselPrevious variant="link" className={SLIDE_BUTTON_CLASS} />
+        <CarouselNext variant="link" className={SLIDE_BUTTON_CLASS} />
 
-      <div className="mt-3 flex justify-center gap-1.5">
-        {images.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            onClick={() => api?.scrollTo(i)}
-            aria-label={`${i + 1}번째 이미지 보기`}
-            aria-current={i === current ? "true" : undefined}
-            className={cn(
-              "h-1.5 rounded-full transition-all",
-              i === current ? "w-4 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/50",
-            )}
-          />
-        ))}
-      </div>
+        {/* 점 표시: 이미지 위 하단 */}
+        <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center gap-1.5">
+          {images.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => api?.scrollTo(i)}
+              aria-label={`${i + 1}번째 이미지 보기`}
+              aria-current={i === current ? "true" : undefined}
+              className={cn(
+                "h-1.5 rounded-full shadow-sm transition-all",
+                i === current
+                  ? "w-4 bg-white"
+                  : "w-1.5 bg-white/50 hover:bg-white/80",
+              )}
+            />
+          ))}
+        </div>
+      </Carousel>
     </div>
   );
 }
 
 /** 포스터 한 장 — 불러오는 중 표시, 실패하면 기본 이미지 */
-function PosterImage({ src: initialSrc, alt, preload }: { src: string; alt: string; preload?: boolean }) {
+function PosterImage({
+  src: initialSrc,
+  alt,
+  preload,
+}: {
+  src: string;
+  alt: string;
+  preload?: boolean;
+}) {
   const [src, setSrc] = useState(initialSrc);
   const [imgLoading, setImgLoading] = useState(true);
 
