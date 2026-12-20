@@ -747,7 +747,7 @@ export const APP_PRIVACY_DOCUMENT: LegalDocument = {
   eyebrow: "APP PRIVACY POLICY",
   title: "런조아 앱 개인정보처리방침",
   description: `${APP_NAME} 앱(iOS·Android)은 개인정보를 수집하지 않습니다. 앱이 다루는 정보와 접근 권한을 안내합니다.`,
-  effectiveDate: "2026년 12월 14일",
+  effectiveDate: "2026년 12월 20일",
   sections: [
     {
       id: "intro",
@@ -798,7 +798,7 @@ export const APP_PRIVACY_DOCUMENT: LegalDocument = {
       id: "external",
       title: "제5조 외부 서비스 이용",
       paragraphs: [
-        "앱은 대회 일정과 대회 이미지를 GitHub, Inc.(미국)가 운영하는 서버(raw.githubusercontent.com, github.io)에서 받아옵니다. 이 과정에서 일반적인 인터넷 통신처럼 IP 주소, 접속 시간, 기기·앱 정보가 해당 서버에 전달될 수 있으며, 이 정보는 GitHub의 개인정보처리방침(docs.github.com/site-policy)에 따라 처리됩니다. 운영자는 이 정보를 받거나 보관하지 않습니다.",
+        "앱은 대회 일정을 GitHub, Inc.(미국)가 운영하는 서버(raw.githubusercontent.com)에서, 대회 이미지를 Cloudflare, Inc.(미국)가 운영하는 서버(img.runzoa.com)에서 받아옵니다. 이 과정에서 일반적인 인터넷 통신처럼 IP 주소, 접속 시간, 기기·앱 정보가 해당 서버에 전달될 수 있으며, 이 정보는 각 회사의 개인정보처리방침(GitHub: docs.github.com/site-policy, Cloudflare: cloudflare.com/privacypolicy)에 따라 처리됩니다. 운영자는 이 정보를 받거나 보관하지 않습니다.",
         "대회 공식 사이트, 인스타그램 등 외부 링크를 누르면 해당 사이트로 이동하며, 그 사이트의 개인정보 처리는 각 사이트의 방침을 따릅니다.",
       ],
     },

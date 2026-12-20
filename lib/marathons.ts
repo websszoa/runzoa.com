@@ -425,9 +425,13 @@ export function getWeekday(date: string): string {
 // 검색 (/marathon/search?q=)
 // ==========================================================
 
-/** 비교용: 소문자 + 띄어쓰기 제거 ("서울 라이프마라톤" = "서울라이프 마라톤") */
+/**
+ * 비교용: 소문자 + 띄어쓰기·구두점 제거
+ * - "서울 라이프마라톤" = "서울라이프 마라톤"
+ * - "3.15" · "3·15" · "3-15" = "315" (대회명마다 점·가운뎃점이 섞여 있어요)
+ */
 function normalizeSearch(text: string): string {
-  return text.toLowerCase().replace(/\s+/g, "");
+  return text.toLowerCase().replace(/[\s.·・‧∙,\-_/()[\]'"]+/g, "");
 }
 
 /**

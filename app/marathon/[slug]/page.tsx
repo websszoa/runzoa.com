@@ -12,6 +12,7 @@ import { DetailRegistration } from "@/components/detail/detail-registration";
 import { DetailSocial } from "@/components/detail/detail-social";
 import { DetailTitle } from "@/components/detail/detail-title";
 import { APP_NAME, APP_SITE_URL, getMarathonCoverUrl } from "@/lib/constants";
+import { getMarathonImages } from "@/lib/marathon-images";
 import { formatMonthLabel, getRunningMarathons } from "@/lib/marathons";
 import { type MarathonDetailData, getMarathonDetail } from "@/lib/pages";
 import { getRaceReviews } from "@/lib/reviews";
@@ -97,7 +98,7 @@ export default async function MarathonDetailPage({ params }: PageProps<"/maratho
         <div className="order-1 h-full lg:order-2 lg:col-span-1">
           <DetailGallery
             name={marathon.name}
-            coverUrl={getMarathonCoverUrl(marathon.slug)}
+            images={await getMarathonImages(marathon.slug)}
             siteUrl={marathon.event.site}
           />
         </div>

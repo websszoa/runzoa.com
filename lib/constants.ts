@@ -37,9 +37,9 @@ export const APP_OG_IMAGE = {
   alt: `${APP_NAME} RUNZOA.COM`,
 };
 
-// 대회 포스터(커버) 이미지: runzoa.com 저장소(GitHub Pages)에 있는 파일을 그대로 써요.
-export const MARATHON_COVER_BASE_URL =
-  "https://websszoa.github.io/runzoa.com/public/marathon/cover";
+// 대회 포스터(커버) 이미지: Cloudflare R2(runzoa-images 버킷)에 있어요. 주소: img.runzoa.com/<slug>.webp
+// 올리는 방법: data-cafe 저장소 images/runzoa/original/에 <slug>.jpg를 넣고 `npm run sync:runzoa`
+export const MARATHON_COVER_BASE_URL = "https://img.runzoa.com";
 
 // 포스터가 없거나 불러오지 못했을 때 보여주는 기본 이미지
 export const DEFAULT_COVER_URL = "/marathon/cover/runzoa.webp";
