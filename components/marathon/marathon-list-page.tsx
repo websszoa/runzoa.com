@@ -86,6 +86,7 @@ export function MarathonListPage({
           tone={tone}
           filterable={kind === "all"}
           showOpeningDday={kind === "all"}
+          showRegistrationOpen={kind === "upcoming"}
         />
 
         <p className="mt-14 rounded-2xl bg-muted/40 px-5 py-4 nanum-regular text-sm text-muted-foreground">

@@ -6,6 +6,7 @@ import { StatusBadge, getStatusLabel } from "@/components/marathon/marathon-stat
 import { TONES, type SectionTone } from "@/components/marathon/marathon-tones";
 import {
   ArrowRight,
+  CalendarCheck,
   MapPin,
   Tag,
   Users,
@@ -25,10 +26,12 @@ export function MarathonListItem({
   item,
   tone = "brand",
   showOpeningDday = false,
+  showRegistrationOpen = false,
 }: {
   item: MarathonListData;
   tone?: SectionTone;
   showOpeningDday?: boolean; // 접수예정 배지 옆에 접수 시작 D-day (파란 테두리) — 대회일정 /marathon만
+  showRegistrationOpen?: boolean; // 규모 대신 접수 시작 일시 — 접수예정 /marathon/upcoming만
 }) {
   const t = TONES[tone];
   const statusLabel = getStatusLabel(item);
@@ -111,7 +114,14 @@ export function MarathonListItem({
               {item.distances.join(" / ")}
             </Info>
           )}
-          {item.scale ? (
+          {/* 접수예정 목록에서는 규모 대신 접수 시작 일시 */}
+          {showRegistrationOpen ? (
+            item.registrationOpenLabel && (
+              <Info icon={CalendarCheck} iconClass="text-blue-500" className="max-sm:hidden">
+                {item.registrationOpenLabel} 접수
+              </Info>
+            )
+          ) : item.scale ? (
             <Info icon={Users} iconClass="text-amber-500" className="max-sm:hidden">
               약 {item.scale.toLocaleString("ko-KR")}명
             </Info>

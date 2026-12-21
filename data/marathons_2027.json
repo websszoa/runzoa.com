@@ -1090,7 +1090,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/cheongju-musimcheon-2day-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/cheongju-musimcheon-2day-marathon-2027.webp"
+    ]
   },
   {
     "slug": "garmin-run-japan-2027",
@@ -1242,7 +1244,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/jeonmahyeop-new-year-winter-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/jeonmahyeop-new-year-winter-marathon-2027.webp"
+    ]
   },
   {
     "slug": "jeju-4full-marathon-2027",
@@ -2107,7 +2111,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/geumsan-ginseng-wellbeing-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/geumsan-ginseng-wellbeing-marathon-2027.webp"
+    ]
   },
   {
     "slug": "daegu-naked-marathon-2027",
@@ -2318,7 +2324,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/jecheon-uirimji-naked-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/jecheon-uirimji-naked-marathon-2027.webp"
+    ]
   },
   {
     "slug": "sunyang-naked-marathon-2027",
@@ -2735,7 +2743,9 @@
       "email": "sportshc@naver.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/hapcheon-cherry-blossom-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/hapcheon-cherry-blossom-marathon-2027.webp"
+    ]
   },
   {
     "slug": "patagonia-jeju-international-trail-running-2027",
@@ -2833,7 +2843,9 @@
       "email": "trjeju@naver.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/patagonia-jeju-international-trail-running-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/patagonia-jeju-international-trail-running-2027.webp"
+    ]
   },
   {
     "slug": "bucheon-international-10km-road-race-2027",
@@ -2892,7 +2904,9 @@
       "email": "bskrun@naver.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/bucheon-international-10km-road-race-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/bucheon-international-10km-road-race-2027.webp"
+    ]
   },
 
   {
@@ -3247,7 +3261,9 @@
       "email": "osk@osk.run",
       "instagram": "osk_kr"
     },
-    "images": ["https://img.runzoa.com/ulleungdo-international-trail-running-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/ulleungdo-international-trail-running-2027.webp"
+    ]
   },
   {
     "slug": "gyeonggi-suwon-international-half-marathon-2027",
@@ -3307,7 +3323,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/gyeonggi-suwon-international-half-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/gyeonggi-suwon-international-half-marathon-2027.webp"
+    ]
   },
   {
     "slug": "jeonbuk-march-first-marathon-2027",
@@ -3733,7 +3751,9 @@
       "email": "jeonmahyeop@naver.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/pyeongchang-daegwallyeong-naked-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/pyeongchang-daegwallyeong-naked-marathon-2027.webp"
+    ]
   },
   {
     "slug": "busan-dadaepo-marathon-2027",
@@ -4056,7 +4076,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/changnyeong-bugok-hot-spring-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/changnyeong-bugok-hot-spring-marathon-2027.webp"
+    ]
   },
   {
     "slug": "jeju-mbc-international-peace-marathon-2027",
@@ -4112,7 +4134,9 @@
       "email": "marathon@jejumbc.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/jeju-mbc-international-peace-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/jeju-mbc-international-peace-marathon-2027.webp"
+    ]
   },
   {
     "slug": "cheongju-musimcheon-sunset-marathon-2027",
@@ -4173,7 +4197,9 @@
       "email": "jeonmahyeop@naver.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/cheongju-musimcheon-sunset-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/cheongju-musimcheon-sunset-marathon-2027.webp"
+    ]
   },
   {
     "slug": "chuncheon-soyanggang-spring-marathon-2027",
@@ -4240,7 +4266,9 @@
       "email": "yunsw@kado.net",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/chuncheon-soyanggang-spring-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/chuncheon-soyanggang-spring-marathon-2027.webp"
+    ]
   },
   {
     "slug": "choco-run-marathon-2027",
@@ -4518,7 +4546,9 @@
       "status": null,
       "currency": "KRW",
       "price": {
-        "21KM": null
+        "HALF": 50000,
+        "10KM": 50000,
+        "5KM": 45000
       },
       "refund": {
         "endDate": null,
@@ -5091,7 +5121,9 @@
       "email": "road42195@naver.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/hwaseong-gungpyeonghang-winter-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/hwaseong-gungpyeonghang-winter-marathon-2027.webp"
+    ]
   },
   {
     "slug": "taehwagang-international-marathon-2027",
@@ -5127,7 +5159,7 @@
     "registration": {
       "startDate": "2027-01-01",
       "endDate": "2027-02-21",
-      "startTime": null,
+      "startTime": "09:00",
       "endTime": null,
       "site": "https://www.ulsanmaeilmara.com/html/00_main/main.php",
       "status": null,
@@ -5165,7 +5197,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/taehwagang-international-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/taehwagang-international-marathon-2027.webp"
+    ]
   },
   {
     "slug": "youth-race-2027",
@@ -6032,7 +6066,9 @@
       "email": "smileman4u@naver.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/mudeungsan-double-heart-trail-run-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/mudeungsan-double-heart-trail-run-2027.webp"
+    ]
   },
   {
     "slug": "seongnam-run-festival-2027",
@@ -6062,8 +6098,8 @@
       }
     },
     "registration": {
-      "startDate": "2026-12-22",
-      "endDate": "2027-02-15",
+      "startDate": null,
+      "endDate": null,
       "startTime": null,
       "endTime": null,
       "site": "https://snrun.co.kr/registration",
@@ -6608,7 +6644,9 @@
       "email": "run@new-spring.kr",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/anyangcheon-new-spring-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/anyangcheon-new-spring-marathon-2027.webp"
+    ]
   },
   {
     "slug": "anyangcheon-cherry-blossom-marathon-2027",
@@ -6700,7 +6738,9 @@
       "email": "run@flowerrun.kr",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/anyangcheon-cherry-blossom-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/anyangcheon-cherry-blossom-marathon-2027.webp"
+    ]
   },
   {
     "slug": "dtrail-spring-daedeok-2027",
@@ -6964,7 +7004,9 @@
       "email": "start@roserun.kr",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/anyangcheon-rose-festival-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/anyangcheon-rose-festival-marathon-2027.webp"
+    ]
   },
   {
     "slug": "cheongnamdae-ultra-marathon-2027",
@@ -7134,7 +7176,9 @@
       "email": "komori1127@naver.com",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/wildfire-prevention-korea-seoul-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/wildfire-prevention-korea-seoul-marathon-2027.webp"
+    ]
   },
   {
     "slug": "saebyeok-gangbyeon-international-marathon-2027",
@@ -7412,7 +7456,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/wings-for-life-world-run-bucheon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/wings-for-life-world-run-bucheon-2027.webp"
+    ]
   },
   {
     "slug": "gyeonggi-marathon-2027",
@@ -7663,7 +7709,9 @@
       "email": "km4219@daum.net",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/yeouido-cherry-blossom-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/yeouido-cherry-blossom-marathon-2027.webp"
+    ]
   },
   {
     "slug": "ulsan-run-festa-u-run-2027",
@@ -8560,7 +8608,9 @@
       "email": "contact@sdmrun.com",
       "instagram": "sdmrun"
     },
-    "images": ["https://img.runzoa.com/seodaemun-independence-democracy-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/seodaemun-independence-democracy-marathon-2027.webp"
+    ]
   },
   {
     "slug": "buan-beach-marathon-2027",
@@ -8830,9 +8880,9 @@
       "status": null,
       "currency": "KRW",
       "price": {
-        "HALF": null,
-        "10KM": null,
-        "5KM": null
+        "HALF": 50000,
+        "10KM": 50000,
+        "5KM": 30000
       },
       "refund": {
         "endDate": null,
@@ -8866,7 +8916,9 @@
       "email": "admin@cherrymarathon.co.kr",
       "instagram": "gj_cherry_marathon"
     },
-    "images": ["https://img.runzoa.com/gyeongju-cherry-blossom-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/gyeongju-cherry-blossom-marathon-2027.webp"
+    ]
   },
   {
     "slug": "spring-breeze-u-running-festa-2027",
@@ -8892,7 +8944,7 @@
     "registration": {
       "startDate": "2026-12-28",
       "endDate": null,
-      "startTime": null,
+      "startTime": "13:00",
       "endTime": null,
       "site": "https://urfesta.com/2027/",
       "status": null,
@@ -9011,7 +9063,9 @@
       "email": null,
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/yeongnam-ilbo-international-half-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/yeongnam-ilbo-international-half-marathon-2027.webp"
+    ]
   },
   {
     "slug": "seoul-race-2027",
@@ -9226,5 +9280,201 @@
       "https://img.runzoa.com/315-marathon-2027-04.webp",
       "https://img.runzoa.com/315-marathon-2027-05.webp"
     ]
+  },
+  {
+    "slug": "march-first-memorial-marathon-2027",
+    "name": "3.1절 108주년 기념 마라톤",
+    "description": "2027 3.1절 108주년 기념 마라톤은 3월 1일 월요일 오전 8시 30분 인천광역시 연수구 국립인천대학교 정문(동문)에서 출발하는 삼일절 기념 러닝 행사입니다. 기호일보와 함께하는 이번 대회는 3.1절의 역사적 의미를 되새기며 달리는 행사로, 공식 홈페이지에서 참가 접수를 준비하고 있습니다. 현재 하프코스, 10KM, 5KM, 10KM 커플런, 5KM 가족런을 대상으로 참가 희망 코스 조사가 진행되고 있으며, 정식 참가 접수 일정과 참가비는 추후 발표될 예정입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-01",
+      "startTime": "08:30",
+      "endTime": null,
+      "site": "https://31day.co.kr/",
+      "schedule": {
+        "08:30": "대회 출발"
+      }
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://31day.co.kr/",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": null,
+        "10KM": null,
+        "5KM": null
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "인천",
+      "area": "연수구",
+      "venue": "국립인천대학교 정문(동문)",
+      "naver": "인천대학교 송도캠퍼스",
+      "address": "인천광역시 연수구 아카데미로 119",
+      "latitude": 37.3754977,
+      "longitude": 126.6332532
+    },
+    "details": [
+      "현재 참가신청 시작 안내 문자 예약을 받고 있으며, 정식 참가신청은 별도로 진행됩니다.",
+      "문자 예약 시 선택하는 희망 코스는 예상 참가 인원 파악을 위한 통계 자료로 활용됩니다.",
+      "정식 참가신청 시 문자 예약에서 선택한 코스와 다른 코스로 변경하여 신청할 수 있습니다.",
+      "문자 예약을 완료하더라도 접수 시작 안내 문자 수신이 보장되는 것은 아닙니다.",
+      "이전 대회에서는 하프와 10KM에 기록칩을 제공하고 5KM에는 기록칩을 제공하지 않았으며, 2027년 적용 여부는 미정입니다.",
+      "2027년 참가비, 모집 인원, 제한시간, 기념품, 시상 및 환불 규정은 공식 요강 발표 후 확인이 필요합니다."
+    ],
+    "hosts": {
+      "organizer": null,
+      "manager": null,
+      "sponsor": "기호일보",
+      "phone": "1600-3962",
+      "email": "road42195@naver.com",
+      "instagram": null
+    }
+  },
+  {
+    "slug": "gyeongcheong-marathon-2027",
+    "name": "제2회 경청마라톤",
+    "description": "2027 제2회 경청마라톤은 6월 19일 토요일 오전 9시 서울 신정교 하부 영롱이 억새구장에서 개최되는 마라톤대회입니다. 하프마라톤, 10KM, 5KM 세 종목으로 진행되며 모든 종목의 참가비는 50,000원입니다. 신체 건강한 남녀노소 누구나 참가할 수 있으며, 참가 접수는 6월 13일까지 공식 홈페이지를 통해 진행됩니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-06-19",
+      "endDate": "2027-06-19",
+      "startTime": "09:00",
+      "endTime": null,
+      "site": "https://storyrun.kr/",
+      "schedule": {
+        "09:00": "대회 출발"
+      }
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": "2027-06-13",
+      "startTime": null,
+      "endTime": null,
+      "site": "https://storyrun.kr/",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": 50000,
+        "10KM": 50000,
+        "5KM": 50000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "서울",
+      "area": "영등포구",
+      "venue": "신정교 하부 영롱이 억새구장",
+      "naver": "신정교하부육상트랙구장",
+      "address": "서울특별시 영등포구 문래동5가 31",
+      "latitude": null,
+      "longitude": null
+    },
+    "details": [
+      "참가 자격은 신체 건강한 남녀노소 누구나 가능하며, 별도의 연령 제한은 안내되지 않았습니다.",
+      "모든 종목에서 기록칩을 사용해 참가자의 완주 기록을 측정합니다.",
+      "참가비는 기업은행 계좌로 입금하며, 입금자명에 참가자의 성함과 생년월일을 기재해야 합니다.",
+      "종목별 제한시간과 시상 기준, 기념품 구성 및 환불 규정은 추가 확인이 필요합니다."
+    ],
+    "hosts": {
+      "organizer": "행복한동행",
+      "manager": "행복한동행",
+      "sponsor": null,
+      "phone": "02-2636-7775",
+      "email": "run@storyrun.kr",
+      "instagram": null
+    }
+  },
+  {
+    "slug": "incheon-international-half-marathon-2027",
+    "name": "제27회 인천국제 하프마라톤대회",
+    "description": "2027 제27회 인천국제하프마라톤대회는 인천광역시에서 개최가 예상되는 봄철 국제 마라톤대회입니다. 2026년에는 3월 22일 인천문학경기장에서 개최되었으며 하프마라톤, 10KM, 5KM 세 종목에 총 15,000명을 선착순 모집했습니다. 참가비는 하프와 10KM 각각 50,000원, 5KM 45,000원이었습니다. 2027년 대회 개최일과 참가 접수 일정, 모집 규모 및 참가비는 아직 공식 발표되지 않았습니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-03-28",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.incheonmarathon.co.kr/",
+      "schedule": {}
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.incheonmarathon.co.kr/",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": null,
+        "10KM": null,
+        "5KM": null
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "인천",
+      "area": "미추홀구",
+      "venue": "인천문학경기장",
+      "naver": "인천문학경기장",
+      "address": "인천광역시 미추홀구 매소홀로 618",
+      "latitude": 37.4352191,
+      "longitude": 126.6907208
+    },
+    "details": [
+      "2026년에는 참가비 결제 완료순으로 선착순 모집했으며, 2027년 접수 방식은 추후 확인이 필요합니다.",
+      "2026년에는 하프 참가 자격을 만 18세 이상으로 제한했으며, 10KM와 5KM는 연령 제한 없이 신청할 수 있었습니다.",
+      "2026년에는 하프와 10KM에 기록칩 및 온라인 기록증을 제공하고 5KM에는 제공하지 않았습니다.",
+      "2026년 기준 제한시간은 하프 3시간, 10KM 2시간이었습니다.",
+      "2026년에는 넷타임으로 기록을 측정하고 시상 순위는 건타임으로 결정했습니다.",
+      "2026년에는 20명 이상 단체 참가 시 신청서를 이메일로 제출하도록 안내했습니다.",
+      "2026년에는 배번호와 기념품을 대회 약 1주일 전에 택배로 발송했습니다.",
+      "2027년 참가 자격, 코스, 기념품, 시상 및 환불 규정은 공식 요강 발표 후 확인해야 합니다."
+    ],
+    "hosts": {
+      "organizer": "인천일보, 대한육상연맹",
+      "manager": "인천마라톤조직위원회, 인천광역시육상연맹",
+      "sponsor": "인천광역시, 인천광역시의회, 인천광역시체육회",
+      "phone": "1866-1718",
+      "email": "isang102@naver.com",
+      "instagram": null
+    }
   }
 ]

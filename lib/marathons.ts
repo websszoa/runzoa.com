@@ -386,6 +386,13 @@ function getOpeningDday(m: Marathon, now: number): string | undefined {
   return days === 0 ? "D-DAY" : `D-${days}`;
 }
 
+/** 접수 시작 일시: "2026년 12월 28일(월) 10:00" (지금 기다리는 접수 기준, 추가접수 포함) */
+function getRegistrationOpenLabel(m: Marathon, now: number): string | undefined {
+  const { startDate, startTime } = getActiveRegistration(m, now);
+  if (!startDate) return undefined;
+  return [formatMarathonDate(startDate), startTime].filter(Boolean).join(" ");
+}
+
 function daysFromToday(date: string, now: number): number {
   const today = kstTime(getKoreanToday(now), "00:00");
   return Math.max(0, Math.round((kstTime(date, "00:00") - today) / 86_400_000));
@@ -708,6 +715,7 @@ export type MarathonListData = {
   // 카드 보기용 (runzoa.com 카드와 같은 정보)
   eventDateLabel: string; // "2026년 12월 5일(토)"
   registrationStartLabel: string; // "2026년 11월 1일(일)" / "-"
+  registrationOpenLabel?: string; // 접수 시작 "2026년 12월 28일(월) 10:00" (추가접수 포함) — 접수예정 목록에서 규모 대신
   distances: string[]; // ["HALF", "10KM", "5KM"]
   priceLabel: string; // "30,000원 ~ 50,000원"
 };
@@ -754,6 +762,7 @@ export function toListData(m: Marathon, now?: number): MarathonListData {
       additional: ["접수중", "접수예정"].includes(getAdditionalRegistrationStatus(m, now) ?? ""),
       dday: getEventDdayLabel(m, now),
       openingDday: getOpeningDday(m, now),
+      registrationOpenLabel: getRegistrationOpenLabel(m, now),
     }),
   };
 }

@@ -40,6 +40,7 @@ export function MarathonExplorer({
   tone = "brand",
   filterable = false,
   showOpeningDday = false,
+  showRegistrationOpen = false,
 }: {
   items: MarathonListData[];
   today: string; // "2026-12-02" (한국 시간, 서버에서 계산)
@@ -49,6 +50,7 @@ export function MarathonExplorer({
   tone?: SectionTone;
   filterable?: boolean; // 옵션 설정(종류·지역·종목 등)을 보여줄지
   showOpeningDday?: boolean; // 접수예정 배지 옆에 접수 시작 D-day (파란 테두리) — 대회일정 /marathon만
+  showRegistrationOpen?: boolean; // 목록 보기에서 규모 대신 접수 시작 일시 — 접수예정 /marathon/upcoming만
 }) {
   const t = TONES[tone];
   const [view, setView] = useState<ViewMode>("list");
@@ -273,7 +275,12 @@ export function MarathonExplorer({
                   <MarathonRowList>
                     {groupItems.map((item) => (
                       <li key={item.slug} className="min-w-0 bg-background">
-                        <MarathonListItem item={item} tone={tone} showOpeningDday={showOpeningDday} />
+                        <MarathonListItem
+                          item={item}
+                          tone={tone}
+                          showOpeningDday={showOpeningDday}
+                          showRegistrationOpen={showRegistrationOpen}
+                        />
                       </li>
                     ))}
                   </MarathonRowList>
