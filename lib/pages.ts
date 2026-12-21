@@ -21,6 +21,7 @@ import {
   getOpenRegistrations,
   getOpeningLabel,
   getRegistrationStatus,
+  getRunningMarathons,
   getTbaRegistrations,
   isCancelled,
   getUpcomingMarathons,
@@ -66,6 +67,8 @@ export async function getMarathonListPage(kind: ListPageKind) {
       upcoming: getUpcomingRegistrations(now).length,
       tba: getTbaRegistrations(now).length,
     },
+    // 지난 대회 수 (대회일정 "지난 대회 보기" 버튼)
+    pastCount: getRunningMarathons().filter((m) => m.event.startDate < getKoreanToday(now)).length,
     // 소개 문구용: 마감(또는 접수 시작)이 가장 가까운 대회
     first: first
       ? {
@@ -90,6 +93,19 @@ export async function getMarathonListPage(kind: ListPageKind) {
 }
 
 export type MarathonListPageData = Awaited<ReturnType<typeof getMarathonListPage>>;
+
+/** 지난 대회 (개최일이 지난 대회, 최근 순) — 대회일정 페이지의 "지난 대회 보기"에서 불러와요 */
+export async function getPastMarathonList() {
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
+  const today = getKoreanToday(now);
+  return getRunningMarathons()
+    .filter((m) => m.event.startDate < today)
+    .reverse()
+    .map((m) => ({ ...toListData(m, now), dday: "대회 종료" })); // D-day 대신
+}
 
 /** 대회가 가장 많은 연도 (예: 2026년 12월 기준 남은 대회 → 2027) */
 function getMainYear(list: Marathon[]): string {

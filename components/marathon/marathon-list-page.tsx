@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { MarathonExplorer } from "@/components/marathon/marathon-explorer";
+import { MarathonPastSection } from "@/components/marathon/marathon-past-section";
 import {
   MarathonPageHeader,
   type Crumb,
@@ -89,32 +90,23 @@ export function MarathonListPage({
           showRegistrationOpen={kind === "upcoming"}
         />
 
-        <p className="mt-14 rounded-2xl bg-muted/40 px-5 py-4 nanum-regular text-sm text-muted-foreground">
-          {kind === "all" ? (
-            <>
-              지난 대회는{" "}
-              <Link
-                href={`/marathon/month/${data.today.slice(0, 7)}`}
-                className="nanum-bold text-foreground underline-offset-4 hover:underline"
-              >
-                월별 일정
-              </Link>
-              에서 확인할 수 있어요.
-            </>
-          ) : (
-            <>
-              모든 대회는{" "}
-              <Link
-                href="/marathon"
-                className="nanum-bold text-foreground underline-offset-4 hover:underline"
-              >
-                전체 대회 일정
-              </Link>
-              에서 확인할 수 있어요.
-            </>
-          )}{" "}
-          ({data.today.replaceAll("-", ".")} 기준)
-        </p>
+        {/* 대회일정: 지난 대회 보기 (누르면 아래에 월별로 펼쳐요) */}
+        {kind === "all" && data.pastCount > 0 && (
+          <MarathonPastSection today={data.today} count={data.pastCount} />
+        )}
+
+        {kind !== "all" && (
+          <p className="mt-14 rounded-2xl bg-muted/40 px-5 py-4 nanum-regular text-sm text-muted-foreground">
+            모든 대회는{" "}
+            <Link
+              href="/marathon"
+              className="nanum-bold text-foreground underline-offset-4 hover:underline"
+            >
+              전체 대회 일정
+            </Link>
+            에서 확인할 수 있어요. ({data.today.replaceAll("-", ".")} 기준)
+          </p>
+        )}
       </div>
     </main>
   );
