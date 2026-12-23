@@ -2,7 +2,7 @@ import { CalendarDays, MapPin, Users } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
-import { formatMarathonDate, getRegionLabel } from "@/lib/marathons";
+import { formatMarathonDate, getRegionLabel, isPlannedMarathon } from "@/lib/marathons";
 import type { MarathonDetailData } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
@@ -14,9 +14,11 @@ export function DetailTitle({ data }: { data: MarathonDetailData }) {
     .filter(Boolean)
     .join(" · ");
 
-  // 추가 접수가 진행 중이거나 예정이면 그걸 먼저 보여줘요.
-  const statusLabel =
-    additionalStatus === "접수중"
+  // 대회예정(개최일 미확정)이면 "대회예정", 추가 접수가 진행 중이거나 예정이면 그걸 먼저 보여줘요.
+  const planned = isPlannedMarathon(marathon);
+  const statusLabel = planned
+    ? "대회예정"
+    : additionalStatus === "접수중"
       ? "추가 접수중"
       : additionalStatus === "접수예정"
         ? "추가 접수 예정"
@@ -43,7 +45,7 @@ export function DetailTitle({ data }: { data: MarathonDetailData }) {
               {marathon.info.type}
             </Badge>
           )}
-          <Badge className={cn("nanum-bold", getBadgeColor(additionalStatus ?? status))}>
+          <Badge className={cn("nanum-bold", getBadgeColor(planned ? "대회예정" : (additionalStatus ?? status)))}>
             {statusLabel}
           </Badge>
         </div>

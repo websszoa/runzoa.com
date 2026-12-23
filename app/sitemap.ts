@@ -5,7 +5,7 @@ import { CONTACT_ITEMS } from "@/lib/contact";
 import {
   MONTH_INDEX_MIN_COUNT,
   getMonthSummaries,
-  getRunningMarathons,
+  getDetailPageMarathons,
 } from "@/lib/marathons";
 
 // sitemap.xml — 검색엔진에 "색인할 페이지 목록"을 알려줘요.
@@ -48,8 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((s) => s.count >= MONTH_INDEX_MIN_COUNT)
     .map((s) => ({ url: url(`/marathon/month/${s.month}`) }));
 
-  // 대회 상세 페이지 (지난 대회 포함)
-  const detailPages = getRunningMarathons().map((m) => ({
+  // 대회 상세 페이지 (지난 대회 · 대회예정 포함)
+  const detailPages = getDetailPageMarathons().map((m) => ({
     url: url(`/marathon/${m.slug}`),
     images: [new URL(getMarathonCoverUrl(m.slug), APP_SITE_URL).href],
   }));

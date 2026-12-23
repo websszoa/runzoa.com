@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import legacyRaceRedirects from "@/data/legacy_race_redirects.json";
-import { getMonthSummaries, getRunningMarathons } from "@/lib/marathons";
+import { getDetailPageMarathons, getMonthSummaries } from "@/lib/marathons";
 
 // Cache Components에서는 페이지 안의 notFound()가 응답을 이미 200으로 보낸 뒤 실행돼요.
 // (검색엔진이 "소프트 404"로 분류) → 렌더링 전에 여기서 주소를 검사해 진짜 404를 돌려줍니다.
 
 const VALID_MONTHS = new Set(getMonthSummaries().map((s) => s.month));
-const VALID_SLUGS = new Set(getRunningMarathons().map((m) => m.slug));
+const VALID_SLUGS = new Set(getDetailPageMarathons().map((m) => m.slug)); // 대회예정 포함
 
 // /marathon/ 바로 아래의 고정 페이지 (대회 slug로 쓰면 안 되는 단어)
 const STATIC_PAGES = new Set(["open", "upcoming", "tba", "closed", "month", "search"]);

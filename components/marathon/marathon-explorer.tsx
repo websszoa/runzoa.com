@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { ArrowRight, CalendarDays, Globe, LayoutGrid, List, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, Globe, LayoutGrid, List, MapPin, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { MarathonListData } from "@/lib/marathons";
 import { MarathonCard } from "@/components/marathon/marathon-card";
@@ -56,6 +56,7 @@ export function MarathonExplorer({
   const [view, setView] = useState<ViewMode>("list");
   const [filters, setFilters] = useState<MarathonFilters>(DEFAULT_FILTERS);
   const [scope, setScope] = useState<Scope>("domestic"); // 기본은 국내
+  const [query, setQuery] = useState(""); // 검색어 (옵션 설정 아래 검색 바)
 
   // 국내·해외 탭으로 먼저 나눠요. (탭이 없는 페이지는 전체)
   const scopedItems = useMemo(
@@ -109,10 +110,18 @@ export function MarathonExplorer({
     });
   };
 
-  const visibleItems = useMemo(
-    () => (filterable ? filterMarathons(scopedItems, filters) : scopedItems),
-    [filterable, scopedItems, filters],
-  );
+  const visibleItems = useMemo(() => {
+    if (!filterable) return scopedItems;
+    const filtered = filterMarathons(scopedItems, filters);
+    const terms = query.split(/\s+/).map(normalizeSearch).filter(Boolean);
+    if (terms.length === 0) return filtered;
+    return filtered.filter((item) => {
+      const haystack = normalizeSearch(
+        [item.name, item.region, item.venue, item.type, ...item.distances].filter(Boolean).join(" "),
+      );
+      return terms.every((term) => haystack.includes(term));
+    });
+  }, [filterable, scopedItems, filters, query]);
   const isFiltered = visibleItems.length !== scopedItems.length;
 
   // 월별로 묶기 (flatLabel이 있으면 한 상자)
@@ -197,17 +206,48 @@ export function MarathonExplorer({
         />
       )}
 
+      {/* 검색 바: 대회명 · 지역 · 장소 · 종목 (옵션 설정과 함께 적용) */}
+      {filterable && scopedItems.length > 0 && (
+        <div role="search" className="relative -mt-2 mb-8 sm:-mt-4">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="대회명, 지역, 장소로 검색"
+            aria-label="목록에서 대회 검색"
+            className="h-12 w-full rounded-2xl border bg-background pr-11 pl-11 nanum-regular text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="검색어 지우기"
+              className="absolute top-1/2 right-3 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
+
       {scopedItems.length > 0 && visibleItems.length === 0 && (
         <div className="rounded-2xl border border-dashed px-6 py-16 text-center">
           <p className="nanum-bold text-base">조건에 맞는 대회가 없어요.</p>
           <p className="mt-1 nanum-regular text-sm text-muted-foreground">
-            옵션을 바꾸거나 초기화해서 다시 찾아보세요.
+            옵션이나 검색어를 바꾸거나 초기화해서 다시 찾아보세요.
           </p>
           <Button
             className="mt-5 bg-brand px-5 nanum-bold text-brand-foreground hover:bg-brand/85"
-            onClick={() => changeFilters(DEFAULT_FILTERS)}
+            onClick={() => {
+              changeFilters(DEFAULT_FILTERS);
+              setQuery("");
+            }}
           >
-            옵션 초기화
+            옵션 · 검색 초기화
           </Button>
         </div>
       )}
@@ -331,6 +371,11 @@ function ViewButton({
 }
 
 /** 다른 주소 값(예: 검색어 ?q=)은 그대로 두고 필요한 값만 바꿔요. */
+/** 검색 비교용: 소문자 + 띄어쓰기·구두점 제거 ("3.15" = "315", lib/marathons.ts 검색과 같아요) */
+function normalizeSearch(text: string): string {
+  return text.toLowerCase().replace(/[\s.·・‧∙,\-_/()[\]'"]+/g, "");
+}
+
 function updateUrl(change: (params: URLSearchParams) => void) {
   const params = new URLSearchParams(window.location.search);
   change(params);

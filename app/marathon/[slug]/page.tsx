@@ -6,13 +6,19 @@ import { DetailGuide, getGuideItems } from "@/components/detail/detail-guide";
 import { DetailInfo } from "@/components/detail/detail-info";
 import { DetailLocation } from "@/components/detail/detail-location";
 import { DetailNotice } from "@/components/detail/detail-notice";
+import { DetailPlannedNotice } from "@/components/detail/detail-planned-notice";
 import { DetailRelated } from "@/components/detail/detail-related";
 import { DetailReviews } from "@/components/detail/detail-reviews";
 import { DetailRegistration } from "@/components/detail/detail-registration";
 import { DetailSocial } from "@/components/detail/detail-social";
 import { DetailTitle } from "@/components/detail/detail-title";
 import { APP_NAME, APP_SITE_URL, getMarathonCoverUrl } from "@/lib/constants";
-import { formatMonthLabel, getMarathonImages, getRunningMarathons } from "@/lib/marathons";
+import {
+  formatMonthLabel,
+  getDetailPageMarathons,
+  getMarathonImages,
+  isPlannedMarathon,
+} from "@/lib/marathons";
 import { type MarathonDetailData, getMarathonDetail } from "@/lib/pages";
 import { getRaceReviews } from "@/lib/reviews";
 
@@ -26,7 +32,7 @@ import { getRaceReviews } from "@/lib/reviews";
 export const instant = false;
 
 export function generateStaticParams() {
-  return getRunningMarathons().map((m) => ({ slug: m.slug }));
+  return getDetailPageMarathons().map((m) => ({ slug: m.slug })); // 대회예정 포함
 }
 
 export async function generateMetadata({
@@ -91,6 +97,12 @@ export default async function MarathonDetailPage({ params }: PageProps<"/maratho
       <DetailTitle data={data} />
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 px-4 pt-10 pb-10 sm:px-6 lg:grid-cols-3 lg:px-8 lg:pt-14 lg:pb-14">
+        {/* 대회예정(공식 발표 전): 제목 아래 안내 메시지 */}
+        {isPlannedMarathon(marathon) && (
+          <div className="order-first lg:col-span-3">
+            <DetailPlannedNotice date={marathon.event.startDate} />
+          </div>
+        )}
         <div className="order-2 h-full lg:order-1 lg:col-span-2">
           <DetailInfo data={data} />
         </div>

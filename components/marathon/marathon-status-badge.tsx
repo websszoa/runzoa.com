@@ -10,6 +10,7 @@ const BADGE_COLORS: Record<string, string> = {
   접수미정: "bg-emerald-600 text-white", // runzoa.com과 동일
   접수마감: "bg-gray-400 text-white", // runzoa.com과 동일
   대회취소: "bg-muted text-muted-foreground",
+  대회예정: "bg-indigo-900 text-white", // 메인 대회예정 섹션 (개최일 미확정)
   "오늘 개최": "bg-violet-500 text-white", // 메인 "오늘 열리는 대회" 섹션
 };
 

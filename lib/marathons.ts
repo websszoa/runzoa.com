@@ -112,41 +112,67 @@ export function getMarathonImages(m: Marathon): string[] {
   return m.images?.length ? m.images : [getMarathonCoverUrl(m.slug)];
 }
 
+/**
+ * "status": "대회예정" — 공식 발표 전이지만 열릴 예정인 대회 (개최일은 예상 날짜로 적어요).
+ * - 상세 페이지를 미리 만들어서 검색에 노출해요. 날짜·D-day는 일반 대회처럼 보여요.
+ * - 대회일정·월별·접수 목록, 검색, 토스 알림에는 넣지 않고 메인 "대회예정" 섹션에서 연결해요.
+ * - 개최일이 확정되면 status를 비우세요. 주소(slug)가 그대로라 검색 순위가 이어져요.
+ */
+function isPlannedOnly(m: Marathon): boolean {
+  return m.registration.status?.replace(/\s/g, "") === "대회예정";
+}
+
+/** 대회예정 대회인지 (상단·접수 정보 배지, 안내 메시지, 메인 섹션) */
+export function isPlannedMarathon(m: Marathon): boolean {
+  return isPlannedOnly(m);
+}
+
+const FULL_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
 // 여러 곳에서 자주 부르기 때문에 한 번만 걸러서 정렬해 둬요.
 const RUNNING_MARATHONS: readonly Marathon[] = ALL_MARATHONS.filter(
   (m) =>
-    // slug·이름·개최일이 비어 있는 항목(작성 중인 템플릿 등)은 제외
+    // slug·이름·개최일이 비어 있는 항목(작성 중인 템플릿 등)과 대회예정은 제외
     m.slug?.trim() &&
     m.name?.trim() &&
     m.event.startDate &&
+    !isPlannedOnly(m) &&
     (RUNNING_TYPES as readonly string[]).includes(m.info.type ?? ""),
 ).sort((a, b) => a.event.startDate.localeCompare(b.event.startDate));
-const MARATHON_BY_SLUG = new Map(RUNNING_MARATHONS.map((m) => [m.slug, m]));
+
+// 대회예정: 개최일(예상 날짜, "2027-04-11")이 있는 대회만 페이지를 만들어요.
+// 접수일 칸에 "2027-04"처럼 월만 적혀 있으면 날짜가 아니라서 비워요.
+const PLANNED_MARATHONS: readonly Marathon[] = ALL_MARATHONS.filter(
+  (m) => m.slug?.trim() && m.name?.trim() && isPlannedOnly(m) && FULL_DATE.test(m.event.startDate ?? ""),
+)
+  .map((m) => ({
+    ...m,
+    registration: {
+      ...m.registration,
+      startDate: FULL_DATE.test(m.registration.startDate ?? "") ? m.registration.startDate : null,
+    },
+  }))
+  .sort((a, b) => a.event.startDate.localeCompare(b.event.startDate));
+
+const MARATHON_BY_SLUG = new Map(
+  [...RUNNING_MARATHONS, ...PLANNED_MARATHONS].map((m) => [m.slug, m]),
+);
 
 /** 종목과 상관없이 데이터에 있는 대회 전체 (토스 미니앱은 자전거 등도 보여줘요) */
 export function getAllMarathons(): readonly Marathon[] {
-  return ALL_MARATHONS.filter((m) => m.slug?.trim() && m.name?.trim() && m.event.startDate);
+  return ALL_MARATHONS.filter(
+    (m) => m.slug?.trim() && m.name?.trim() && m.event.startDate && !isPlannedOnly(m),
+  );
 }
 
-/** 작성 중인 대회: slug·이름은 있는데 개최일이 비어 있어서 페이지가 만들어지지 않은 항목 (메인 관리자 섹션) */
-export type DraftMarathon = { slug: string; name: string; region: string; type: string; missing: string[] };
+/** 대회예정 대회 (개최 월 순) — 메인 "대회예정" 섹션 · 상세 페이지 · 사이트맵 */
+export function getPlannedMarathons(): readonly Marathon[] {
+  return PLANNED_MARATHONS;
+}
 
-export function getDraftMarathons(): DraftMarathon[] {
-  return ALL_MARATHONS.filter((m) => m.slug?.trim() && m.name?.trim() && !m.event.startDate).map(
-    (m) => ({
-      slug: m.slug,
-      name: m.name,
-      region: getRegionLabel(m),
-      type: m.info.type ?? "종목 미정",
-      // 채워야 할 값 (개최일은 항상 비어 있어요)
-      missing: [
-        "개최일",
-        ...(m.registration.startDate ? [] : ["접수일"]),
-        ...(m.location.venue ? [] : ["장소"]),
-        ...(Object.keys(m.registration.price ?? {}).length ? [] : ["종목"]),
-      ],
-    }),
-  );
+/** 상세 페이지가 있는 대회 전체 (일반 대회 + 대회예정) — 빌드 · 사이트맵 · 없는 주소 404 검사 */
+export function getDetailPageMarathons(): readonly Marathon[] {
+  return [...RUNNING_MARATHONS, ...PLANNED_MARATHONS];
 }
 
 /** 런조아에서 다루는 달리기 대회 전체 (개최일 순) */

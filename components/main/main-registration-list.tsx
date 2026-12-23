@@ -36,7 +36,7 @@ type Props = {
   today: string; // "2026-12-02"
   statusText: string; // "기준 접수 중"
   total: number;
-  viewAllHref: string;
+  viewAllHref?: string; // 없으면 "전체보기" 링크를 숨겨요
   viewAllLabel: string; // 화면에 안 보이는 링크 설명 ("접수 중 대회")
   badge: string; // "접수중"
   items: RegistrationListItem[];
@@ -49,7 +49,7 @@ type Props = {
 export type RegistrationTableData = {
   statusText: string;
   total: number;
-  viewAllHref: string;
+  viewAllHref?: string;
   viewAllLabel: string;
   badge: string;
   items: RegistrationListItem[];
@@ -152,18 +152,20 @@ function RegistrationTable({
             {total.toLocaleString("ko-KR")}개
           </strong>
         </p>
-        <Link
-          href={viewAllHref}
-          className={cn(
-            "ml-auto inline-flex items-center gap-1 nanum-bold hover:underline",
-            t.text,
-          )}
-        >
-          {/* 화면에는 "전체보기"만, 검색엔진·화면낭독기에는 "OO 대회 전체보기"로 읽혀요 */}
-          <span className="sr-only">{viewAllLabel} </span>
-          전체보기
-          <ArrowRight className="size-3.5" aria-hidden="true" />
-        </Link>
+        {viewAllHref && (
+          <Link
+            href={viewAllHref}
+            className={cn(
+              "ml-auto inline-flex items-center gap-1 nanum-bold hover:underline",
+              t.text,
+            )}
+          >
+            {/* 화면에는 "전체보기"만, 검색엔진·화면낭독기에는 "OO 대회 전체보기"로 읽혀요 */}
+            <span className="sr-only">{viewAllLabel} </span>
+            전체보기
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        )}
       </div>
 
       {/* 대회 한 칸의 디자인은 main-list-item.tsx에서 고쳐요 */}

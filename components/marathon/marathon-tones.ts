@@ -2,7 +2,7 @@
 // Tailwind는 클래스 이름을 그대로 적어야 해서 톤마다 전부 적어둬요.
 // 데이터 파일을 불러오지 않아서 브라우저 컴포넌트에서도 써도 돼요.
 
-export type SectionTone = "brand" | "blue" | "violet" | "emerald" | "gray";
+export type SectionTone = "brand" | "blue" | "violet" | "emerald" | "gray" | "indigo";
 
 export const TONES = {
   brand: {
@@ -54,5 +54,16 @@ export const TONES = {
     arrow:
       "border-gray-400/30 text-gray-500 group-hover:border-gray-400 group-hover:bg-gray-400 group-hover:text-white dark:text-gray-400",
     promo: "bg-gray-400/10 hover:bg-gray-400/15",
+  },
+  // 메인 대회예정 섹션 (남색 — "대회예정" 배지와 같은 색)
+  indigo: {
+    section: "from-indigo-900/8 via-indigo-900/3",
+    bar: "bg-indigo-900/5",
+    text: "text-indigo-900 dark:text-indigo-300",
+    rowHover: "hover:bg-indigo-900/3",
+    titleHover: "group-hover:text-indigo-900 dark:group-hover:text-indigo-300",
+    arrow:
+      "border-indigo-900/20 text-indigo-900 group-hover:border-indigo-900 group-hover:bg-indigo-900 group-hover:text-white dark:text-indigo-300",
+    promo: "bg-indigo-900/5 hover:bg-indigo-900/10",
   },
 } satisfies Record<SectionTone, Record<string, string>>;

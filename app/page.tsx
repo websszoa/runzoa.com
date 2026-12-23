@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 import { MainCalendar } from "@/components/main/main-calendar";
-import { MainDraftMarathons } from "@/components/main/main-draft-marathons";
 import { MainEvent } from "@/components/main/main-event";
 import { MainHero } from "@/components/main/main-hero";
 import { MainNewsletter } from "@/components/main/main-newsletter";
 import { MainOpenRegistration } from "@/components/main/main-open-registration";
+import { MainPlannedMarathons } from "@/components/main/main-planned-marathons";
 import { MainRegistrationSoon } from "@/components/main/main-registration-soon";
 import { MainInstagram, MainToss } from "@/components/main/main-social-banner";
 import { MainToday } from "@/components/main/main-today";
@@ -36,8 +36,8 @@ export default function Home() {
         <MainCalendar />
         <MainThisMonth />
         <MainNewsletter />
-        {/* 관리자만: 개최일이 비어 페이지가 없는 대회 */}
-        <MainDraftMarathons />
+        {/* 대회예정: 개최 월만 나온 대회 (status "대회예정") */}
+        <MainPlannedMarathons />
       </main>
     </>
   );

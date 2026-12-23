@@ -22,7 +22,9 @@ import {
   formatCurrency,
   formatMarathonDate,
   getAdditionalRegistrations,
+  isPlannedMarathon,
 } from "@/lib/marathons";
+import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
 import type { CalendarItem, MarathonDetailData } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
@@ -127,6 +129,11 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
             <span className={cn(PILL, "bg-brand text-brand-foreground")}>추가 접수중</span>
           ) : additionalStatus === "접수예정" ? (
             <span className={cn(PILL, "bg-blue-500 text-white")}>추가 접수 예정</span>
+          ) : isPlannedMarathon(marathon) ? (
+            // 대회예정: 상단 배지와 같은 남색
+            <span className={cn(PILL.replace("nanum-bold", "nanum-regular"), getBadgeColor("대회예정"))}>
+              대회예정
+            </span>
           ) : status === "접수미정" ? (
             <span className={cn(PILL, "bg-emerald-600 text-white")}>접수 미정</span>
           ) : status === "접수마감" ? (
