@@ -5400,7 +5400,7 @@
       "type": "마라톤",
       "scale": 4500,
       "park": null,
-      "souvenir": null,
+      "souvenir": "완주메달, 기념티셔츠, 간식, 기록증",
       "program": null
     },
     "event": {
@@ -5422,9 +5422,10 @@
       "status": null,
       "currency": "KRW",
       "price": {
-        "HALF": null,
-        "10KM": null,
-        "5KM": null
+        "HALF": 45000,
+        "10KM": 40000,
+        "5KM": 25000,
+        "5KM(성주군민)": 15000
       },
       "refund": {
         "endDate": null,
@@ -10919,6 +10920,7 @@
       "instagram": null
     },
     "images": [
+      "https://img.runzoa.com/yeongam-cherry-blossom-marathon-2027.webp",
       "https://img.runzoa.com/yeongam-cherry-blossom-marathon-2027-01.webp",
       "https://img.runzoa.com/yeongam-cherry-blossom-marathon-2027-02.webp",
       "https://img.runzoa.com/yeongam-cherry-blossom-marathon-2027-03.webp",
