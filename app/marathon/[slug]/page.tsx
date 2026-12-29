@@ -17,6 +17,7 @@ import {
   formatMonthLabel,
   getDetailPageMarathons,
   getMarathonImages,
+  isMonthOnlyDate,
   isPlannedMarathon,
 } from "@/lib/marathons";
 import { type MarathonDetailData, getMarathonDetail } from "@/lib/pages";
@@ -229,30 +230,35 @@ function buildStructuredData({ marathon, status }: MarathonDetailData) {
           { name: marathon.name, item: url },
         ].map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
       },
-      {
-        "@type": "SportsEvent",
-        name: marathon.name,
-        description: marathon.description ?? marathon.name,
-        url,
-        image: [new URL(getMarathonCoverUrl(marathon.slug), APP_SITE_URL).href],
-        startDate: toEventTime(event.startDate, event.startTime),
-        ...(event.endDate && { endDate: toEventTime(event.endDate, event.endTime) }),
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        eventStatus:
-          status === "대회취소"
-            ? "https://schema.org/EventCancelled"
-            : "https://schema.org/EventScheduled",
-        ...(place && { location: place }),
-        performer: { "@type": "PerformingGroup", name: `${marathon.name} 참가자` },
-        ...(organizer && {
-          organizer: {
-            "@type": "Organization",
-            name: organizer,
-            url: event.site ?? APP_SITE_URL,
+      // 월만 나온 대회예정("2027-05")은 정확한 날짜가 없어서 이벤트 정보를 넣지 않아요
+      ...(isMonthOnlyDate(event.startDate)
+        ? []
+        : [
+          {
+            "@type": "SportsEvent",
+            name: marathon.name,
+            description: marathon.description ?? marathon.name,
+            url,
+            image: [new URL(getMarathonCoverUrl(marathon.slug), APP_SITE_URL).href],
+            startDate: toEventTime(event.startDate, event.startTime),
+            ...(event.endDate && { endDate: toEventTime(event.endDate, event.endTime) }),
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            eventStatus:
+              status === "대회취소"
+                ? "https://schema.org/EventCancelled"
+                : "https://schema.org/EventScheduled",
+            ...(place && { location: place }),
+            performer: { "@type": "PerformingGroup", name: `${marathon.name} 참가자` },
+            ...(organizer && {
+              organizer: {
+                "@type": "Organization",
+                name: organizer,
+                url: event.site ?? APP_SITE_URL,
+              },
+            }),
+            ...(offers.length > 0 && { offers }),
           },
-        }),
-        ...(offers.length > 0 && { offers }),
-      },
+          ]),
     ],
   };
 }

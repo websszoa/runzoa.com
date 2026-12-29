@@ -22,6 +22,7 @@ import {
   formatCurrency,
   formatMarathonDate,
   getAdditionalRegistrations,
+  isMonthOnlyDate,
   isPlannedMarathon,
 } from "@/lib/marathons";
 import { getBadgeColor } from "@/components/marathon/marathon-status-badge";
@@ -72,10 +73,13 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
         <div className={CARD_BODY}>
           <div className={LINES}>
             <Line color="text-red-400">대회 시작 : {formatMarathonDate(event.startDate)}</Line>
-            <Line color="text-blue-400">
-              대회 종료 : {formatMarathonDate(event.endDate ?? event.startDate)}
-              {event.endTime && ` ${event.endTime}`}
-            </Line>
+            {/* 월만 나온 대회예정("2027-05")은 종료일이 없어서 시작 줄만 */}
+            {!isMonthOnlyDate(event.startDate) && (
+              <Line color="text-blue-400">
+                대회 종료 : {formatMarathonDate(event.endDate ?? event.startDate)}
+                {event.endTime && ` ${event.endTime}`}
+              </Line>
+            )}
           </div>
 
           {schedule.length > 0 ? (
@@ -272,7 +276,9 @@ export function DetailRegistration({ data }: { data: MarathonDetailData }) {
               ? getReminderText(calendarItems)
               : status === "대회취소"
                 ? "취소된 대회라 추가할 수 없어요."
-                : "지난 대회라 추가할 수 없어요."
+                : isMonthOnlyDate(event.startDate)
+                  ? "개최일이 확정되면 추가할 수 있어요."
+                  : "지난 대회라 추가할 수 없어요."
           }
         />
       </section>

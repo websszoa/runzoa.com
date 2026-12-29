@@ -41,10 +41,13 @@ export function MainListItem({
         className="w-[54px] shrink-0 border-r pr-1.5 text-center sm:w-[74px] sm:pr-4"
       >
         <span className={cn("block paperlogy-semibold text-base tabular-nums sm:text-lg", t.text)}>
-          {item.startDate.slice(5).replace("-", ".")}
+          {/* 월만 나온 대회예정("2027-05")은 "5월 / 날짜 미정" */}
+          {item.weekday
+            ? item.startDate.slice(5).replace("-", ".")
+            : `${Number(item.startDate.slice(5, 7))}월`}
         </span>
         <span className="block nanum-regular text-[11px] text-muted-foreground">
-          {item.weekday}요일
+          {item.weekday ? `${item.weekday}요일` : "날짜 미정"}
         </span>
       </time>
 

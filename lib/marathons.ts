@@ -129,6 +129,11 @@ export function isPlannedMarathon(m: Marathon): boolean {
 
 const FULL_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** 개최일이 "2027-05"처럼 월만 나온 대회 (대회예정) */
+export function isMonthOnlyDate(date: string | null | undefined): boolean {
+  return /^\d{4}-\d{2}$/.test(date ?? "");
+}
+
 // 여러 곳에서 자주 부르기 때문에 한 번만 걸러서 정렬해 둬요.
 const RUNNING_MARATHONS: readonly Marathon[] = ALL_MARATHONS.filter(
   (m) =>
@@ -140,10 +145,14 @@ const RUNNING_MARATHONS: readonly Marathon[] = ALL_MARATHONS.filter(
     (RUNNING_TYPES as readonly string[]).includes(m.info.type ?? ""),
 ).sort((a, b) => a.event.startDate.localeCompare(b.event.startDate));
 
-// 대회예정: 개최일(예상 날짜, "2027-04-11")이 있는 대회만 페이지를 만들어요.
+// 대회예정: 개최일이 날짜("2027-04-11") 또는 월("2027-04")로 있는 대회만 페이지를 만들어요.
 // 접수일 칸에 "2027-04"처럼 월만 적혀 있으면 날짜가 아니라서 비워요.
 const PLANNED_MARATHONS: readonly Marathon[] = ALL_MARATHONS.filter(
-  (m) => m.slug?.trim() && m.name?.trim() && isPlannedOnly(m) && FULL_DATE.test(m.event.startDate ?? ""),
+  (m) =>
+    m.slug?.trim() &&
+    m.name?.trim() &&
+    isPlannedOnly(m) &&
+    (FULL_DATE.test(m.event.startDate ?? "") || isMonthOnlyDate(m.event.startDate)),
 )
   .map((m) => ({
     ...m,
@@ -375,6 +384,7 @@ export function getThisMonthMarathons(now: number): Marathon[] {
 
 /** 대회까지 남은 날: "오늘 개최" / "D-3" */
 export function getEventDdayLabel(m: Marathon, now: number): string {
+  if (isMonthOnlyDate(m.event.startDate)) return getMonthOnlyLabel(m.event.startDate); // "5월"
   const days = daysFromToday(m.event.startDate, now);
   return days === 0 ? "오늘 개최" : `D-${days}`;
 }
@@ -459,6 +469,7 @@ export function formatDateLabel(date: string): string {
 }
 
 export function getWeekday(date: string): string {
+  if (isMonthOnlyDate(date)) return ""; // 월만 나온 대회예정
   return WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()];
 }
 
@@ -515,11 +526,18 @@ export function getMarathonBySlug(slug: string): Marathon | undefined {
 export function formatMarathonDate(date: string | null): string {
   if (!date) return "-";
   const [year, month, day] = date.split("-").map(Number);
+  if (isMonthOnlyDate(date)) return `${year}년 ${month}월`; // 월만 나온 대회예정
   return `${year}년 ${month}월 ${day}일(${getWeekday(date)})`;
+}
+
+/** 월만 나온 개최일의 D-day 자리 글자 ("2027-05" → "5월") */
+function getMonthOnlyLabel(date: string): string {
+  return `${Number(date.slice(5, 7))}월`;
 }
 
 /** 개최일까지: "D-3" / "D-DAY" / 지난 대회는 "D+10" */
 export function getMarathonDDay(date: string, now: number): string {
+  if (isMonthOnlyDate(date)) return getMonthOnlyLabel(date);
   const days = Math.round(
     (kstTime(date, "00:00") - kstTime(getKoreanToday(now), "00:00")) / 86_400_000,
   );

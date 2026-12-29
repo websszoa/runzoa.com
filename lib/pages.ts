@@ -24,6 +24,7 @@ import {
   getRunningMarathons,
   getTbaRegistrations,
   isCancelled,
+  isMonthOnlyDate,
   getUpcomingMarathons,
   getUpcomingRegistrations,
   toListData,
@@ -239,7 +240,8 @@ export type CalendarItem = {
 /** 톡캘린더에 추가할 수 있는 일정 (지났거나 취소된 대회는 빈 목록) */
 function getCalendarItems(m: Marathon, now: number): CalendarItem[] {
   const today = getKoreanToday(now);
-  if (isCancelled(m) || m.event.startDate < today) return [];
+  // 월만 나온 대회예정("2027-05")은 달력에 넣을 날짜가 없어요
+  if (isCancelled(m) || isMonthOnlyDate(m.event.startDate) || m.event.startDate < today) return [];
 
   const race = getCalendarSchedule(m, "race", now);
   const raceItem = { kind: "race" as const, date: m.event.startDate, time: race.startTime ?? null };

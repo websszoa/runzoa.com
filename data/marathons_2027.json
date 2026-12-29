@@ -3884,7 +3884,16 @@
       "email": "marathon2030@daum.net",
       "instagram": null
     },
-    "images": ["https://img.runzoa.com/busan-dadaepo-marathon-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/busan-dadaepo-marathon-2027.webp",
+      "https://img.runzoa.com/busan-dadaepo-marathon-2027-01.webp",
+      "https://img.runzoa.com/busan-dadaepo-marathon-2027-02.webp",
+      "https://img.runzoa.com/busan-dadaepo-marathon-2027-03.webp",
+      "https://img.runzoa.com/busan-dadaepo-marathon-2027-04.webp",
+      "https://img.runzoa.com/busan-dadaepo-marathon-2027-05.webp",
+      "https://img.runzoa.com/busan-dadaepo-marathon-2027-06.webp",
+      "https://img.runzoa.com/busan-dadaepo-marathon-2027-07.webp"
+    ]
   },
   {
     "slug": "soaam-seoul-citizens-marathon-2027",
@@ -7368,7 +7377,15 @@
       "email": "yck0423@hanmail.net",
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/saebyeok-gangbyeon-international-marathon-2027-01.webp",
+      "https://img.runzoa.com/saebyeok-gangbyeon-international-marathon-2027-02.webp",
+      "https://img.runzoa.com/saebyeok-gangbyeon-international-marathon-2027-03.webp",
+      "https://img.runzoa.com/saebyeok-gangbyeon-international-marathon-2027-04.webp",
+      "https://img.runzoa.com/saebyeok-gangbyeon-international-marathon-2027-05.webp",
+      "https://img.runzoa.com/saebyeok-gangbyeon-international-marathon-2027-06.webp",
+      "https://img.runzoa.com/saebyeok-gangbyeon-international-marathon-2027-07.webp"
+    ]
   },
   {
     "slug": "banban-gangjin-running-festa-2027",
@@ -10101,7 +10118,7 @@
       "startTime": "09:00",
       "endTime": null,
       "site": "https://santago200.creatorlink.net/대회신청",
-      "status": null,
+      "status": "접수마감",
       "currency": "KRW",
       "price": {
         "200KM": 288000,
@@ -11214,8 +11231,8 @@
       "venue": "상암동 월드컵공원 평화광장",
       "naver": "월드컵공원 평화광장",
       "address": "서울 마포구 성산동 53",
-      "latitude": 37.565056,
-      "longitude": null
+      "latitude": 37.5659053,
+      "longitude": 126.8964648
     },
     "details": [
       "참가 접수는 2026년 2월부터 진행되며, 선착순으로 모집 인원이 충원되면 조기 마감될 수 있습니다.",
@@ -11253,7 +11270,7 @@
       "program": "경품 추첨"
     },
     "event": {
-      "startDate": "2026-04-19",
+      "startDate": "2027-04-18",
       "endDate": null,
       "startTime": "07:30",
       "endTime": null,
@@ -11290,8 +11307,8 @@
       "venue": "상암동 월드컵공원 평화광장",
       "naver": "월드컵공원 평화광장",
       "address": "서울 마포구 성산동 53",
-      "latitude": 37.565056,
-      "longitude": null
+      "latitude": 37.5659053,
+      "longitude": 126.8964648
     },
     "details": [
       "참가 접수는 2026년 2월부터 진행되며, 선착순으로 모집 인원이 충원되면 조기 마감될 수 있습니다.",
@@ -11824,7 +11841,16 @@
       "email": "ask@jomrun.com",
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/hello-kitty-run-sydney-2027-01.webp",
+      "https://img.runzoa.com/hello-kitty-run-sydney-2027-02.webp",
+      "https://img.runzoa.com/hello-kitty-run-sydney-2027-03.webp",
+      "https://img.runzoa.com/hello-kitty-run-sydney-2027-04.webp",
+      "https://img.runzoa.com/hello-kitty-run-sydney-2027-05.webp",
+      "https://img.runzoa.com/hello-kitty-run-sydney-2027-06.webp",
+      "https://img.runzoa.com/hello-kitty-run-sydney-2027-07.webp",
+      "https://img.runzoa.com/hello-kitty-run-sydney-2027-08.webp"
+    ]
   },
   {
     "slug": "sawe-world-record-marathon-2027",
@@ -11903,7 +11929,7 @@
       "email": "jeonmahyeop@naver.com",
       "instagram": null
     },
-    "images": []
+    "images": ["https://img.runzoa.com/sawe-world-record-marathon-2027.webp"]
   },
   {
     "slug": "aomori-sakura-marathon-2027",
@@ -11988,7 +12014,7 @@
       "email": "chiikisupo-tsu@city.aomori.aomori.jp",
       "instagram": null
     },
-    "images": []
+    "images": ["https://img.runzoa.com/aomori-sakura-marathon-2027.webp"]
   },
   {
     "slug": "gwangju-31-marathon-2027",
@@ -12070,6 +12096,367 @@
       "sponsor": "광주광역시, 전라남도, 광주광역시교육청",
       "phone": "061-375-1201, 061-375-1288",
       "email": "ds4bjt@hanmail.net",
+      "instagram": null
+    },
+    "images": ["https://img.runzoa.com/gwangju-31-marathon-2027.webp"]
+  },
+  {
+    "slug": "kis-trail-jeju-oreum-2027",
+    "name": "2027 KIS 트레일 제주 오름",
+    "description": "제주특별자치도 제주시 애월읍에서 개최되는 KIS TRAIL 시리즈의 제주 트레일러닝 대회입니다. 제주의 아름다운 오름과 자연을 배경으로 이틀간 진행되며, 숙련된 트레일러너를 위한 31KM부터 12KM, 입문자를 위한 5KM 체험코스, 어린이를 위한 키즈레이스까지 다양한 종목으로 구성됩니다. 자연과 스포츠, 지역 문화를 함께 경험할 수 있는 트레일러닝 축제입니다.",
+    "info": {
+      "type": "트레일러닝",
+      "scale": 1200,
+      "park": null,
+      "souvenir": "종목별 기념 티셔츠, 배번호, 완주메달, 완주 간식 및 기념품",
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-21",
+      "startTime": "13:00",
+      "endTime": null,
+      "site": "https://kistrail.com/40",
+      "schedule": {
+        "13:00": "3월 20일(토) 키즈레이스 출발",
+        "15:00": "3월 20일(토) 5KM 체험코스 출발",
+        "07:00": "3월 21일(일) 31KM 출발",
+        "09:00": "3월 21일(일) 12KM 출발"
+      }
+    },
+    "registration": {
+      "startDate": "2026-12-29",
+      "endDate": null,
+      "startTime": "10:00",
+      "endTime": null,
+      "site": "https://kistrail.com/43",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "31KM": 120000,
+        "12KM": 70000,
+        "5KM": 40000,
+        "키즈레이스": 20000
+      },
+      "refund": {
+        "endDate": "2027-02-18",
+        "policy": "2027년 2월 18일까지 참가 취소 시 참가비 전액 환불이 가능하며, 2월 19일부터는 환불이 불가능합니다. 세부 환불 조건은 공식 접수 페이지에서 확인하시기 바랍니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "제주",
+      "area": "제주시",
+      "venue": "제주당 복합문화공간 주차장",
+      "naver": "제주당",
+      "address": "제주특별자치도 제주시 애월읍 봉성리 산 66-14",
+      "latitude": 33.3607627,
+      "longitude": 126.3530114
+    },
+    "details": [
+      "종목별 모집 인원은 31KM 400명, 12KM 600명, 5KM 체험코스 200명이며 키즈레이스 모집 인원은 별도 공지 예정입니다.",
+      "참가 신청은 KIS TRAIL 공식 홈페이지를 통해 진행되며, 종목별 모집 정원에 도달하면 조기 마감될 수 있습니다.",
+      "31KM 코스는 ITRA 1포인트와 UTMB INDEX 20K 카테고리가 안내된 트레일러닝 코스입니다.",
+      "5KM는 트레일러닝을 처음 경험하는 참가자도 도전할 수 있는 체험코스로 운영됩니다.",
+      "키즈레이스의 정확한 코스 거리와 참가 연령, 보호자 동반 조건은 공식 홈페이지의 세부 안내를 확인해야 합니다.",
+      "종목별 참가 기념품과 완주 리워드 구성이 다르며, 31KM와 12KM 완주자에게는 완주 식사가 제공됩니다.",
+      "대회장 이동을 위한 유료 셔틀버스는 3월 21일 일요일에만 운영되며, 3월 20일 토요일에는 운영되지 않습니다.",
+      "대회장행 셔틀버스는 제주종합경기장 주차장 입구에서 31KM 참가자는 오전 5시, 12KM 참가자는 오전 7시에 출발합니다.",
+      "셔틀버스 이용요금은 왕복 5,000원이며, 대회 시작 30일 전까지 취소 및 환불이 가능합니다.",
+      "제주시 복귀 셔틀버스는 낮 12시 30분부터 오후 2시 30분까지 새별오름 주차장에서 제주종합경기장까지 운행합니다.",
+      "복귀 셔틀버스 탑승 장소는 제주특별자치도 제주시 애월읍 봉성리 4554-12 새별오름 주차장입니다.",
+      "대회 참가 전 종목별 필수 장비와 세부 코스, 누적상승고도 및 제한시간을 공식 홈페이지에서 반드시 확인하시기 바랍니다."
+    ],
+    "hosts": {
+      "organizer": "파라마운트",
+      "manager": null,
+      "sponsor": null,
+      "phone": "010-9172-4491",
+      "email": "kistrail@naver.com",
+      "instagram": "kistrail_official"
+    },
+    "images": ["https://img.runzoa.com/kis-trail-jeju-oreum-2027.webp"]
+  },
+  {
+    "slug": "namhae-darangnon-marathon-2027",
+    "name": "제4회 남해다랑논마라톤대회",
+    "description": "경상남도 남해군의 아름다운 다랑논과 바다, 시골 마을을 배경으로 달리는 이색 마라톤 대회입니다. 계단식 논과 생태하천, 벚나무 터널, 광양만의 탁 트인 바다 풍경을 감상하며 달릴 수 있습니다. 마을 주민들이 직접 준비하는 향토음식과 다양한 체험 프로그램을 통해 남해의 자연과 문화를 함께 즐길 수 있는 마을 축제형 마라톤입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 700,
+      "park": null,
+      "souvenir": "기념 티셔츠, 기념메달, 배번호, 식사 및 간식",
+      "program": "회룡마을 밥상, 다랑논 페스타, 층층마켓, OX퀴즈, 보물찾기, 농촌 체험부스"
+    },
+    "event": {
+      "startDate": "2027-04-17",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://darangrun.org/",
+      "schedule": {}
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://darangrun.org/",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "10KM": 35000,
+        "5KM": 35000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경남",
+      "area": "남해군",
+      "venue": "서면 회룡농촌체험휴양마을",
+      "naver": "남해 회룡농촌체험휴양마을",
+      "address": "경상남도 남해군 서면 회룡마을",
+      "latitude": 34.8753311,
+      "longitude": 127.8279254
+    },
+    "details": [
+      "2027년 제4회 대회 개최일은 4월 17일로 확정되었으며, 정확한 참가 접수 일정은 추후 공식 홈페이지를 통해 공개될 예정입니다.",
+      "참가비, 모집 규모, 대회 장소, 기념품 및 세부 운영 정보는 2026년 대회 기준으로 2027년 최종 공지에 따라 변경될 수 있습니다.",
+      "2026년에는 5KM와 10KM 두 종목을 운영했으며, 총 700명을 선착순으로 모집했습니다.",
+      "지난 대회는 오후 3시에 출발했으며, 5KM 제한시간은 1시간, 10KM 제한시간은 2시간이었습니다.",
+      "10KM 코스는 생태하천과 다랑논, 벚나무 터널, 광양만의 바다 풍경을 감상할 수 있는 오르막과 내리막이 포함된 코스입니다.",
+      "회룡, 중현, 우물, 도산, 현촌 등 남해 서면의 여러 마을을 지나며 지역 고유의 농촌 풍경을 경험할 수 있습니다.",
+      "5KM는 비교적 완만한 경사로 구성되어 마라톤 입문자와 가족 단위 참가자가 함께 즐기기 좋은 코스입니다.",
+      "지난 대회는 온라인 신청 설문 작성과 네이버 스마트스토어 참가비 결제를 모두 완료해야 최종 접수가 인정되었습니다.",
+      "2026년 기준 배번호와 기념 티셔츠는 대회 당일 현장에서 배부되었으며, 참가비에 보험 가입과 식사 및 간식이 포함되었습니다.",
+      "다랑논 사이의 좁은 길을 많은 참가자가 함께 달리는 코스 특성상 지난 대회에서는 반려견 동반 참가가 제한되었습니다.",
+      "지난 대회에서는 마을 주민들이 직접 준비한 향토음식과 지역 농산물 판매, 체험 프로그램 등 다양한 부대행사가 운영되었습니다.",
+      "2026년 10KM 남녀 각각 1위에게는 오사카 크루즈, 2위에게는 15만원 숙박권, 3위에게는 10만원 숙박권이 제공되었습니다."
+    ],
+    "hosts": {
+      "organizer": "회룡농촌체험휴양마을",
+      "manager": "회룡농촌체험휴양마을",
+      "sponsor": "남해군",
+      "phone": "010-5503-8005",
+      "email": "nh8005@naver.com",
+      "instagram": "darangrun"
+    },
+    "images": ["https://img.runzoa.com/namhae-darangnon-marathon-2027.webp"]
+  },
+  {
+    "slug": "seoul-trail-run-2027",
+    "name": "2027 서울트레일런",
+    "description": "서울 도심과 산악 지형을 함께 경험할 수 있는 트레일러닝 대회입니다. 서울의 산과 숲길, 한강, 역사와 문화가 담긴 도심을 연결하는 코스를 통해 서울의 다양한 매력을 경험할 수 있습니다. 지난해에는 단거리부터 장거리 울트라 코스까지 다양한 종목으로 진행되었으며, 2027년 세부 코스는 추후 공개될 예정입니다.",
+    "info": {
+      "type": "트레일러닝",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-04-17",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.xn--zl2btb922be3fb2a860c.com/competition/outline?ca_id=01&wm_id=28",
+      "schedule": {}
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.xn--zl2btb922be3fb2a860c.com/competition/write?ca_id=01&wm_id=28",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "109KM": 280000,
+        "50KM": 160000,
+        "30KM": 120000,
+        "20KM": 80000,
+        "15KM": 60000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "서울",
+      "area": "중구",
+      "venue": "서울시청별관 후문(덕수궁 옆)",
+      "naver": "서울시청 서소문청사",
+      "address": "서울특별시 중구 덕수궁길 15",
+      "latitude": 37.5645985,
+      "longitude": 126.9747069
+    },
+    "details": [
+      "2027년 대회 개최일과 대회 장소가 공개되었으며, 정확한 접수 일정과 모집 인원은 추후 공식 홈페이지를 통해 공지될 예정입니다.",
+      "종목과 참가비는 2026년 제11회 서울트레일런 모집 당시 자료를 참고한 정보로 2027년 대회에서는 변경될 수 있습니다.",
+      "지난 대회는 15KM, 20KM, 30KM, 50KM, 109KM 등 단거리부터 장거리 울트라 트레일러닝 종목까지 모집했습니다.",
+      "지난 대회 일부 코스는 봉산, 앵봉산, 인왕산, 한강공원, 불광천, 덕수궁 돌담길 등 서울의 자연과 도심을 연결하는 구간으로 구성되었습니다.",
+      "종목별 출발 장소가 서로 다를 수 있으므로 참가 신청 전 신청 종목의 집결 장소와 출발시간을 반드시 확인해야 합니다.",
+      "산악 구간과 도심 구간이 함께 포함될 수 있는 대회로 종목별 누적상승고도와 코스 난이도를 확인한 후 참가하는 것이 좋습니다.",
+      "종목별 필수 장비와 제한시간, 체크포인트 및 보급소 운영 정보는 2027년 공식 대회요강을 통해 확인해야 합니다.",
+      "ITRA 포인트와 GPX 코스 파일은 해당 연도 공식 홈페이지 공지사항을 통해 확인하시기 바랍니다.",
+      "대회 사무국 고객센터는 평일 오전 9시 30분부터 오후 6시까지 운영되며 주말과 공휴일은 휴무입니다."
+    ],
+    "hosts": {
+      "organizer": "서울울트라랠리",
+      "manager": null,
+      "sponsor": null,
+      "phone": "02-753-9060",
+      "email": null,
+      "instagram": null
+    },
+    "images": ["https://img.runzoa.com/seoul-trail-run-2027.webp"]
+  },
+  {
+    "slug": "culture-run-2027",
+    "name": "2027 문화마라톤 컬처런",
+    "description": "인천 영종도 씨사이드파크에서 펼쳐지는 달리기와 문화가 어우러진 축제형 마라톤 대회입니다. 아름다운 영종도의 해안 풍경을 감상하며 달릴 수 있으며, 하프코스부터 10KM, 5KM, 커플런과 가족런까지 다양한 종목으로 구성됩니다. 공연과 문화 프로그램을 통해 가족, 연인, 친구와 함께 특별한 추억을 만들 수 있는 문화 스포츠 축제입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 5000,
+      "park": null,
+      "souvenir": "기능성 상하의 세트, 기능성 티셔츠(가족런), 배번호, 완주메달, 완주간식, 온라인 기록증",
+      "program": "문화 공연 및 가족 참여 프로그램"
+    },
+    "event": {
+      "startDate": "2027-06-12",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://culturerun.net/",
+      "schedule": {}
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://culturerun.net/apply/apply.php",
+      "status": "대회예정",
+      "currency": "KRW",
+      "price": {
+        "HALF": 50000,
+        "10KM": 50000,
+        "5KM": 40000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": "2026년 대회 기준 공식 홈페이지 환불게시판을 통해 환불 신청이 가능하며, 카드 결제와 가상계좌 결제 모두 전액 환불됩니다. 환불 신청 기간 종료 후에는 취소 및 환불이 불가능하며, 조기 마감 시 기념품 제작 일정에 따라 환불 기간이 변경될 수 있습니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "인천",
+      "area": "중구",
+      "venue": "영종도 씨사이드파크 하늘구름광장",
+      "naver": "씨사이드파크 하늘구름광장",
+      "address": null,
+      "latitude": null,
+      "longitude": null
+    },
+    "details": [
+      "2027년 대회 일정과 접수 일정은 아직 공개되지 않았으며, 참가비와 모집 규모 및 세부 운영 정보는 2026년 대회 기준입니다.",
+      "지난 대회는 2026년 6월 13일에 개최되었으며, 오전 7시 30분 집결 후 오전 8시 30분부터 종목별로 출발했습니다.",
+      "2026년에는 3월 26일부터 참가 접수를 시작했으며, 참가비 입금 완료 순으로 선착순 5,000명을 모집했습니다.",
+      "인천광역시 중구 주민은 개인 종목 참가비에서 5,000원 할인 혜택을 받을 수 있습니다.",
+      "중구 주민 할인 적용 시 하프코스와 10KM는 각각 45,000원, 5KM는 35,000원입니다.",
+      "10KM 커플런은 2인 1팀으로 참가하며, 참가비는 2인 합산 90,000원입니다.",
+      "5KM 가족런은 2인부터 5인까지 가족 단위로 신청할 수 있으며, 참가비는 1인당 30,000원입니다.",
+      "하프코스, 10KM, 10KM 커플런, 5KM 일반 참가자에게는 기능성 러닝 상하의 세트가 제공됩니다.",
+      "5KM 가족런 참가자에게는 기능성 티셔츠와 배번호, 완주메달, 완주간식이 제공됩니다.",
+      "하프코스와 10KM는 기록칩을 사용하며, 5KM 일반 코스와 가족런은 별도의 기록칩을 제공하지 않습니다.",
+      "지난 대회는 별도의 순위 시상 없이 참가자 모두가 달리기와 문화를 함께 즐기는 축제형 대회로 운영되었습니다.",
+      "2027년 최종 참가 조건과 종목별 기념품, 할인 정책 및 환불 규정은 공식 홈페이지를 통해 다시 확인해야 합니다."
+    ],
+    "hosts": {
+      "organizer": "기호일보, 로드스포츠",
+      "manager": "기호일보, 로드스포츠",
+      "sponsor": null,
+      "phone": "1600-3962",
+      "email": "road42195@naver.com",
+      "instagram": null
+    },
+    "images": []
+  },
+  {
+    "slug": "tnf100-korea-2027",
+    "name": "2027 TNF100 코리아",
+    "description": "글로벌 아웃도어 브랜드 노스페이스가 개최하는 국제 트레일러닝 대회로, 강원특별자치도 강릉과 평창 일대의 아름다운 자연을 배경으로 진행됩니다. 동해의 푸른 바다와 경포호, 울창한 숲길과 산악 지형을 경험할 수 있으며, 입문자를 위한 10KM부터 자신의 한계에 도전하는 100KM 울트라 트레일까지 다양한 종목으로 구성됩니다.",
+    "info": {
+      "type": "트레일러닝",
+      "scale": 2200,
+      "park": null,
+      "souvenir": "노스페이스 참가 기념품, 완주메달, 종목별 완주 기념품",
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-05",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.thenorthfacekorea.co.kr/tnf100",
+      "schedule": {}
+    },
+    "registration": {
+      "startDate": "2027-05",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.thenorthfacekorea.co.kr/tnf100",
+      "status": "대회예정",
+      "currency": "KRW",
+      "price": {
+        "100KM": 240000,
+        "50KM": 170000,
+        "22KM": 130000,
+        "10KM": 60000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": "2026년 대회 기준 3월 31일 오후 5시 이전까지 취소 요청 시 참가비 전액 환불이 가능했으며, 이후에는 취소 및 환불이 불가능했습니다. 2027년 정확한 환불 일정과 규정은 추후 공식 홈페이지를 확인해야 합니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "강원",
+      "area": "강릉시",
+      "venue": "경포호수광장",
+      "naver": "경포호수광장",
+      "address": "강원특별자치도 강릉시",
+      "latitude": null,
+      "longitude": null
+    },
+    "details": [
+      "2027년 대회 일정과 접수 일정은 아직 공개되지 않았으며, 참가비와 모집 규모 및 세부 운영 정보는 2026년 대회 기준입니다.",
+      "2026년 대회는 5월 16일부터 17일까지 이틀간 개최되었으며, 참가 접수는 2월 27일 오전 10시부터 시작되었습니다.",
+      "지난 대회는 100KM 400명, 50KM 600명, 22KM 200명, 10KM 1,000명으로 총 2,200명을 모집했습니다.",
+      "지난 대회 종목별 출발시간은 100KM 오전 5시 30분, 50KM 오전 8시 30분, 22KM 오전 10시, 10KM 오전 11시였습니다.",
+      "종목별 완주 제한시간은 100KM 25시간 30분, 50KM 12시간 30분, 22KM 5시간, 10KM 2시간 30분이었습니다.",
+      "100KM는 대회일 기준 만 18세 이상이며, 최근 2년 이내 개최된 50KM 이상 트레일러닝 대회 완주 기록이 있어야 참가할 수 있었습니다.",
+      "100KM 참가자는 주최 측이 지정한 기한까지 참가 자격을 증명할 수 있는 완주 기록을 제출해야 합니다.",
+      "22KM와 50KM는 대회일 기준 만 18세 이상만 참가할 수 있으며, 10KM는 만 18세 미만도 보호자 동의서 제출 시 참가할 수 있었습니다.",
+      "지난 대회는 모든 종목의 완주자에게 완주메달을 지급했으며, 22KM와 50KM, 100KM 완주자에게는 별도의 완주 기념품을 제공했습니다.",
+      "참가 기념품은 대회 개최 전 신청 시 입력한 배송지로 발송되며, 일부 추가 신청자는 현장에서 수령하는 방식으로 운영되었습니다.",
+      "트레일러닝 대회 특성상 종목별 필수 장비와 권장 장비, 누적상승고도 및 구간별 제한시간을 참가 전 반드시 확인해야 합니다.",
+      "대회 운영사무국 문의 가능 시간은 오전 10시부터 오후 6시까지이며, 낮 12시부터 오후 1시까지는 점심시간입니다.",
+      "2027년 최종 참가 자격과 코스, 기념품 및 대회 운영 규정은 공식 홈페이지의 최신 공지사항을 확인하시기 바랍니다."
+    ],
+    "hosts": {
+      "organizer": "노스페이스(영원아웃도어)",
+      "manager": null,
+      "sponsor": null,
+      "phone": "02-6011-3331",
+      "email": "tnf100gangwon@youngone.co.kr",
       "instagram": null
     },
     "images": []
