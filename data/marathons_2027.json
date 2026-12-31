@@ -117,7 +117,7 @@
     "description": "2027 해남땅끝 전국마라톤대회는 대한민국 땅끝 해남에서 새해 러닝을 즐길 수 있는 전국 규모의 마라톤대회입니다. 2027년 2월 14일 전남 해남군 일원에서 FULL, Half, 10km, 5km 네 종목으로 진행되며, 장거리 기록에 도전하는 러너부터 가볍게 달리기를 즐기는 참가자까지 함께할 수 있습니다. 한반도의 시작점인 해남의 겨울 풍경을 달리며 특별한 레이스를 경험할 수 있습니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 4000,
       "park": null,
       "souvenir": null,
       "program": "FULL, Half, 10km, 5km"
@@ -237,7 +237,7 @@
     "description": "ASICS 파리 마라톤 2027은 프랑스 파리 도심에서 펼쳐지는 세계적인 풀코스 마라톤으로, 2027년에는 역사적인 50회 대회를 맞이합니다. 42.195km를 달리며 파리의 대표적인 거리와 명소를 만날 수 있는 글로벌 러닝 이벤트로, 세계 각국의 러너들이 참가합니다. 일반 참가자는 선착순이 아닌 추첨을 통해 참가권을 얻으며, 당첨 후 등록을 완료해야 최종 참가가 확정됩니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 57464,
       "park": null,
       "souvenir": null,
       "program": "FULL 42.195km"
@@ -363,7 +363,7 @@
     "description": "두바이 마라톤 2027은 아랍에미리트 두바이에서 열리는 중동 대표 국제 마라톤입니다. 26회를 맞는 이번 대회는 42.195K 풀코스와 10K 로드레이스, 4K 펀런으로 구성되며 부르즈 알 아랍과 주메이라 해변 일대 등 두바이의 대표적인 풍경을 배경으로 달립니다. 빠르고 평탄한 도심 코스와 1월의 비교적 선선한 날씨를 경험할 수 있는 해외 러닝 대회입니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 19338,
       "park": "출발·도착지 인근 주차는 권장하지 않으며 대중교통 이용을 권장합니다.",
       "souvenir": "공식 레이스 티셔츠, 완주메달, 완주증",
       "program": "FULL, 10KM, 4KM"
@@ -429,7 +429,7 @@
     "description": "GENERALI 베를린 마라톤 2027은 독일 베를린에서 열리는 세계적인 국제 마라톤입니다. 빠르고 평탄한 42.195K 코스를 따라 베를린 도심을 달리고 브란덴부르크 문을 향해 결승선을 통과하는 상징적인 레이스입니다. 전 세계 러너들이 참가하는 메이저 마라톤으로 일반 참가자는 추첨을 통해 참가권을 배정받습니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 56000,
       "park": "대중교통 이용 권장",
       "souvenir": "완주메달, 개인 완주증, 피니셔 판초",
       "program": "FULL"
@@ -495,7 +495,7 @@
     "description": "Bank of America 시카고 마라톤 2027은 미국 시카고에서 열리는 세계적인 국제 마라톤입니다. 시카고 도심과 다양한 지역을 연결하는 빠르고 평탄한 42.195K 코스를 달리는 대회로, 세계 정상급 엘리트 선수부터 전 세계 러너들이 함께합니다. 일반 참가자는 추첨을 통해 참가권을 받을 수 있으며 기록 자격, 자선단체, 공식 투어 등 다양한 보장 참가 방법도 운영됩니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 55000,
       "park": null,
       "souvenir": null,
       "program": "FULL"
@@ -555,7 +555,7 @@
     "description": "2027 고구려마라톤 with XEXYMIX는 2027년 2월 21일 서울 성북구 우이천 다목적광장에서 개최되는 마라톤 대회입니다. 22년의 역사와 전통을 이어가는 마스터즈 풀뿌리 마라톤으로, FULL, 32KM, HALF, 10KM 종목이 운영됩니다. 봄 마라톤 시즌을 앞두고 장거리 훈련과 기록을 점검하기 좋은 대회이며, 젝시믹스가 협찬사로 참여합니다. 일반 본접수는 2026년 12월 8일 오후 2시부터 시작됩니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 8000,
       "park": null,
       "souvenir": "기념티셔츠, 배번호표, 플레인팟, 제나벨 멜라케어, 완주메달"
     },
@@ -1726,7 +1726,7 @@
     "description": "2027 로큰롤 라스베이거스는 2월 20일부터 21일까지 미국 네바다주 라스베이거스에서 개최되는 야간 러닝대회입니다. 화려한 네온사인으로 유명한 라스베이거스 스트립과 다운타운을 무대로 하프마라톤, 10KM, 5KM 종목이 진행됩니다. 교통이 통제된 도심 도로를 달리며 라이브 밴드와 DJ 공연을 즐길 수 있는 것이 특징입니다. 토요일 5KM와 일요일 종목을 모두 완주하면 리믹스 챌린지 특별 메달도 받을 수 있습니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 26000,
       "park": "라스베이거스 스트립 인근 호텔 주차장 이용 가능(유료)",
       "souvenir": "완주메달, 기능성 기념 티셔츠, 개인 맞춤 배번호, 기어백, 리믹스 챌린지 특별 메달(해당자)",
       "program": "하프마라톤, 10KM, 5KM 야간 러닝, 라이브 밴드 및 DJ 공연, 피니시라인 페스티벌, 러너스 파티, 헬스 앤 피트니스 엑스포, 리믹스 챌린지"
@@ -1791,14 +1791,13 @@
     },
     "images": ["https://img.runzoa.com/rock-n-roll-las-vegas-2027.webp"]
   },
-
   {
     "slug": "yeosu-marine-marathon-2027",
     "name": "제21회 여수 해양 마라톤대회",
     "description": "2027 여수해양마라톤대회는 1월 10일 전라남도 여수시 진남경기장에서 개최되는 마라톤대회입니다. 남해의 아름다운 바다와 여수의 도심 풍경을 배경으로 달리는 겨울 마라톤으로, 풀코스와 하프코스, 10KM, 5KM 종목이 운영됩니다. 새해를 맞아 여수의 해안 풍경을 즐기며 자신의 목표 기록과 완주에 도전할 수 있는 대회입니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 6200,
       "park": null,
       "souvenir": null,
       "program": "풀코스, 하프코스, 10KM, 5KM 마라톤"
@@ -1857,7 +1856,7 @@
     "description": "2027 다낭 국제마라톤은 3월 21일 베트남 다낭에서 개최되는 국제 마라톤대회입니다. 미케비치 인근 이스트씨 파크에서 출발해 아름다운 해안도로와 한강 주변, 다낭의 주요 교량을 달리는 코스로 진행됩니다. 풀코스, 하프코스, 10KM 종목이 운영되며, 새벽에 출발해 일출과 함께 다낭의 해안 풍경을 즐길 수 있는 대회입니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 8550,
       "park": null,
       "souvenir": "러닝 싱글렛, 가방, 배번호, 기록칩, 완주메달",
       "program": "FULL, HALF, 10KM, 엑스포, 시상식"
@@ -2264,7 +2263,7 @@
     "description": "2027년 1월 10일 충청북도 제천시 의림지역사박물관에서 개최되는 제19회 제천의림지삼한초록길알몸마라톤대회입니다. 제천의 대표 명소인 의림지와 삼한초록길 일대를 달리는 7KM 겨울 마라톤으로, 남성은 상의를 탈의하고 여성은 반팔 티셔츠를 착용하는 특별한 복장 규정이 특징입니다. 새해를 맞아 겨울 추위에 도전하며 건강과 활력을 다지는 이색 러닝 행사입니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 900,
       "park": null,
       "souvenir": "기록증, 완주메달, 비치타월",
       "program": "바디페인팅, 식전공연, 시상식 및 경품 추첨"
@@ -2684,7 +2683,7 @@
     "description": "제26회 합천벚꽃마라톤대회는 2027년 3월 28일 경상남도 합천군에서 개최되는 봄 마라톤 대회입니다. 합천공설운동장을 집결 장소로 하여 합천군 100리 벚꽃마라톤코스 일원을 달리며, 풀코스, 하프코스, 10KM, 5KM 종목으로 진행됩니다. 벚꽃이 피어나는 봄철 합천의 아름다운 자연을 배경으로 달릴 수 있는 대표적인 마라톤 대회입니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 11726,
       "park": null,
       "souvenir": null,
       "program": "단체 대항전 운영"
@@ -3012,7 +3011,15 @@
       "email": "samsamis@naver.com",
       "instagram": "33trailrun"
     },
-    "images": ["https://img.runzoa.com/samsam-trail-run-2027.webp"]
+    "images": [
+      "https://img.runzoa.com/samsam-trail-run-2027.webp",
+      "https://img.runzoa.com/samsam-trail-run-2027-01.webp",
+      "https://img.runzoa.com/samsam-trail-run-2027-02.webp",
+      "https://img.runzoa.com/samsam-trail-run-2027-03.webp",
+      "https://img.runzoa.com/samsam-trail-run-2027-04.webp",
+      "https://img.runzoa.com/samsam-trail-run-2027-05.webp",
+      "https://img.runzoa.com/samsam-trail-run-2027-06.webp"
+    ]
   },
   {
     "slug": "daejeon-trail-speed-run-2027",
@@ -3598,7 +3605,7 @@
     "description": "2027 영주 소백산 마라톤대회는 2027년 4월 4일 경상북도 영주시 영주시민운동장에서 개최되는 봄 마라톤대회입니다. 벚꽃이 만개하는 영주의 봄 풍경과 소백산의 자연을 배경으로 풀코스, 하프코스, 10KM, 5KM 종목이 진행됩니다. 풀코스는 대한육상연맹 공인코스로 운영되며, 완주메달 각인 서비스, 개인별 기록 포토존, 완주 후 무료 먹거리, 경품 추첨, 전국 7개 지역 무료 셔틀버스 등 다양한 참가자 편의 서비스를 제공합니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 8000,
       "park": null,
       "souvenir": "완주메달, 완주 후 무료 먹거리 제공. 신청 시 완주메달 이름·기록 각인 옵션 선택 가능",
       "program": "완주메달 각인 서비스, 개인별 기록 포토존, 현장 경품 추첨, 전국 7개 지역 무료 셔틀버스"
@@ -3734,7 +3741,7 @@
     "description": "2027 평창 대관령 알몸마라톤은 2027년 1월 31일 강원특별자치도 평창군 대관령눈꽃축제장에서 개최되는 겨울 마라톤대회입니다. 대관령의 한겨울 추위 속에서 5KM와 10KM 코스를 달리는 이색 러닝 행사로, 개인전과 10KM 짝궁런이 진행됩니다. 참가자에게는 폴라폴리스 자켓과 비니모자, 완주메달 등이 제공됩니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 450,
       "park": null,
       "souvenir": "폴라폴리스 자켓, 비니모자, 완주메달, 모바일 기록증",
       "program": null
@@ -4134,7 +4141,7 @@
     "description": "2027 제주MBC 국제평화마라톤은 3월 28일 일요일 오전 9시 제주시 한림종합운동장에서 출발해 한림해안도로(수원리·귀덕리·금성리)를 따라 곽지리를 왕복하는 바닷길 코스로 열립니다. 하프코스와 10KM 두 종목으로 진행되며 참가비는 하프 45,000원, 10KM 40,000원입니다. 참가 접수는 2027년 1월 11일 오후 2시 공식 홈페이지에서 시작되며 정원이 차면 조기 마감됩니다. 제주MBC가 주최하고 제주특별자치도육상연맹이 주관합니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 5000,
       "park": null,
       "souvenir": null,
       "program": null
@@ -4411,7 +4418,7 @@
     "description": "2027년 4월 3일 서울 여의도 한강공원 너른들판에서 개최되는 제13회 버닝런 캐주얼 러닝 페스티벌입니다. 10km, 7km, 5km 세 가지 코스로 운영되며, 10km와 7km 종목은 기록이 측정됩니다. 봄날 한강을 따라 달리는 러닝 축제로 참가자에게 러닝 조끼, 러닝 양말, 간식, 음료 등의 기념품이 제공됩니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 5000,
       "park": null,
       "souvenir": "러닝 조끼, 러닝 양말, 간식, 음료 등",
       "program": null
@@ -4759,7 +4766,7 @@
     "description": "2027년 3월 20일 토요일 경상북도 포항시 송도해수욕장 일원에서 개최되는 제11회 포항철강마라톤대회입니다. 오전 8시 집결, 오전 9시 출발 예정이며 포항에서 펼쳐지는 봄철 마라톤 행사입니다. 참가 종목과 참가비, 접수 일정은 공식 홈페이지를 통해 추후 안내될 예정입니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 20000,
       "park": null,
       "souvenir": null,
       "program": null
@@ -5240,7 +5247,7 @@
       }
     },
     "registration": {
-      "startDate": "2027-01-01",
+      "startDate": "2027-01-11",
       "endDate": "2027-02-21",
       "startTime": "09:00",
       "endTime": null,
@@ -6280,7 +6287,7 @@
     "description": "2027년 4월 10일 토요일 충청남도 금산군 금산 인삼 엑스포 광장에서 개최되는 월드런 마라톤대회입니다. 전국마라톤협회가 주최하며 FULL, HALF, 10KM, 4KM 네 종목으로 진행됩니다. 일반 참가자에게는 기념 티셔츠와 완주메달, 기록증이 제공되며, 선착순 1,000명을 모집하는 프리미엄 참가 부문에는 러닝화와 변색 렌즈 선글라스가 포함됩니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 3000,
       "park": null,
       "souvenir": "기념 티셔츠, 러닝화, 변색 렌즈 선글라스, 완주메달, 기록증",
       "program": null
@@ -8209,7 +8216,7 @@
     "description": "2027 블랙야크 트레일런 제주는 제주의 숲길과 오름, 한라산 둘레길의 자연을 배경으로 펼쳐지는 트레일러닝 대회입니다. 블랙야크가 운영하는 이번 대회는 2027년 1월 13일 수요일 참가 접수 오픈을 예고하고 있습니다. 현재 운영 중인 공식 홈페이지에는 대회 날짜와 종목, 참가비가 공개되지 않았습니다. 별도의 개발용 안내 페이지에는 제주 야크마을에서 진행되는 60K와 25K 코스, 트레일런 클래스와 레이스 후 프로그램 등이 소개되어 있으나 최종 확정 여부는 확인이 필요합니다. 정확한 대회 일정과 접수 조건은 공식 홈페이지의 추가 발표를 통해 확인할 수 있습니다.",
     "info": {
       "type": "트레일러닝",
-      "scale": null,
+      "scale": 1000,
       "park": null,
       "souvenir": null,
       "program": null
@@ -8474,7 +8481,7 @@
     "description": "2027 고양특례시 하프마라톤은 3월 28일 일요일 경기도 고양특례시 고양종합운동장에서 개최되는 하프마라톤 대회입니다. 고양시체육회와 러너블이 주최하며 고양특례시가 협찬하는 이번 대회는 하프코스 단일 종목으로 진행됩니다. 대회는 오전 7시 30분부터 정오까지 예정되어 있으며, 참가자들은 고양종합운동장을 중심으로 하프마라톤 코스에 도전하게 됩니다. 참가 접수는 2027년 1월 14일 오후 2시부터 시작될 예정입니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 15000,
       "park": null,
       "souvenir": null,
       "program": null
@@ -8861,7 +8868,7 @@
     "description": "2027 ADNOC 아부다비 마라톤은 12월 18일 토요일 아랍에미리트 아부다비의 코니시 해안도로에서 개최되는 국제 마라톤대회입니다. 아부다비 스포츠위원회와 ADNOC가 함께하는 제9회 대회로, 풀마라톤, 2인 마라톤 릴레이, 10KM, 5KM, 2.5KM 종목으로 진행됩니다. 2026년 대회에는 149개국에서 40,000명 이상이 참가했습니다. 2027년 참가 접수는 2026년 12월 13일 개시가 발표되었으며, 공식 홈페이지에서 온라인으로 신청할 수 있습니다. 종목별 할인 참가비가 안내되어 있으나 할인 종료 시점과 최종 결제 금액은 접수 페이지에서 확인해야 합니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 40000,
       "park": null,
       "souvenir": null,
       "program": null
@@ -10512,85 +10519,6 @@
     "images": []
   },
   {
-    "slug": "naju-yeongsangang-marathon-2027",
-    "name": "제13회 나주영산강마라톤대회",
-    "description": "광주전남공동혁신도시 나주영산강마라톤대회는 전라남도 나주시의 아름다운 영산강을 따라 달리는 봄철 마라톤대회입니다. 나주종합스포츠파크 종합운동장에서 출발해 승촌보, 나주대교, 빛가람대교 일대를 달리는 코스로 구성됩니다. 2026년에는 HALF, 10KM, 5KM 종목으로 총 6,000명을 모집했으며 전 종목 선착순 마감되었습니다. 2027년 개최 일정은 추후 공지되며, 참가비와 모집 규모 및 세부 운영 정보는 2026년 기준입니다.",
-    "info": {
-      "type": "마라톤",
-      "scale": 6000,
-      "park": null,
-      "souvenir": "참가 기념품, 배번호, 완주메달, 기록칩, 기록증, 모바일 대회안내서 (2026년 기준, 5KM 기록칩 및 기록증 제외)",
-      "program": null
-    },
-    "event": {
-      "startDate": "2027-04-04",
-      "endDate": null,
-      "startTime": "09:00",
-      "endTime": "12:00",
-      "site": "http://www.najurun.kr/",
-      "schedule": {
-        "08:30": "개회식",
-        "09:00": "HALF 출발",
-        "09:10": "10KM 1조 출발",
-        "09:20": "10KM 2조 출발",
-        "09:30": "5KM 출발",
-        "12:00": "대회 종료"
-      }
-    },
-    "registration": {
-      "startDate": null,
-      "endDate": null,
-      "startTime": null,
-      "endTime": null,
-      "site": "http://www.najurun.kr/",
-      "status": "대회예정",
-      "currency": "KRW",
-      "price": {
-        "HALF": 35000,
-        "10KM": 35000,
-        "5KM": 15000,
-        "5KM 학생": 10000
-      },
-      "refund": {
-        "endDate": null,
-        "policy": null
-      }
-    },
-    "location": {
-      "country": "한국",
-      "region": "전남",
-      "area": "나주시",
-      "venue": "나주종합스포츠파크 종합운동장",
-      "naver": "나주종합스포츠파크 종합운동장",
-      "address": "전라남도 나주시 영산강변로 99",
-      "latitude": 35.0123142,
-      "longitude": 126.7201175
-    },
-    "details": [
-      "2026년 대회는 HALF 1,500명, 10KM 1조와 2조 각각 1,500명, 5KM 1,500명으로 총 6,000명을 선착순 모집했으며 전 종목 마감되었습니다.",
-      "2026년 기준 하프코스는 나주종합스포츠파크에서 출발해 승촌보를 반환점으로 돌아오는 왕복 코스로 운영되었습니다.",
-      "2026년 기준 10KM 코스는 나주대교 북측, 5KM 코스는 빛가람대교 북측을 반환점으로 하는 왕복 코스로 운영되었습니다.",
-      "2026년 기준 초등학생, 중학생, 고등학생, 대학생은 5KM 종목에 10,000원으로 참가할 수 있으며, 할인 참가자에게는 참가 기념품이 제공되지 않습니다.",
-      "2026년 기준 종목별 완주 제한시간은 HALF 3시간, 10KM 2시간, 5KM 1시간이며 신체 건강한 남녀 누구나 참가할 수 있습니다.",
-      "2026년 기준 HALF와 10KM 종목은 기록측정용 칩을 사용하고 완주 기록증을 제공하며, 5KM 종목은 기록을 측정하지 않습니다.",
-      "2026년 기준 5KM 일반 참가자에게는 면 티셔츠가 기념품으로 제공되며, 전 종목 참가자에게 완주메달이 제공됩니다.",
-      "2026년 기준 참가자 보험에 가입되며, 대회안내서는 모바일로 발송됩니다. HALF와 10KM 참가자의 기념품 및 배번호 분실 시 재발급되지 않습니다.",
-      "2026년 기준 참가 신청은 공식 홈페이지를 통한 인터넷 접수만 가능하며, 종목별 제한 인원이 초과되면 참가 신청이 불가능합니다.",
-      "2026년 기준 참가비는 참가자 본인 명의로 입금해야 하며, 타인 명의로 입금할 경우 미입금 처리될 수 있습니다. 2인 이상 단체는 단체명으로 입금해야 합니다.",
-      "2026년 기준 참가 접수 마감 이후에는 참가 종목을 변경할 수 없으므로 신청 전 희망 종목을 신중하게 선택해야 합니다."
-    ],
-    "hosts": {
-      "organizer": "뉴시스 광주전남본부, 엠디에스앤씨",
-      "manager": "뉴시스 광주전남본부, 나주마라톤동호회",
-      "sponsor": "전라남도, 나주시, 광주광역시교육청, 사랑방, SRB무등일보",
-      "phone": null,
-      "email": null,
-      "instagram": null
-    },
-    "images": []
-  },
-
-  {
     "slug": "mbc-seomjingang-flower-marathon-2027",
     "name": "제16회 MBC 섬진강꽃길마라톤대회",
     "description": "전라남도 광양시 섬진강 일대의 아름다운 봄 풍경을 감상하며 달리는 MBC 섬진강꽃길마라톤대회입니다. 광양시 다압면 신원리 섬진강둔치에서 출발하며, HALF, 10KM, 5KM 세 종목으로 구성됩니다. 섬진강의 자연과 함께 봄철 러닝을 즐길 수 있는 마라톤대회로, 2026년에는 총 5,000명의 참가자를 모집했습니다. 2027년 개최 일정은 추후 공지되며, 참가비와 모집 규모 및 세부 일정은 2026년 기준입니다.",
@@ -11376,25 +11304,25 @@
       "scale": 1400,
       "park": null,
       "souvenir": "참가 기념품 및 완주품(세부 구성 추후 공개)",
-      "program": null
+      "program": "부산 산악 트레일러닝, 코스별 시상식"
     },
     "event": {
-      "startDate": "2027-05-22",
+      "startDate": "2027-05-16",
       "endDate": null,
       "startTime": "06:00",
       "endTime": null,
       "site": "https://www.busan-50k.com/",
       "schedule": {
-        "06:00": "대회 출발(2026년 기준)"
+        "06:00": "대회 출발"
       }
     },
     "registration": {
-      "startDate": null,
+      "startDate": "2027-01-18",
       "endDate": null,
       "startTime": null,
       "endTime": null,
       "site": "https://www.busan-50k.com/",
-      "status": "대회예정",
+      "status": null,
       "currency": "KRW",
       "price": {
         "50K": 170000,
@@ -11414,8 +11342,8 @@
       "venue": "신라대학교 대운동장",
       "naver": "신라대학교 대운동장",
       "address": "부산광역시 사상구 백양대로700번길 140",
-      "latitude": null,
-      "longitude": null
+      "latitude": 35.1682791,
+      "longitude": 128.9977086
     },
     "details": [
       "2027년 5월 개최 예정이며, 정확한 대회 날짜와 장소, 참가 접수 일정은 추후 공식 홈페이지를 통해 발표됩니다.",
@@ -11444,7 +11372,7 @@
     "description": "태국의 대표적인 휴양지 푸켓에서 개최되는 국제 마라톤 대회입니다. 아름다운 열대 자연과 해변, 라구나 푸켓 리조트 일대를 달리며 여행과 러닝을 함께 즐길 수 있습니다. 풀코스와 하프코스, 10KM, 5KM, 2KM 주니어런까지 총 5개 종목으로 구성되며, 이틀간 진행되는 레이스와 다양한 부대행사를 통해 온 가족이 함께 즐길 수 있는 러닝 축제입니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 7000,
       "park": null,
       "souvenir": "러닝 싱글렛, 레이스백, 배번호, 완주메달, 음식, 완주 티셔츠(풀·하프 한정)",
       "program": "러닝 엑스포, 파스타 파티, 선셋 소셜런, 셰이크아웃 런, 해변 플로깅"
@@ -11714,7 +11642,7 @@
     "description": "아름다운 남태평양의 휴양지 사이판에서 개최되는 국제 마라톤 대회입니다. 에메랄드빛 바다와 열대 자연이 어우러진 해안도로를 따라 달리며 마라톤과 해외여행을 동시에 즐길 수 있습니다. 풀코스와 하프코스, 10KM, 5KM 총 4개 종목으로 진행되며, 세계육상연맹과 국제마라톤거리경주협회(AIMS)의 국제 공인 코스에서 특별한 레이스를 경험할 수 있습니다.",
     "info": {
       "type": "마라톤",
-      "scale": null,
+      "scale": 782,
       "park": "크라운 플라자 리조트 사이판 인근 도로 및 아메리칸 메모리얼 파크 무료 공영주차장 이용 가능",
       "souvenir": "한정판 기념 티셔츠, 완주메달, 모바일 완주기록증, 공식 대회 책자, 배번호, 기록칩",
       "program": "마라톤 엑스포, 시상식"
@@ -12590,7 +12518,7 @@
       "email": "m2569109@naver.com",
       "instagram": null
     },
-    "images": []
+    "images": ["https://img.runzoa.com/andong-nakdonggang-marathon-2027.webp"]
   },
   {
     "slug": "seattle-cherry-blossom-run-2027",
@@ -12671,7 +12599,13 @@
       "email": "info@seattlecherryblossomrun.com",
       "instagram": "cherry.blossom.run"
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/seattle-cherry-blossom-run-2027-01.webp",
+      "https://img.runzoa.com/seattle-cherry-blossom-run-2027-02.webp",
+      "https://img.runzoa.com/seattle-cherry-blossom-run-2027-03.webp",
+      "https://img.runzoa.com/seattle-cherry-blossom-run-2027-04.webp",
+      "https://img.runzoa.com/seattle-cherry-blossom-run-2027-05.webp"
+    ]
   },
   {
     "slug": "asan-yi-sun-sin-charity-run-festa-2027",
@@ -12697,7 +12631,7 @@
       }
     },
     "registration": {
-      "startDate": null,
+      "startDate": "2026-12-30",
       "endDate": null,
       "startTime": null,
       "endTime": null,
@@ -12751,7 +12685,14 @@
       "email": "doc333@naver.com",
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/asan-yi-sun-sin-charity-run-festa-2027-01.webp",
+      "https://img.runzoa.com/asan-yi-sun-sin-charity-run-festa-2027-02.webp",
+      "https://img.runzoa.com/asan-yi-sun-sin-charity-run-festa-2027-03.webp",
+      "https://img.runzoa.com/asan-yi-sun-sin-charity-run-festa-2027-04.webp",
+      "https://img.runzoa.com/asan-yi-sun-sin-charity-run-festa-2027-05.webp",
+      "https://img.runzoa.com/asan-yi-sun-sin-charity-run-festa-2027-06.webp"
+    ]
   },
   {
     "slug": "hongseong-marathon-2027",
@@ -12826,7 +12767,7 @@
       "email": "yck0423@hanmail.net",
       "instagram": null
     },
-    "images": []
+    "images": ["https://img.runzoa.com/hongseong-marathon-2027.webp"]
   },
   {
     "slug": "seoul-walking-festival-2027",
@@ -12895,7 +12836,7 @@
       "email": "kapa7077@korea.com",
       "instagram": null
     },
-    "images": []
+    "images": ["https://img.runzoa.com/seoul-walking-festival-2027.webp"]
   },
   {
     "slug": "osan-doksanseong-half-marathon-2027",
@@ -12967,7 +12908,9 @@
       "email": "help@blueimg.co.kr",
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/osan-doksanseong-half-marathon-2027.webp"
+    ]
   },
   {
     "slug": "pyeongtaek-health-walking-festival-2027",
@@ -13045,7 +12988,9 @@
       "email": "help@blueimg.co.kr",
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/pyeongtaek-health-walking-festival-2027.webp"
+    ]
   },
   {
     "slug": "gurye-jirisan-spring-road-marathon-2027",
@@ -13128,7 +13073,15 @@
       "email": "sujak33@naver.com",
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/gurye-jirisan-spring-road-marathon-2027-01.webp",
+      "https://img.runzoa.com/gurye-jirisan-spring-road-marathon-2027-02.webp",
+      "https://img.runzoa.com/gurye-jirisan-spring-road-marathon-2027-03.webp",
+      "https://img.runzoa.com/gurye-jirisan-spring-road-marathon-2027-04.webp",
+      "https://img.runzoa.com/gurye-jirisan-spring-road-marathon-2027-05.webp",
+      "https://img.runzoa.com/gurye-jirisan-spring-road-marathon-2027-06.webp",
+      "https://img.runzoa.com/gurye-jirisan-spring-road-marathon-2027-07.webp"
+    ]
   },
   {
     "slug": "gwangyang-citizen-marathon-2027",
@@ -13155,9 +13108,9 @@
       }
     },
     "registration": {
-      "startDate": "2026-12-30",
+      "startDate": "2027-1-11",
       "endDate": null,
-      "startTime": "09:00",
+      "startTime": null,
       "endTime": null,
       "site": "https://gyrun.co.kr/#apply",
       "status": null,
@@ -13210,7 +13163,14 @@
       "email": "sujak33@naver.com",
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/gwangyang-citizen-marathon-2027-01.webp",
+      "https://img.runzoa.com/gwangyang-citizen-marathon-2027-02.webp",
+      "https://img.runzoa.com/gwangyang-citizen-marathon-2027-03.webp",
+      "https://img.runzoa.com/gwangyang-citizen-marathon-2027-04.webp",
+      "https://img.runzoa.com/gwangyang-citizen-marathon-2027-05.webp",
+      "https://img.runzoa.com/gwangyang-citizen-marathon-2027-06.webp"
+    ]
   },
   {
     "slug": "sntr-seongnam-trail-race-spring-2027",
@@ -13276,6 +13236,396 @@
       "sponsor": null,
       "phone": null,
       "email": null,
+      "instagram": null
+    },
+    "images": [
+      "https://img.runzoa.com/sntr-seongnam-trail-race-spring-2027-01.webp",
+      "https://img.runzoa.com/sntr-seongnam-trail-race-spring-2027-02.webp",
+      "https://img.runzoa.com/sntr-seongnam-trail-race-spring-2027-03.webp",
+      "https://img.runzoa.com/sntr-seongnam-trail-race-spring-2027-04.webp",
+      "https://img.runzoa.com/sntr-seongnam-trail-race-spring-2027-05.webp"
+    ]
+  },
+  {
+    "slug": "daejeon-marathon-2027",
+    "name": "2027 대전 마라톤대회",
+    "description": "전국마라톤협회 창단 26주년을 기념하여 대전 엑스포 시민광장에서 개최되는 마라톤대회입니다. 하프코스와 10KM, 5KM 세 가지 종목으로 구성되며, 선착순 3,000명을 모집합니다. 참가자는 기념 티셔츠와 18만원 상당의 변색렌즈 고글 중 원하는 기념품을 선택할 수 있으며, 완주메달과 모바일 기록증도 제공됩니다. 하프코스에는 페이스메이커가 운영되어 목표 기록에 도전하는 러너들과 함께할 예정입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 3000,
+      "park": null,
+      "souvenir": "기념 티셔츠 또는 변색렌즈 고글, 완주메달, 모바일 기록증",
+      "program": "전국마라톤협회 창단 26주년 기념 행사, 하프코스 페이스메이커 운영"
+    },
+    "event": {
+      "startDate": "2027-04-03",
+      "endDate": null,
+      "startTime": "09:00",
+      "endTime": null,
+      "site": "https://mara1080.com/event/b3b9b3fb-676e-427e-9934-9f4c1f144a4c",
+      "schedule": {
+        "09:00": "마라톤대회 출발"
+      }
+    },
+    "registration": {
+      "startDate": "2026-12-31",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://mara1080.com/event/b3b9b3fb-676e-427e-9934-9f4c1f144a4c/registration/apply",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": 50000,
+        "10KM": 50000,
+        "5KM": 35000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": "최종 마감일까지 신청조회 화면에서 직접 환불을 요청할 수 있으며, 요청 후 3주 이내에 전액 환불됩니다. 마감 이후에는 입금, 변경 및 환불 처리가 불가능합니다. 천재지변이나 자연재해로 대회가 취소될 경우 참가비는 환불되지 않으며 기념품은 발송됩니다. 정확한 환불 마감일은 공식 공지사항을 확인해야 합니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "대전",
+      "area": "서구",
+      "venue": "대전 엑스포 시민광장",
+      "naver": "엑스포시민광장",
+      "address": "대전광역시 서구 둔산대로 169",
+      "latitude": 36.3688239,
+      "longitude": 127.3879822
+    },
+    "details": [
+      "전국마라톤협회 창단 26주년을 기념하여 개최되는 마라톤대회입니다.",
+      "참가비 입금 완료순으로 선착순 3,000명을 모집하며, 모집 인원 충족 시 조기 마감됩니다.",
+      "5KM는 걸을 수 있는 유아부터 참가할 수 있으며, 10KM와 하프코스는 완주가 가능한 만 15세 이상부터 참가할 수 있습니다.",
+      "기념품은 티셔츠와 변색렌즈 고글 중 선택할 수 있으며, 선택한 기념품에 따라 참가비가 달라집니다.",
+      "티셔츠 선택 시 참가비는 5KM 35,000원, 10KM 50,000원, 하프코스 50,000원입니다.",
+      "180,000원 상당의 변색렌즈 고글 선택 시 참가비는 5KM 45,000원, 10KM 60,000원, 하프코스 60,000원입니다.",
+      "전 종목 완주메달과 모바일 및 웹 기록증이 제공됩니다.",
+      "모바일 기록증은 완주 후 약 15분 이내에 신청 시 등록한 연락처로 발송되는 링크를 통해 확인할 수 있습니다.",
+      "하프코스 참가자를 위한 페이스메이커가 운영됩니다.",
+      "참가 물품은 대회 5일 전 배송 예정이며, 주최 측 사정에 따라 변경될 수 있습니다.",
+      "기념품이 품절될 경우 다른 사이즈 또는 상품으로 변경될 수 있습니다.",
+      "참가비 입금 시 입금자명을 참가자 이름과 생년월일 6자리로 기재하는 것을 권장합니다.",
+      "입금 처리는 평일 기준 3영업일 이내에 진행되며, 신청조회 화면에서 정상 처리 여부를 확인해야 합니다.",
+      "동일한 주소지로 참가 물품을 수령하는 경우 단체 신청을 권장합니다.",
+      "배번호 양도 및 판매는 금지되며, 배번호 재발급과 현장 접수는 불가능합니다.",
+      "탈의실과 물품보관소가 운영되며, 귀중품은 참가자가 직접 보관해야 합니다.",
+      "월드런과 전사모가 대회에 협력합니다."
+    ],
+    "hosts": {
+      "organizer": "전국마라톤협회",
+      "manager": null,
+      "sponsor": null,
+      "phone": "042-638-1080",
+      "email": "jeonmahyeop@naver.com",
+      "instagram": null
+    },
+    "images": [
+      "https://img.runzoa.com/daejeon-marathon-2027-01.webp",
+      "https://img.runzoa.com/daejeon-marathon-2027-02.webp",
+      "https://img.runzoa.com/daejeon-marathon-2027-03.webp",
+      "https://img.runzoa.com/daejeon-marathon-2027-04.webp",
+      "https://img.runzoa.com/daejeon-marathon-2027-05.webp",
+      "https://img.runzoa.com/daejeon-marathon-2027-06.webp"
+    ]
+  },
+  {
+    "slug": "naju-yeongsangang-marathon-2027",
+    "name": "제13회 나주영산강마라톤대회",
+    "description": "전남광주공동혁신도시 제13회 나주영산강마라톤대회가 전남 나주시 나주종합스포츠파크 종합운동장에서 개최됩니다. 아름다운 영산강변을 따라 천년 고도 나주의 풍경과 봄의 정취를 느끼며 달릴 수 있는 대회입니다. 하프코스, 10KM, 5KM 종목으로 구성되며 총 6,000명을 선착순으로 모집합니다. 가족과 함께 가볍게 즐길 수 있는 5KM부터 개인 기록에 도전할 수 있는 하프코스까지 다양한 러너들이 함께할 수 있는 봄철 마라톤 축제입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 6000,
+      "park": null,
+      "souvenir": "기념품, 배번호, 면티셔츠",
+      "program": "개회식, 페이스메이커 및 레이스패트롤 운영"
+    },
+    "event": {
+      "startDate": "2027-04-04",
+      "endDate": null,
+      "startTime": "09:00",
+      "endTime": "12:00",
+      "site": "https://www.najurun.kr/",
+      "schedule": {
+        "08:30": "개회식",
+        "09:00": "하프코스 출발",
+        "09:10": "10KM 1조 출발",
+        "09:20": "10KM 2조 출발",
+        "09:30": "5KM 출발",
+        "12:00": "대회 종료"
+      }
+    },
+    "registration": {
+      "startDate": "2027-01-04",
+      "endDate": "2027-03-12",
+      "startTime": null,
+      "endTime": null,
+      "site": "https://www.najurun.kr/apply",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": 40000,
+        "10KM": 35000,
+        "5KM": 20000,
+        "5KM(학생)": 15000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": "환불 기간 내 공식 홈페이지 참가신청 메뉴의 환불접수에서 직접 신청할 수 있습니다. 사무국 운영비와 은행 수수료 등을 제외한 금액이 신청 후 7~10일 이내에 개인 계좌로 지급됩니다. 환불 기간 종료 후에는 어떠한 경우에도 환불이 불가능합니다. 천재지변이나 국가 재난사태 등으로 대회가 취소될 경우 참가비는 반환되지 않으며, 준비된 기념품은 택배로 발송됩니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "전남",
+      "area": "나주시",
+      "venue": "나주종합스포츠파크 종합운동장",
+      "naver": "나주종합스포츠파크",
+      "address": "전라남도 나주시 영산강변로 99",
+      "latitude": 35.0123142,
+      "longitude": 126.7201175
+    },
+    "details": [
+      "신체 건강한 남녀라면 참가할 수 있으며, 공식 홈페이지를 통해 선착순으로 접수합니다.",
+      "총 모집 인원은 6,000명으로 하프코스 1,500명, 10KM 3,000명, 5KM 1,500명을 모집합니다.",
+      "종목별 모집 인원이 모두 충족되면 접수 기간 중이라도 해당 종목은 조기 마감될 수 있습니다.",
+      "5KM는 일반인과 학생 참가 인원을 합산하여 1,500명을 모집합니다.",
+      "5KM 학생 부문은 초등학생, 중학생, 고등학생, 대학생을 대상으로 하며 기념품은 제공되지 않습니다.",
+      "하프코스는 승촌보까지 왕복하는 코스로 완주 제한시간은 3시간입니다.",
+      "10KM는 나주대교 북측까지 왕복하는 코스로 완주 제한시간은 2시간이며, 1조와 2조로 나누어 출발합니다.",
+      "5KM는 빛가람대교 북측까지 왕복하는 코스로 완주 제한시간은 1시간입니다.",
+      "하프코스와 10KM는 기록칩을 사용하며, 5KM는 별도의 기록 측정을 진행하지 않습니다.",
+      "하프코스와 10KM 참가자에게는 기념품과 기록칩이 내장된 배번호, 모바일 안내책자가 제공됩니다.",
+      "5KM 일반 참가자에게는 면티셔츠가 기념품으로 제공됩니다.",
+      "개인 참가자는 본인 명의로 참가비를 입금해야 하며, 2인 이상 단체 참가자는 단체명으로 입금해야 합니다.",
+      "접수 마감 이후에는 참가 종목 변경이 불가능하며, 기념품과 배번호는 분실 시 재발급되지 않습니다.",
+      "참가자의 안전과 원활한 경기 진행을 위해 약 20명의 레이스패트롤과 페이스메이커가 함께합니다.",
+      "주차 및 셔틀버스 운영 정보는 추후 공식 홈페이지를 통해 안내될 예정입니다.",
+      "대회 사무국 운영시간은 평일 오전 9시부터 오후 6시까지이며, 점심시간은 낮 12시부터 오후 1시까지입니다."
+    ],
+    "hosts": {
+      "organizer": "뉴시스 전남광주본부, 엠디에스앤씨",
+      "manager": "뉴시스 전남광주본부, 나주마라톤동호회",
+      "sponsor": "전남광주통합특별시, 나주시, 전남광주통합특별시교육청, 사랑방, SRB무등일보",
+      "phone": "061-921-6600",
+      "email": null,
+      "instagram": null
+    },
+    "images": []
+  },
+  {
+    "slug": "mbn-sunset-marathon-2027",
+    "name": "2027 MBN 선셋 마라톤",
+    "description": "인천 영종도의 아름다운 해안과 붉게 물드는 서해의 노을을 배경으로 달리는 특별한 마라톤대회입니다. 오후에 출발하여 석양을 감상하며 달릴 수 있는 것이 특징으로, 마라톤과 음악 공연, 나눔 활동이 어우러진 러닝 페스티벌입니다. 2026년에는 하프코스와 10KM, 어린이와 보호자가 함께 달리는 3KM 키즈런으로 구성되어 총 10,000명을 모집했습니다. 2027년 대회 일정과 참가 접수에 관한 세부 사항은 추후 공식 발표될 예정입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 10000,
+      "park": null,
+      "souvenir": "완주메달, 선셋팩, 곰인형 키링 등(2026년 기준)",
+      "program": "선셋 페스티벌, 축하공연, 기부 캠페인, 3KM 키즈런"
+    },
+    "event": {
+      "startDate": "2027-04-04",
+      "endDate": null,
+      "startTime": "07:30",
+      "endTime": null,
+      "site": "https://marathon-mbnyj.com/",
+      "schedule": {
+        "16:00": "마라톤대회 출발"
+      }
+    },
+    "registration": {
+      "startDate": null,
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "site": "https://marathon-mbnyj.com/reservation/",
+      "status": "대회예정",
+      "currency": "KRW",
+      "price": {
+        "HALF": 70000,
+        "10KM": 60000,
+        "3KM KIDS": 50000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": "2027년 참가 취소 및 환불 규정은 공식 홈페이지를 통해 추후 확인해야 합니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "인천",
+      "area": "영종구",
+      "venue": "영종도 씨사이드파크(송산공원)",
+      "naver": "영종도 송산공원",
+      "address": "인천광역시 영종구 중산동 1960-6",
+      "latitude": 37.485697,
+      "longitude": 126.5643098
+    },
+    "details": [
+      "2027년 대회 개최 일정과 참가 접수 일정은 아직 공식 발표되지 않았습니다.",
+      "현재 등록된 개최 장소, 모집 인원, 참가비, 출발 시간 및 기념품은 2026년 대회 기준이며 2027년 공식 발표에 따라 변경될 수 있습니다.",
+      "2026년 대회는 4월 11일 토요일 오후 4시에 개최되었으며, 총 10,000명을 모집했습니다.",
+      "2026년 참가 접수는 1월 26일 월요일 오전 11시부터 공식 홈페이지를 통해 진행되었습니다.",
+      "서해의 아름다운 일몰과 영종도의 해안 풍경을 감상하며 달릴 수 있는 오후 출발 마라톤대회입니다.",
+      "하프코스는 21.0975KM로 완주 제한시간은 3시간이며, 10KM는 2시간, 3KM는 1시간입니다.",
+      "하프코스와 10KM는 중학교 1학년 이상의 신체 건강한 남녀 중 제한시간 내 완주할 수 있는 참가자를 대상으로 합니다.",
+      "3KM 키즈런은 초등학교 6학년 이하 어린이 1명과 보호자 1명이 함께 참가하는 가족 종목입니다.",
+      "3KM 키즈런 참가비 50,000원은 어린이와 보호자를 포함한 2인 기준입니다.",
+      "마라톤과 함께 다양한 음악 공연을 즐길 수 있는 선셋 페스티벌이 운영됩니다.",
+      "2026년에는 참가자의 대회장 이동 편의를 위한 무료 셔틀버스가 운영되었습니다.",
+      "2026년 공식 NGO는 공간과 나눔, TRA KOREA이며 ESG 프로그램은 리브위드가 주관했습니다.",
+      "참가자의 안전과 원활한 교통 통제를 위해 대회 코스가 일부 변경될 수 있습니다.",
+      "카카오톡 문의 아이디는 mbn_sunset입니다.",
+      "대회 사무국 운영시간은 평일 오전 10시 30분부터 오후 5시까지이며, 점심시간은 낮 12시부터 오후 1시까지입니다.",
+      "대회 일정 및 참가 조건은 반드시 2027년 공식 홈페이지의 최신 공지사항을 확인해야 합니다."
+    ],
+    "hosts": {
+      "organizer": "MBN, 매일경제",
+      "manager": "전국마라톤협회, 동화코퍼레이션, 인천육상연맹",
+      "sponsor": null,
+      "phone": "02-6225-3808",
+      "email": null,
+      "instagram": "mbn_marathon"
+    },
+    "images": []
+  },
+  {
+    "slug": "mbn-sangju-cherry-blossom-marathon-2027",
+    "name": "2027 MBN 상주 벚꽃 마라톤",
+    "description": "2027년 4월 4일 일요일, 경상북도 상주시 상주시민운동장에서 MBN 상주 벚꽃 마라톤이 열립니다. 대회 안내에 따르면 상주 도심을 가로지르는 코스를 처음 선보입니다. 참가자는 하프코스와 10KM, 5KM 중 원하는 거리를 선택할 수 있습니다. 출발 시각은 오전 7시 30분이며, 참가 신청 기간은 2027년 1월 4일부터 1월 31일까지입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": null,
+      "park": null,
+      "souvenir": null,
+      "program": null
+    },
+    "event": {
+      "startDate": "2027-04-04",
+      "endDate": null,
+      "startTime": "07:30",
+      "endTime": null,
+      "site": "http://marathon-mbnsj.com",
+      "schedule": {
+        "07:30": "대회 출발"
+      }
+    },
+    "registration": {
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31",
+      "startTime": null,
+      "endTime": null,
+      "site": "http://marathon-mbnsj.com",
+      "status": null,
+      "currency": "KRW",
+      "price": {
+        "HALF": null,
+        "10KM": null,
+        "5KM": null
+      },
+      "refund": {
+        "endDate": null,
+        "policy": null
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경북",
+      "area": "상주시",
+      "venue": "상주시민운동장",
+      "naver": "상주시민운동장",
+      "address": "경상북도 상주시 북상주로 24-7 상주시민운동장",
+      "latitude": 36.4321928,
+      "longitude": 128.161525
+    },
+    "details": [
+      "대회 소개에 따르면 상주 도심을 가로지르는 최초의 코스입니다.",
+      "대회 대표자는 이동원입니다.",
+      "종목별 출발 시각과 참가비는 신청 전 공식 홈페이지에서 확인해 주세요."
+    ],
+    "hosts": {
+      "organizer": "MBN, 매일경제, JCI 상주청년회의소",
+      "manager": null,
+      "sponsor": null,
+      "phone": "02-6052-0221",
+      "email": "mbn.marathon@gmail.com",
+      "instagram": null
+    },
+    "images": []
+  },
+  {
+    "slug": "gapyeong-jarasum-marathon-2027",
+    "name": "제20회 가평자라섬 전국마라톤대회",
+    "description": "청정 자연을 자랑하는 경기도 가평군에서 제20회 개최를 기념하는 가평자라섬 전국마라톤대회가 열립니다. 아름다운 북한강변과 자라섬의 자연경관을 감상하며 가을의 정취를 만끽할 수 있는 마라톤대회입니다. 하프코스와 10KM, 5KM 세 가지 종목으로 구성되어 기록에 도전하는 러너부터 가족과 함께 달리기를 즐기는 참가자까지 폭넓게 참여할 수 있습니다. 가평군체육회와 세계일보가 공동 주최하며, 자연과 러닝이 어우러지는 가을 스포츠 축제입니다.",
+    "info": {
+      "type": "마라톤",
+      "scale": 5000,
+      "park": null,
+      "souvenir": "기능성 티셔츠, 르까프 스포츠 양말, 완주메달, 기록증, 배번호, 안내책자, 간식 및 음료(2026년 기준)",
+      "program": "제20회 기념 마라톤대회, 종목별 시상식"
+    },
+    "event": {
+      "startDate": "2027-09-26",
+      "endDate": null,
+      "startTime": "08:30",
+      "endTime": null,
+      "site": "http://gprun.com/",
+      "schedule": {
+        "07:30": "참가자 집결(2026년 기준)",
+        "08:30": "마라톤대회 출발"
+      }
+    },
+    "registration": {
+      "startDate": "2027-03-08",
+      "endDate": "2027-05-31",
+      "startTime": null,
+      "endTime": null,
+      "site": "http://gprun.com/",
+      "status": "대회예정",
+      "currency": "KRW",
+      "price": {
+        "HALF": 50000,
+        "10KM": 45000,
+        "5KM": 40000
+      },
+      "refund": {
+        "endDate": null,
+        "policy": "2027년 참가 취소 및 환불 신청 기간과 세부 규정은 추후 공식 홈페이지의 공지사항을 확인해야 합니다."
+      }
+    },
+    "location": {
+      "country": "한국",
+      "region": "경기",
+      "area": "가평군",
+      "venue": "가평자라섬 행사장",
+      "naver": "자라섬",
+      "address": "경기도 가평군 가평읍 자라섬로 60",
+      "latitude": 37.8208748,
+      "longitude": 127.5209246
+    },
+    "details": [
+      "2027년 제20회 개최를 기념하는 가평자라섬 전국마라톤대회입니다.",
+      "2027년 9월 26일 일요일 오전 8시 30분 가평자라섬 행사장에서 출발합니다.",
+      "2027년 참가 신청 기간은 3월 8일부터 5월 31일까지입니다.",
+      "2027년 대회 등록 정보에 따르면 하프코스, 10KM, 5KM 세 가지 종목으로 진행됩니다.",
+      "현재 등록된 참가비와 모집 규모, 기념품 및 집결 시간은 2026년 대회 기준이며 2027년 공식 발표에 따라 변경될 수 있습니다.",
+      "2026년에는 약 5,000명 규모로 대회가 개최되었습니다.",
+      "2026년 기준 하프코스 참가비는 50,000원, 10KM는 45,000원, 5KM는 40,000원이었습니다.",
+      "2026년에는 하프코스와 10KM 종목에 기록칩을 사용했으며, 5KM는 기록을 측정하지 않았습니다.",
+      "2026년에는 기능성 티셔츠와 르까프 스포츠 양말, 완주메달, 기록증 등이 제공되었습니다.",
+      "2026년에 운영된 10KM 커플런과 4.2KM 패밀리런의 2027년 운영 여부는 추후 확인이 필요합니다.",
+      "북한강변과 자라섬 일대의 아름다운 자연경관을 감상하며 가을 러닝을 즐길 수 있는 대회입니다.",
+      "대회 코스와 종목별 출발 시간, 제한시간, 주차 및 셔틀버스 관련 정보는 공식 홈페이지를 통해 확인해야 합니다.",
+      "참가비와 기념품, 모집 인원 등 세부 정보는 주최 측 사정에 따라 변경될 수 있으므로 참가 신청 전 반드시 공식 홈페이지를 확인해야 합니다."
+    ],
+    "hosts": {
+      "organizer": "가평군체육회, 세계일보",
+      "manager": "한국마라톤연맹, 가평군육상연맹(2026년 기준)",
+      "sponsor": null,
+      "phone": "02-2467-4488",
+      "email": "yck0423@hanmail.net",
       "instagram": null
     },
     "images": []
