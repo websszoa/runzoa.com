@@ -11371,7 +11371,13 @@
       "email": "info@bprideofficial.com",
       "instagram": "busan50k_official"
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/busan-50k-2027-01.webp",
+      "https://img.runzoa.com/busan-50k-2027-02.webp",
+      "https://img.runzoa.com/busan-50k-2027-03.webp",
+      "https://img.runzoa.com/busan-50k-2027-04.webp",
+      "https://img.runzoa.com/busan-50k-2027-05.webp"
+    ]
   },
   {
     "slug": "laguna-phuket-marathon-2027",
@@ -13460,7 +13466,15 @@
       "email": null,
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/naju-yeongsangang-marathon-2027-01.webp",
+      "https://img.runzoa.com/naju-yeongsangang-marathon-2027-02.webp",
+      "https://img.runzoa.com/naju-yeongsangang-marathon-2027-03.webp",
+      "https://img.runzoa.com/naju-yeongsangang-marathon-2027-04.webp",
+      "https://img.runzoa.com/naju-yeongsangang-marathon-2027-05.webp",
+      "https://img.runzoa.com/naju-yeongsangang-marathon-2027-06.webp",
+      "https://img.runzoa.com/naju-yeongsangang-marathon-2027-07.webp"
+    ]
   },
   {
     "slug": "mbn-sunset-marathon-2027",
@@ -13603,7 +13617,9 @@
       "email": "mbn.marathon@gmail.com",
       "instagram": null
     },
-    "images": []
+    "images": [
+      "https://img.runzoa.com/mbn-sangju-cherry-blossom-marathon-2027.webp"
+    ]
   },
   {
     "slug": "gapyeong-jarasum-marathon-2027",
@@ -13633,7 +13649,7 @@
       "startTime": null,
       "endTime": null,
       "site": "http://gprun.com/",
-      "status": "대회예정",
+      "status": null,
       "currency": "KRW",
       "price": {
         "HALF": 50000,
